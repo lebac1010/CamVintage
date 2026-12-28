@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">Máy ảnh</string>
+    <string name="go_import">Nhập ảnh</string>
+    <string name="go_post">Đăng ảnh</string>
+    <string name="open_edit">Tráng bằng Hiện</string>
+</resources>

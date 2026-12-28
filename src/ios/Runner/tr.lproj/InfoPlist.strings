@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện, fotoğraf ve video çekebilmeniz için kamerayı kullanır.";
+"NSMicrophoneUsageDescription" = "Hiện, siz video çekerken sesi kaydeder.";
+"NSPhotoLibraryUsageDescription" = "Hiện, seçtiğiniz fotoğrafları ışık masasına koymak için okur.";
+"NSPhotoLibraryAddUsageDescription" = "Hiện, banyo edilen fotoğrafları galerinize kaydeder.";
+"NSLocationWhenInUseUsageDescription" = "Hiện, bu seçeneği açtığınızda çekim yerini fotoğraflara yazar.";
+"NSMotionUsageDescription" = "Hiện, kasetlerdeki ışık elinizi izlesin diye telefonun eğimini kullanır.";
+"GO_CAMERA" = "Kamera";
+"GO_IMPORT" = "Fotoğraf içe aktar";
+"GO_POST" = "Fotoğraf yayınla";

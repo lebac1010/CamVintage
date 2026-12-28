@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Foto
+Vídeo
+Montagem
+Colagem
+Tarde de verão
+Noite urbana
+Jornal velho
+Este vídeo não tem duração.
+Ainda não é possível ler arquivos RAW .{}. Exporte antes para JPG ou HEIC.
+Não é possível ler este arquivo.
+Montando o vídeo
+# lib/domain/board.dart
+Normal
+Multiplicar
+Divisão
+Sobrepor
+Escurecer
+Clarear
+Luz suave
+Luz direta
+Diferença
+Exclusão
+Luminosidade
+Cor
+Sem margem
+Margem larga
+Dividido
+Lado a lado
+Uma grande, duas menores
+Grade de quatro
+Três tiras
+Escada
+Mesa
+# lib/domain/edit.dart
+Exposição
+Contraste
+Realces
+Sombras
+Temperatura
+Matiz
+Saturação
+Tom de pele
+Claridade
+Nitidez
+Desbotar
+Vinheta
+Grão
+Tamanho do grão
+Halo
+Tingir sombras
+Tingir realces
+Endireitar
+Inclinação H
+Inclinação V
+Nenhum
+Fita VHS
+Franja da lente
+Interferência
+Caleidoscópio
+Dupla exposição
+Tripla exposição
+Câmera de 8 mm
+Falha de scan
+Tampa aberta
+Canto vermelho
+Feixe
+Prisma
+Reflexo
+Borda de papel
+Borda preta
+Foto instantânea
+Borda de 35 mm
+Moldura suspensa
+Borda colorida
+Filme 8 mm
+Filme 16 mm
+Filme 120
+Borda rasgada
+Vermelho
+Laranja
+Amarelo
+Verde
+Azul
+Roxo
+# lib/domain/film.dart
+Rua
+Sol
+Retrato
+Noite
+Preto e branco
+Nostalgia
+Exóticos
+Normal
+Do jeito que o fabricante manda.
+Puxado
+Banho mais longo: mais duro, grão grosso, faminto por luz.
+Subrevelado
+Banho mais curto: suave, pálido, preserva os realces.
+Sem branqueio
+A prata fica: denso, fosco, pouca cor.
+Processo cruzado
+A química de outro filme: as cores se desviam.
+Vencido
+Esquecido na gaveta: enevoado, puxando para o roxo.
+Calçada
+Sombras cor de musgo, pele quente na medida.
+Papel Votivo
+Vermelho papel, dourado brilhante, contraste duro.
+Poste
+Ruas ao anoitecer, azul puxando para o verde.
+Ladrilho
+Esmaltes suaves, neutros limpos.
+Aguaceiro
+Cinza prata, um toque de azul, asfalto brilhando.
+Riquixá
+Marrom madeira, vermelho escuro, sem pressa.
+Sal Marinho
+Meio-dia no mar, brancos estourados, azul límpido.
+Manga Madura
+Amarelo mel, sombras quentes.
+Terraços
+Camadas de verde novo, céu pálido.
+Flamboyant
+Vermelho verão, pele luminosa, céu ciano.
+Areia Fofa
+Bege seco, desbotado pelo sol.
+Lago de Lótus
+Rosa claro sobre verde água.
+Seda
+Pele lisa, transições muito suaves.
+Bochecha Rosa
+Rosa saudável sobre um fundo suave.
+Lar
+Luz amarela de cozinha, aconchegante.
+Monção
+Frio e límpido, a pele continua viva.
+Ao Dai
+Branco marfim, contraste clássico.
+Sardas
+Detalhe nítido, cor honesta.
+Letreiro
+Neon escorrido, pretos profundos.
+Luz de Sódio
+Laranja de sódio de outros anos.
+Feira Noturna
+Vermelho contra azul, barulhento.
+Lua Pálida
+Azul prateado, quase uma cor só.
+Karaokê
+Rosa e roxo, vibrante e meio bêbado.
+Nanquim
+Preto denso, branco de papel artesanal.
+Carvão
+Grão grosso, sombras espessas.
+Fumaça
+Cinzas longos, pretos leves.
+Céu Vermelho
+Filtro vermelho, nuvens com volume.
+Pérola
+Fino, puxando para a prata fria.
+Foto 3x4
+Sépia de estúdio fotográfico.
+Cupom
+Desbotado, esverdeado, pretos prateados.
+Álbum da Vó
+Amarelado na beira da memória.
+Parque 88
+Impressão barata, mas divertida.
+Fita Magnética
+Vermelhos borrados, azul frio de vídeo.
+Câmera 2004
+Sensor pequeno, flash duro, céu pálido.
+Drive-in
+Laranja e azul de cinema, a pele se destaca.
+Banho Errado
+Química errada, cores rebeldes.
+Infravermelho
+As folhas viram rosa, o céu vira tinta.
+Banho de Prata
+Sem branqueio: duro, pálido, denso.
+Vencido 1997
+Roxo, torto, imprevisível.
+Âmbar
+Um só âmbar, de dentro para fora.
+# lib/domain/prompts.dart
+Luz pela porta
+Encontre uma porta ou janela e deixe a luz contar a história.
+Fique de lado, não aponte direto para a luz
+Diminua a exposição para manter o desenho do raio de luz
+Uma única cor
+O quadro inteiro gira em torno de uma cor.
+Chegue mais perto até as outras cores sumirem
+Experimente Saturação negativa nas outras cores
+Um estranho de costas
+Fale de alguém sem mostrar o rosto.
+A postura e as mãos dizem muito
+Peça licença se estiver perto
+Chuva
+Está chovendo, e mesmo assim você levou a câmera.
+Filmes de noite adoram luz de rua molhada
+Foque nas gotas do vidro
+Café da manhã
+Fotografe o que você comeu de verdade hoje cedo.
+A luz da janela basta
+Prato pela metade também vale
+Diagonais
+Deixe uma diagonal guiar o olhar.
+Escadas, sombras, fios elétricos
+Incline a câmera de propósito
+Ninguém
+Um lugar que vive cheio, quando está vazio.
+Vá bem cedo
+Deixe o vazio ocupar a maior parte do quadro
+Mãos
+Mãos no meio de alguma tarefa.
+Chegue mais perto do que imagina
+Filme preto e branco realça a textura
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+O vídeo foi fechado
+# lib/main.dart
+Filmes
+Abrir a câmera
+Postar
+Eu
+# lib/ui/arrivals.dart
+Alguns arquivos não puderam ser lidos.
+Alguns arquivos não foram copiados, talvez o celular esteja cheio.
+{} [foto colocada|fotos colocadas] na mesa de luz.
+# lib/ui/player.dart
+Reproduzir ou parar o vídeo
+Não é possível reproduzir este vídeo
+# lib/ui/rate.dart
+Não foi possível abrir a loja de apps
+O que ainda não está bom?
+Enviar
+Comentários sobre o Hiện: {}
+# lib/ui/screens/board_room.dart
+Foto ou vídeo
+Texto
+Colocar no quadro
+Retângulo
+Oval
+Triângulo
+Colar a camada copiada
+Quadro e modelo
+Adicione fotos primeiro, depois escolha um modelo
+Cor de fundo
+Usar esta cor em todas as cenas
+Cena {}
+Duração da cena
+{} [segundo|segundos]
+Usar esta duração em todas as cenas
+Duplicar cena
+Excluir cena
+Não foi possível salvar a montagem
+Adicionar ao quadro
+Opacidade
+Mescla
+Volume
+Revelar esta camada
+Trocar foto
+Editar texto
+Pronto
+Trocar fonte
+Para a frente
+Para trás
+Espelhar
+Virar na vertical
+Copiar camada
+Camada copiada. Você pode colar em outra cena.
+Duplicar camada
+Excluir camada
+Adicionar cena
+Cena {}, {} s
+Toque na cena selecionada para mudar a duração. Segure e arraste para mover.
+Volume geral
+Som {}
+Fechar
+Quadro, modelo e fundo
+Desfazer
+Refazer
+Exportar
+Parar
+Reproduzir
+Adicionar
+Toque em uma camada para ajustar. Toque duas vezes para revelar.
+Manter o rascunho?
+Ele fica na mesa de luz, abra quando quiser.
+Descartar
+Manter
+Nada na mesa de luz serve aqui
+Escolha uma
+Escolha até {}
+Adicionar {}
+Até {} por vez
+# lib/ui/screens/camera.dart
+Loop
+O vídeo ficará sem som: falta a permissão do microfone
+O Hiện não tem permissão para usar a câmera. Ative nas Configurações do celular e tente de novo.
+Não foi possível abrir a câmera deste celular.
+Exposição
+Calor
+ISO
+Obturador
+Voltar à exposição automática
+Travar foco e luz
+Auto
+Fim do rolo. Revele na mesa de luz.
+A foto não saiu. Tente de novo.
+Não foi possível gravar
+Não foi possível salvar esse clipe
+Esta lente não tem flash
+{} [rosto encontrado|rostos encontrados]
+Ponto de medição, arraste para separar do foco
+Fechar a câmera
+desligado
+automático
+ligado
+sempre ligado
+Flash: {}
+Timer: {}
+Linhas de grade
+Exposição, ISO, obturador, trava de foco
+Rolo lacrado
+Rolo lacrado: faça {} poses e veja só depois de revelar.
+Lacre aberto. As fotos aparecem na hora.
+Abrir Configurações
+Tentar de novo
+Zoom de {} vezes
+{}×
+feitas
+Ver a última foto
+sem filme
+Filme na câmera: {}. Toque para trocar
+Natural
+Alternar câmera traseira e frontal
+Sem filme
+Exatamente o que a câmera vê.
+Fotografar
+Parar gravação
+Gravar
+Segure para gravar um loop
+# lib/ui/screens/develop.dart
+Nenhum rolo esperando revelação.
+Voltar à mesa de luz
+Esta foto está danificada e não pode ser lida.
+Favoritos
+Colocar na mesa de luz
+Próxima foto
+Balance o celular de leve ou deslize o dedo no papel para acelerar o banho.
+# lib/ui/screens/editor.dart
+Filme
+Ajuste
+Corte
+Tempo
+Pincel
+Efeitos
+Moldura
+Continuar de onde parou?
+Da última vez, você estava no meio da revelação desta foto.
+Continuar
+Descartar as alterações?
+O que você acabou de ajustar será perdido.
+Não foi possível salvar. Tente de novo.
+Etapas até aqui
+Remover só esta etapa
+Voltar ao início
+Salvar receita
+Copiar estilo
+Estilo copiado
+Colar estilo
+Usar receita
+Receita {}
+Salvar como receita
+Salvar como nova cópia
+Limpar todas as edições
+Não foi possível remover esta área
+Escurecer
+Clarear
+Restaurando o fundo
+Quadro de corte
+Cortar
+Colocar texto
+# lib/ui/screens/editor_model.dart
+Início
+Não foi possível abrir este arquivo
+Etapa removida: {}
+Trabalho inacabado recuperado
+Remover objeto
+# lib/ui/screens/editor_panels.dart
+Remover filme
+Filme {}
+Banho: {}
+Banho: {}
+Tudo
+Para esta foto
+Recentes
+Prova de todos os filmes
+Nenhum filme aqui ainda
+Intensidade do filme
+Removido dos favoritos
+{} foi para os favoritos
+Deslize para escolher o filme. Puxe o cartucho para cima para uma cor mais intensa.
+Intensidade
+Caráter
+Caráter do filme
+Calor do filme
+Por cor
+Medição
+Intensidade da medição
+Tom
+Saturação
+Luminosidade
+tom
+saturação
+luminosidade
+{}, {}
+Cor do matiz
+Redefinir por cor
+Redefinir
+Livre
+Original
+Corte: {}
+Girar 90 graus
+Girar
+Espelhar
+Pincel fino
+Pincel médio
+Pincel grosso
+Pinte por cima de tudo o que deve sair. O remendo vem da própria foto, no próprio celular.
+Pinte com um dedo. Amplie com dois.
+Limpar todos os traços
+Distorção
+Vazamento de luz
+Data impressa
+Remover efeito
+Intensidade
+Intensidade do efeito
+Remover vazamento de luz
+Tentar outro vazamento
+Trocar vazamento
+Brilho
+Brilho do vazamento
+Poeira
+Riscos
+Borda queimada
+Remover moldura
+Cor da moldura
+Imprimir a data no canto
+Imprimir data
+Remover data
+Texto na foto
+Colocar na foto
+Adicionar texto
+Colar texto
+O texto é impresso com a foto, por cima do grão do filme.
+Toque no texto da foto para editar.
+Editar palavras
+Alinhar
+Tudo em maiúsculas
+Copiar texto
+Texto copiado
+Adicionar outro texto
+Excluir texto
+Tamanho
+Tamanho do texto
+Girar texto
+Dividir
+Velocidade
+Som e sentido
+Mantendo {} de {}. O resultado dura {}.
+Velocidade da parte escolhida
+Velocidade {}×
+Suavizar a parte lenta
+Suavizar
+Sem suavização
+Reverso
+Vai e volta
+Sem som
+Linha do tempo, de {} a {} segundos
+# lib/ui/screens/export.dart
+O Hiện precisa de permissão para salvar fotos no celular
+Salvas: {}, não exportadas: {}
+Salvo no álbum Hiện
+{} [foto salva|fotos salvas] no álbum Hiện
+O celular está sem espaço
+Não foi possível salvar no celular
+A exportação falhou. Tente um tamanho menor.
+Imprimindo
+{} de {}. 
+Pode usar outros apps, o Hiện continua trabalhando em segundo plano.
+Mantenha o app aberto até terminar.
+Cancelar
+Exportar {} [foto|fotos]
+Resolução
+Lado maior
+Tamanho original
+Qualidade JPG
+Incluir localização
+Salvar no celular
+Compartilhar
+# lib/ui/screens/home.dart
+Importar fotos ou vídeos
+Da galeria do celular
+Montagem
+Junte fotos, vídeo e texto
+Colagem
+Várias fotos em um quadro
+Não foi possível abrir a galeria do celular
+{} [foto colocada|fotos colocadas] na mesa de luz
+{} [foto importada|fotos importadas]. {}
+Tipo
+Edição
+Editadas
+Sem edição
+Postadas
+Não postadas
+Só favoritas
+Mostrar símbolos nas fotos
+Mesa de luz, {} [foto|fotos]
+Filtrar fotos
+Criar
+Ainda não há nada na mesa. Faça seu primeiro rolo ou importe fotos que você já tem.
+Nada corresponde ao filtro.
+Importar fotos
+Limpar filtro
+Última foto
+{} [pose|poses] no rolo, que ninguém viu ainda.
+Puxe para baixo para abrir a câmera.
+Filme na câmera: {}.
+Revelar o rolo
+favorita
+editada
+{1}/{2}
+Substituir as edições?
+Algumas fotos já têm edições. O estilo vai mudar, mas o corte, o texto e os traços de pincel continuam.
+Substituir
+{} [marcada|marcadas]
+Marcar tudo
+Limpar marcas
+Estilo copiado. Marque outras fotos e escolha Colar estilo.
+Estilo colado
+Receita
+Preparado conforme {}
+Duplicar
+Excluir
+Excluir {} [foto|fotos]?
+Os originais e todas as edições no Hiện serão perdidos. As cópias salvas no celular não mudam.
+Marque fotos ou vídeos primeiro
+A colagem só aceita fotos estáticas
+Continuar com as 5 primeiras?
+É possível adicionar até 5 por vez. Você pode adicionar mais dentro da montagem.
+Continuar
+# lib/ui/screens/publish.dart
+Postar as 10 primeiras?
+As redes sociais aceitam até 10 por post.
+-
+filme {}
+Não foi possível preparar as fotos
+Seu texto foi copiado. Cole em {} se a caixa de texto estiver vazia.
+a série inteira
+este arquivo
+{} não aceita {}. Tente Outros apps.
+Tema: {}
+Diga algo sobre esta foto
+Adicionar tag {}
+Imprimindo {}%
+Levar para
+Postar em {}
+Escolha onde postar
+Outros apps
+O Hiện imprime a foto e abre o app que você escolher. Você posta com a conta que já tem lá. A localização nunca vai junto.
+Escolha fotos ou vídeos para postar
+Tema da semana, dias restantes: {}
+Ir fotografar
+Postar mais
+Postar
+Temas anteriores
+Temas anteriores, você fez {}
+Nada enviado ainda
+Enviadas, {} [foto|fotos]
+{}, envio {}
+Você fez
+# lib/ui/screens/settings.dart
+na mesa de luz
+rolos usados
+enviadas
+Filme mais usado: {}
+Mais usado
+Versão {}
+Luz
+Quarto escuro
+Luz do dia
+Como o celular
+Menos movimento
+Desliga as ondulações, os efeitos de inclinação e as transições de tela.
+Vibrar ao girar os seletores
+Câmera
+Abrir a câmera ao iniciar
+Tocar em qualquer lugar para fotografar
+O visor inteiro vira o disparador. Segure para focar.
+Focar em rostos
+Nas fotos, o foco e a luz seguem a pessoa mais próxima. Ninguém é identificado, nada é guardado.
+As fotos só aparecem depois de reveladas. {} poses por rolo.
+Registrar a localização ao fotografar
+Fica só no celular.
+Incluir a localização ao exportar
+Dá para mudar em cada exportação. Ao postar em redes sociais, a localização é sempre removida.
+Exportar todas as fotos
+{} [foto|fotos] na mesa de luz
+Idioma
+Sobre o Hiện
+Guia
+Avaliar o app
+Escrever um comentário
+Termos de uso
+Privacidade
+Licenças de código aberto
+Fotografar: toque no botão vermelho do meio ou puxe a mesa de luz para baixo com força. Toque na cena para focar e arraste o anel do sol para medir a luz em outro ponto. Toque no cartucho ao lado do disparador para trocar o filme e o banho. O botão de exposição também abre ISO e obturador, se o celular permitir controle manual.
+Rolo lacrado: ligue o cadeado na câmera. As fotos ficam no rolo até você revelar; balance o celular de leve e elas aparecem mais rápido.
+Revelar: abra uma foto e escolha Revelar. Deslize para os lados para trocar de filme e puxe o cartucho para cima para uma cor mais intensa. O botão do béquer troca o banho. Segure a foto para ver o original. O botão do relógio mostra todas as etapas até aqui, e dá para remover qualquer uma separadamente.
+Copiar um estilo para outras fotos: segure uma foto na mesa de luz, escolha Copiar estilo, marque as outras e escolha Colar estilo. Salve como receitas os estilos que você mais usa.
+Montagens e colagens: marque algumas fotos e escolha Montagem ou Colagem. Toque duas vezes em uma camada para revelar só essa camada.
+Trazer fotos: toque no sinal de mais na mesa de luz, ou escolha Compartilhar em outro app e depois Hiện. Segure o ícone do Hiện na tela inicial para ir direto para a câmera.
+Visão rápida: enquanto marca fotos, segure qualquer outra.
+Postar: abra a aba Postar, escolha fotos, escreva algumas palavras e toque no app que quiser. O Instagram e o Facebook não aceitam texto junto com as fotos, então o Hiện copia o texto para você colar.
+Os vídeos demoram para exportar porque cada quadro é revelado. No Android, pode usar outros apps enquanto isso.
+Suas fotos são suas. O Hiện não assume nenhum direito sobre elas, quer você fotografe, importe ou poste.
+Quando você leva uma foto para outro app, valem os termos daquele app.
+O app é oferecido como está. As fotos ficam na pasta privada do app e se perdem quando ele é desinstalado, então exporte as importantes para o celular.
+O Hiện não tem contas nem servidores e não pede acesso à rede. Fotos, vídeos e todas as edições ficam na pasta privada do app no seu celular.
+A medição de luz, a busca de rostos para o foco, as sugestões de filme e a remoção de objetos rodam no celular, e nada sobre os rostos é guardado. Não há rastreamento nem publicidade.
+A localização só é registrada se você ativar em Configurações, e só sai do celular se você escolher incluí-la ao exportar. Ao postar em redes sociais, a localização é sempre removida.
+Quando você escolhe uma rede social, o Hiện entrega a foto impressa a esse app no seu celular. A partir daí, esse app cuida da foto.
+# lib/ui/screens/shelf.dart
+Organizar a prateleira de filmes
+Nenhum filme favorito ainda. Abra um e toque no coração.
+Colocar na câmera
+Ver amostra
+Livro de receitas
+Gerenciar receitas
+Quando chegar a uma cor de que gosta, salve como receita e use em uma série inteira.
+{} [ajuste manual|ajustes manuais]
+por cor
+Voltar
+Adicionar este filme aos favoritos
+Cartucho {}, deslize para girar
+{} ISO {}, ideal para {}.
+Banho
+Amostra {}
+Revelar uma foto com este filme
+Fotos que você revelou com este filme
+Organizar
+Grupos visíveis na prateleira
+É preciso manter pelo menos um grupo
+Ordem dos filmes, segure e arraste para mudar
+Ordem das ferramentas de ajuste
+Editar receita
+Nome da receita
+Salvar
+Anotada no livro de receitas
+Cor {}
+O livro está vazio. Salve receitas na tela de revelação.
+Excluir {}
+Excluir {}?
+As fotos que usaram esta receita não mudam.
+O livro de receitas está vazio. Salve antes uma receita na tela de revelação.
+Prova
+Menor
+Maior
+# lib/ui/screens/viewer.dart
+Voltar ao original
+Remover todas as edições?
+A foto vai voltar a ser como quando foi tirada.
+Remover tudo
+Uma cópia foi para a mesa de luz
+Info
+Excluir esta foto?
+O original e as edições no Hiện serão perdidos.
+Tirada em
+Adicionada
+Duração
+Localização
+Redes sociais
+Enviada
+Não enviada
+Esta foto foi excluída
+Seguir montando
+Revelar
+Exportar ou compartilhar
+Postar em redes sociais
+Não foi possível abrir esta foto
+Foto. Segure para ver o original
+# lib/ui/screens/welcome.dart
+Um quarto escuro que cabe no bolso. Toque na bandeja e veja.
+Escolha seu primeiro rolo
+{}. {} Deslize para os lados para trocar, puxe para cima para mais filme e cor mais intensa.
+Suas fotos ficam com você
+Tudo fica no celular, sem conta e sem anúncios. O Hiện só pede acesso à câmera quando você a abre, e à galeria quando você importa ou salva fotos.
+Acender a luz vermelha
+Avançar
+# lib/ui/theme.dart
+Agora não
+# lib/ui/widgets/parts.dart
+-
+Filme {}, ISO {}. {}
+Fechar visão rápida

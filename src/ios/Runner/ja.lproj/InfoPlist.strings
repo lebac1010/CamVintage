@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "写真や動画を撮るために、Hiệnはカメラを使います。";
+"NSMicrophoneUsageDescription" = "動画の撮影中に、Hiệnは音声を録音します。";
+"NSPhotoLibraryUsageDescription" = "選んだ写真をライトテーブルに置くために、Hiệnは写真を読み込みます。";
+"NSPhotoLibraryAddUsageDescription" = "Hiệnは現像した写真をライブラリに保存します。";
+"NSLocationWhenInUseUsageDescription" = "この設定をオンにすると、Hiệnは撮影場所を写真に記録します。";
+"NSMotionUsageDescription" = "パトローネの光が手の動きに合わせて動くように、Hiệnは端末の傾きを使います。";
+"GO_CAMERA" = "カメラ";
+"GO_IMPORT" = "写真を読み込む";
+"GO_POST" = "写真を投稿";

@@ -1,0 +1,10 @@
+Hiện memakai kamera agar kamu bisa mengambil foto dan video.
+Hiện merekam suara saat kamu merekam video.
+Hiện membaca foto yang kamu pilih untuk ditaruh di meja cahaya.
+Hiện menyimpan foto yang sudah dicuci ke galerimu.
+Hiện mencatat tempat pemotretan di foto saat kamu mengaktifkan ini.
+Hiện memakai kemiringan ponsel agar cahaya pada rol film mengikuti gerak tanganmu.
+Kamera
+Impor foto
+Unggah foto
+Cuci dengan Hiện

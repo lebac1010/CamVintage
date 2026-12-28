@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">कैमरा</string>
+    <string name="go_import">फ़ोटो इंपोर्ट करें</string>
+    <string name="go_post">फ़ोटो पोस्ट करें</string>
+    <string name="open_edit">Hiện से डेवलप करें</string>
+</resources>

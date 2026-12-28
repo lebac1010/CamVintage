@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện usa la fotocamera per farti scattare foto e girare video.";
+"NSMicrophoneUsageDescription" = "Hiện registra l'audio mentre giri un video.";
+"NSPhotoLibraryUsageDescription" = "Hiện legge le foto che scegli per metterle sul tavolo luminoso.";
+"NSPhotoLibraryAddUsageDescription" = "Hiện salva le foto sviluppate nella tua libreria.";
+"NSLocationWhenInUseUsageDescription" = "Hiện scrive il luogo nelle foto quando attivi questa opzione.";
+"NSMotionUsageDescription" = "Hiện usa l'inclinazione del telefono perché la luce sui rullini segua la tua mano.";
+"GO_CAMERA" = "Fotocamera";
+"GO_IMPORT" = "Importa foto";
+"GO_POST" = "Pubblica foto";

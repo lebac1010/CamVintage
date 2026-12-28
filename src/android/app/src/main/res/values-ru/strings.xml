@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">Камера</string>
+    <string name="go_import">Импорт фото</string>
+    <string name="go_post">Выложить фото</string>
+    <string name="open_edit">Проявить в Hiện</string>
+</resources>

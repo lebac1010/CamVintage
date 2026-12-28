@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Photo
+Vidéo
+Montage
+Collage
+Soir d'été
+Ville la nuit
+Vieux journal
+Cette vidéo n'a pas de durée.
+Les fichiers RAW .{} ne peuvent pas encore être lus. Exporte-les d'abord en JPG ou HEIC.
+Ce fichier ne peut pas être lu.
+Création de la vidéo
+# lib/domain/board.dart
+Normal
+Produit
+Écran
+Incrustation
+Obscurcir
+Éclaircir
+Lumière douce
+Lumière crue
+Différence
+Exclusion
+Luminosité
+Couleur
+Plein cadre
+Grande marge
+Divisé
+Côte à côte
+Une grande, deux petites
+Grille de quatre
+Trois bandes
+Escalier
+Table
+# lib/domain/edit.dart
+Exposition
+Contraste
+Lumières
+Ombres
+Température
+Teinte
+Saturation
+Teint
+Clarté
+Netteté
+Délavé
+Vignettage
+Grain
+Taille grain
+Halo
+Teinter ombres
+Teinter lumières
+Redresser
+Incliner de côté
+Incliner haut-bas
+Aucun
+Bande VHS
+Franges
+Parasites
+Kaléidoscope
+Double exposition
+Triple exposition
+Caméra 8 mm
+Défaut de scan
+Dos ouvert
+Coin rouge
+Traînée
+Prisme
+Reflet optique
+Marge papier
+Bord noir
+Photo instantanée
+Bord film 35 mm
+Cadre suspendu
+Bord coloré
+Film 8 mm
+Film 16 mm
+Film 120
+Bord déchiré
+Rouge
+Orange
+Jaune
+Vert
+Bleu
+Violet
+# lib/domain/film.dart
+Rue
+Soleil
+Portrait
+Nuit
+Noir et blanc
+Autrefois
+Insolite
+Nominal
+Exactement comme le dit le fabricant.
+Poussé
+Bain plus long : plus dur, plus gros grain, avide de lumière.
+Retenu
+Bain plus court : doux, pâle, préserve les hautes lumières.
+Sans blanchiment
+L'argent reste dans le film : lourd, mat, peu de couleur.
+Traitement croisé
+La mauvaise chimie : les couleurs s'égarent.
+Périmé
+Oublié dans un tiroir : voilé, tirant sur le violet.
+Trottoir
+Ombres moussues, peau juste assez chaude.
+Papier votif
+Rouge papier, or en feuille, contraste dur.
+Réverbère
+Rues au crépuscule, bleu tirant sur le vert.
+Carreau ciment
+Émaux doux, neutres bien nets.
+Averse
+Gris argent, un soupçon de bleu, routes mouillées.
+Cyclo
+Brun bois, rouge sombre, sans hâte.
+Sel marin
+Midi en mer, blancs brûlés, bleu limpide.
+Mangue mûre
+Jaune miel, ombres chaudes.
+Rizières
+Jeunes verts en couches, ciel pâle.
+Flamboyant
+Rouge d'été, peau claire, ciel cyan.
+Sable mouvant
+Beige sec, blanchi par le soleil.
+Étang de lotus
+Rose poudré sur vert d'eau.
+Soie
+Peau lisse, transitions très douces.
+Joues roses
+Rose de bonne mine sur fond doux.
+Maison
+Lumière jaune de cuisine, tout près des siens.
+Mousson
+Froid et limpide, la peau reste vivante.
+Ao Dai
+Blancs ivoire, contraste classique.
+Éphélides
+Détails nets, couleurs honnêtes.
+Enseigne
+Néons qui bavent, noirs profonds.
+Lampe sodium
+L'orange sodium des années passées.
+Marché de nuit
+Rouge contre bleu, bruyant.
+Lune pâle
+Bleu argenté, presque une seule couleur.
+Karaoké
+Rose et violet, éclatant, un peu ivre.
+Encre de Chine
+Noir dense, blanc de papier artisanal.
+Fusain
+Gros grain, ombres épaisses.
+Fumée
+Longs gris, noirs légers.
+Ciel rouge
+Filtre rouge, les nuages ressortent.
+Perle
+Fin, tirant sur l'argent froid.
+Identité
+Sépia de studio photo.
+Bon de ration
+Passé, verdâtre, noirs argentés.
+Album de mamie
+Jauni au bord du souvenir.
+Kermesse 88
+Impression bon marché, vraie bonne humeur.
+Bande vidéo
+Rouges qui bavent, bleu froid de vidéo.
+Compact 2004
+Petit capteur, flash dur, ciel pâle.
+Ciné plein air
+Orange et bleu de cinéma, la peau ressort.
+Mauvais bain
+Mauvaise chimie, couleurs rebelles.
+Infrarouge
+Les feuilles virent au rose, le ciel à l'encre.
+Bain d'argent
+Sans blanchiment : dur, pâle, lourd.
+Périmé 1997
+Violacé, bancal, imprévisible.
+Ambre
+Un seul ambre, de l'intérieur vers l'extérieur.
+# lib/domain/prompts.dart
+Lumière par la porte
+Trouve une porte et laisse la lumière raconter l'histoire.
+Place-toi de biais, ne vise pas directement la source de lumière
+Baisse l'exposition pour garder la forme du rayon de soleil
+Une seule couleur
+Toute l'image tourne autour d'une couleur.
+Rapproche-toi jusqu'à ce que les autres couleurs disparaissent
+Essaie une Saturation négative sur les autres couleurs
+Un inconnu de dos
+Parle de quelqu'un sans montrer son visage.
+La posture et les mains en disent long
+Demande la permission si tu es tout près
+Pluie
+Il pleut, et tu as quand même pris l'appareil.
+Les films de nuit adorent les réverbères sous la pluie
+Fais la mise au point sur les gouttes de la vitre
+Petit déjeuner
+Photographie ce que tu as vraiment mangé ce matin.
+La lumière de la fenêtre suffit
+Les bols à moitié vides comptent aussi
+Diagonales
+Laisse une diagonale guider le regard.
+Escaliers, ombres, fils électriques
+Penche l'appareil exprès
+Personne
+Un endroit d'habitude bondé, quand il est vide.
+Vas-y très tôt
+Laisse le vide occuper presque tout le cadre
+Mains
+Des mains en train de faire quelque chose.
+Approche-toi plus que tu ne le penses
+Le film noir et blanc fait ressortir les textures
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+La vidéo a été fermée
+# lib/main.dart
+Films
+Ouvrir l'appareil photo
+Publier
+Moi
+# lib/ui/arrivals.dart
+Certains fichiers ne peuvent pas être lus.
+Certains fichiers n'ont pas pu être copiés, le téléphone est peut-être plein.
+{} [photo posée|photos posées] sur la table lumineuse.
+# lib/ui/player.dart
+Lire ou arrêter la vidéo
+Cette vidéo ne peut pas être lue
+# lib/ui/rate.dart
+Impossible d'ouvrir la boutique d'applications
+Qu'est-ce qui ne va pas encore ?
+Envoyer
+Avis sur Hiện : {}
+# lib/ui/screens/board_room.dart
+Photo ou vidéo
+Texte
+Placer sur l'image
+Rectangle
+Ovale
+Triangle
+Coller le calque copié
+Format et modèle
+Ajoute d'abord des photos, puis choisis un modèle
+Couleur de fond
+Utiliser cette couleur pour toutes les scènes
+Scène {}
+Durée de la scène
+{} s
+Appliquer cette durée à toutes les scènes
+Dupliquer la scène
+Supprimer la scène
+Le montage n'a pas pu être enregistré
+Ajouter à l'image
+Opacité
+Fusion
+Volume
+Développer ce calque
+Remplacer photo
+Modifier texte
+Terminé
+Changer police
+Avancer
+Reculer
+Miroir
+Retourner
+Copier le calque
+Calque copié. Tu peux le coller dans une autre scène.
+Dupliquer le calque
+Supprimer calque
+Ajouter une scène
+Scène {}, {} s
+Touche la scène sélectionnée pour changer sa durée. Maintiens et fais glisser pour la déplacer.
+Volume général
+Son {}
+Fermer
+Format, modèle et fond
+Annuler
+Rétablir
+Exporter
+Arrêter
+Lire
+Ajouter
+Touche un calque pour le régler. Touche deux fois pour le développer.
+Garder le brouillon ?
+Il t'attendra sur la table lumineuse, ouvre-le quand tu veux.
+Abandonner
+Garder
+Rien ne convient sur la table lumineuse
+Choisis une photo
+Choisis jusqu'à {} photos
+Ajouter {}
+Jusqu'à {} à la fois
+# lib/ui/screens/camera.dart
+Boucle
+La vidéo sera muette : l'accès au micro n'est pas autorisé
+Hiện n'a pas accès à l'appareil photo. Autorise-le dans les Réglages du téléphone et réessaie.
+Impossible d'ouvrir l'appareil photo de ce téléphone.
+Exposition
+Chaleur
+ISO
+Vitesse
+Revenir à l'exposition auto
+Verrouiller le point et la lumière
+Auto
+Fin de la pellicule. Développe-la sur la table lumineuse.
+La photo n'a pas été prise. Réessaie.
+L'enregistrement n'a pas démarré
+Ce clip n'a pas pu être enregistré
+Cet objectif n'a pas de flash
+{} [visage trouvé|visages trouvés]
+Point de mesure, fais-le glisser pour le séparer de la mise au point
+Fermer l'appareil photo
+désactivé
+auto
+activé
+en continu
+Flash : {}
+Retardateur : {}
+Grille
+Exposition, ISO, vitesse, verrouillage du point
+Pellicule scellée
+Pellicule scellée : prends {} poses, à découvrir une fois développées.
+Pellicule descellée. Les photos s'affichent tout de suite.
+Ouvrir les Réglages
+Réessayer
+Zoomer {} fois
+{}×
+prises
+Voir la dernière photo
+sans film
+Film chargé : {}. Touche pour changer
+Brut
+Changer d'appareil avant ou arrière
+Sans film
+Exactement ce que voit l'appareil.
+Photographier
+Arrêter l'enregistrement
+Filmer
+Maintiens pour filmer une boucle
+# lib/ui/screens/develop.dart
+Aucune pellicule en attente de développement.
+Retour à la table lumineuse
+Cette pose est abîmée et ne peut pas être lue.
+Favoris
+Poser sur la table lumineuse
+Pose suivante
+Secoue doucement le téléphone ou caresse le papier pour accélérer le bain.
+# lib/ui/screens/editor.dart
+Film
+Régler
+Rogner
+Temps
+Pinceau
+Effets
+Cadre
+Reprendre là où tu en étais ?
+Tu étais en train de développer cette photo.
+Continuer
+Abandonner les modifications ?
+Tes derniers réglages seront perdus.
+Échec de l'enregistrement. Réessaie.
+Étapes effectuées
+Retirer seulement cette étape
+Revenir au début
+Enregistrer la recette
+Copier look
+Look copié
+Coller look
+Utiliser une recette
+Recette {}
+Enregistrer comme recette
+Enregistrer une nouvelle copie
+Effacer toutes les retouches
+Cette zone n'a pas pu être effacée
+Assombrir
+Éclaircir
+Réparation du fond
+Cadre de rognage
+Rogner
+Placer un texte
+# lib/ui/screens/editor_model.dart
+Début
+Ce fichier n'a pas pu être ouvert
+Étape retirée : {}
+Travail inachevé récupéré
+Effacer un objet
+# lib/ui/screens/editor_panels.dart
+Retirer le film
+Film {}
+Bain : {}
+Bain : {}
+Tout
+Pour cette photo
+Récents
+Planche d'essai de tous les films
+Pas encore de film ici
+Force du film
+Retiré des favoris
+{} ajouté aux favoris
+Balaie pour choisir un film. Tire la cartouche vers le haut pour des couleurs plus denses.
+Force
+Caractère
+Caractère du film
+Chaleur du film
+Par couleur
+Mesure
+Force de la mesure
+Teinte
+Saturation
+Luminosité
+teinte
+saturation
+luminosité
+Couleur {}, {}
+Couleur de teinte
+Réinitialiser par couleur
+Réinitialiser
+Libre
+Original
+Format {}
+Tourner de 90 degrés
+Pivoter
+Miroir
+Petit pinceau
+Pinceau moyen
+Grand pinceau
+Peins sur ce qui doit disparaître. Le fond est réparé à partir de la photo elle-même, directement sur le téléphone.
+Peins avec un doigt. Zoome avec deux.
+Effacer tous les traits
+Distorsion
+Fuite de lumière
+Date imprimée
+Retirer l'effet
+Intensité
+Intensité de l'effet
+Retirer la fuite de lumière
+Essayer une autre fuite
+Changer de fuite
+Luminosité
+Luminosité de la fuite
+Poussière
+Rayures
+Bord brûlé
+Retirer le cadre
+Couleur du cadre
+Imprimer la date dans le coin
+Imprimer date
+Retirer date
+Texte sur la photo
+Placer sur la photo
+Ajouter texte
+Coller texte
+Le texte est imprimé avec la photo, par-dessus le grain du film.
+Touche le texte sur la photo pour le modifier.
+Modifier
+Aligner
+Tout en capitales
+Copier texte
+Texte copié
+Autre texte
+Supprimer texte
+Taille
+Taille du texte
+Pivoter texte
+Couper
+Vitesse
+Son et sens
+Gardé : {} sur {}. Le résultat dure {}.
+Vitesse de la partie choisie
+Vitesse {}×
+Adoucir le ralenti
+Adoucir
+Sans adoucir
+À l'envers
+Aller-retour
+Muet
+Chronologie, de {} à {} s
+# lib/ui/screens/export.dart
+Hiện a besoin d'une autorisation pour enregistrer des photos sur le téléphone
+Enregistrées : {}, non exportées : {}
+Enregistré dans l'album Hiện
+{} dans l'album Hiện
+Le téléphone n'a plus d'espace
+Échec de l'enregistrement sur le téléphone
+L'export a échoué. Essaie une taille plus petite.
+Tirage en cours
+Photo {} sur {}. 
+Tu peux utiliser d'autres applis, Hiện continue en arrière-plan.
+Garde l'appli ouverte jusqu'à la fin.
+Annuler
+Exporter {} [photo|photos]
+Résolution
+Grand côté
+Taille réelle
+Qualité JPG
+Inclure le lieu
+Enregistrer
+Partager
+# lib/ui/screens/home.dart
+Importer des photos ou vidéos
+Depuis la photothèque du téléphone
+Montage
+Assemble photos, vidéos et texte
+Collage
+Plusieurs photos dans une image
+Impossible d'ouvrir la photothèque du téléphone
+{} [photo posée|photos posées] sur la table lumineuse
+{} [photo importée|photos importées]. {}
+Type
+Retouches
+Retouchées
+Non retouchées
+Publiées
+Non publiées
+Favoris uniquement
+Afficher les symboles sur les photos
+Table lumineuse, {} [photo|photos]
+Filtrer les photos
+Créer
+Encore rien sur la table. Prends ta première pellicule ou importe des photos que tu as déjà.
+Rien ne correspond au filtre.
+Importer photos
+Effacer le filtre
+Dernière photo
+{} [pose|poses] dans la pellicule, que personne n'a encore vue[|s].
+Tire vers le bas pour ouvrir l'appareil photo.
+Film chargé : {}.
+Développer la pellicule
+en favori
+retouchée
+{}/{}
+Remplacer les retouches ?
+Certaines photos sont déjà retouchées. Le look changera, mais le rognage, le texte et les coups de pinceau restent.
+Remplacer
+{} [cochée|cochées]
+Tout cocher
+Tout décocher
+Look copié. Coche d'autres photos et choisis Coller look.
+Look collé
+Recette
+Mélangé d'après {}
+Dupliquer
+Supprimer
+Supprimer {} [photo|photos] ?
+Les originaux et toutes les retouches dans Hiện seront perdus. Les copies enregistrées sur le téléphone restent.
+Coche d'abord des photos ou des vidéos
+Un collage n'accepte que des photos
+Continuer avec les 5 premières ?
+On peut en ajouter 5 au maximum à la fois. Tu pourras en ajouter d'autres ensuite.
+Continuer
+# lib/ui/screens/publish.dart
+Publier les 10 premières ?
+Les réseaux sociaux acceptent 10 photos au maximum par publication.
+-
+film {}
+Les photos n'ont pas pu être préparées
+Ton texte est copié. Colle-le dans {} si la zone de texte est vide.
+toute la série
+ce fichier
+{} n'accepte pas {}. Essaie Autres applis.
+Thème : {}
+Dis un mot sur cette photo
+Ajouter le tag #{}
+Tirage {} %
+Emporter vers
+Publier sur {}
+Choisis où publier
+Autres applis
+Hiện tire la photo et ouvre l'appli de ton choix. Tu publies avec le compte que tu y as déjà. Le lieu n'est jamais transmis.
+Choisis des photos ou vidéos à publier
+Thème de la semaine, encore {} [jour|jours]
+Va shooter
+Publier encore
+Publier
+Thèmes précédents
+Thèmes précédents, tu en as fait {}
+Rien d'envoyé pour l'instant
+Envoi, {} [photo|photos]
+Envoi : {} {}
+C'est fait
+# lib/ui/screens/settings.dart
+sur la table
+pellicules
+envoyées
+Film le plus utilisé : {}
+Le plus utilisé
+Version {}
+Lumière
+Chambre noire
+Lumière du jour
+Système
+Moins de mouvement
+Désactive les ondulations, les effets d'inclinaison et les transitions d'écran.
+Vibrer en tournant les molettes
+Appareil photo
+Ouvrir l'appareil photo au lancement
+Toucher n'importe où pour déclencher
+Tout le viseur devient le déclencheur. Maintiens pour faire la mise au point.
+Mise au point sur les visages
+En photo, le point et la lumière suivent la personne la plus proche. Personne n'est identifié, rien n'est conservé.
+Les photos n'apparaissent qu'une fois développées. {} poses par pellicule.
+Noter le lieu à la prise de vue
+Reste uniquement sur le téléphone.
+Inclure le lieu à l'export
+Modifiable à chaque export. Les publications sur les réseaux sociaux ne contiennent jamais le lieu.
+Exporter toutes les photos
+{} [photo|photos] sur la table lumineuse
+Langue
+À propos de Hiện
+Guide
+Noter l'application
+Donner son avis
+Conditions d'utilisation
+Confidentialité
+Licences open source
+Photographier : touche le bouton rouge au milieu, ou tire fort la table lumineuse vers le bas. Touche la scène pour faire la mise au point, fais glisser l'anneau soleil pour mesurer la lumière ailleurs. Touche la cartouche à côté du déclencheur pour changer de film et de bain. Le bouton d'exposition ouvre aussi l'ISO et la vitesse si le téléphone permet les réglages manuels.
+Pellicule scellée : active le cadenas dans l'appareil photo. Les photos restent dans la pellicule jusqu'à ce que tu la développes ; secoue doucement le téléphone et elles apparaissent plus vite.
+Développer : ouvre une photo et choisis Développer. Balaie sur le côté pour changer de film, tire la cartouche vers le haut pour des couleurs plus denses. Le bouton fiole change le bain. Maintiens la photo pour voir l'original. Le bouton horloge montre toutes les étapes effectuées, et chacune peut être retirée séparément.
+Copier un look sur d'autres photos : maintiens une photo sur la table lumineuse, choisis Copier look, coche les autres, puis Coller look. Enregistre comme recettes les looks que tu utilises souvent.
+Montages et collages : coche quelques photos, puis choisis Montage ou Collage. Touche deux fois un calque pour ne développer que celui-là.
+Importer des photos : touche le plus sur la table lumineuse, ou choisis Partager dans une autre appli, puis Hiện. Maintiens l'icône Hiện sur l'écran d'accueil pour aller droit à l'appareil photo.
+Aperçu rapide : pendant que tu coches des photos, maintiens n'importe quelle autre photo.
+Publier : ouvre l'onglet Publier, choisis des photos, écris quelques mots et touche l'appli voulue. Instagram et Facebook n'acceptent pas de texte avec les photos, alors Hiện le copie pour que tu le colles.
+L'export d'une vidéo prend du temps, car chaque image est développée. Sur Android, tu peux utiliser d'autres applis en attendant.
+Tes photos sont à toi. Hiện ne prend aucun droit dessus, que tu photographies, importes ou publies.
+Quand tu emportes une photo dans une autre appli, les conditions de cette appli s'appliquent.
+L'appli est fournie telle quelle. Les photos se trouvent dans le dossier privé de l'appli et sont perdues si elle est désinstallée, alors exporte les plus importantes sur le téléphone.
+Hiện n'a ni comptes ni serveurs et ne demande pas l'accès au réseau. Les photos, les vidéos et toutes les retouches restent dans le dossier privé de l'appli sur ton téléphone.
+La mesure de la lumière, la recherche de visages pour la mise au point, les suggestions de films et l'effacement d'objets se font sur le téléphone, et rien n'est conservé sur les visages. Il n'y a ni pistage ni publicité.
+Le lieu n'est noté que si tu l'actives dans les Réglages, et ne quitte le téléphone que si tu l'inclus à l'export. Les publications sur les réseaux sociaux ne contiennent jamais le lieu.
+Quand tu choisis un réseau social, Hiện remet la photo tirée à cette appli sur ton téléphone. À partir de là, c'est elle qui s'en occupe.
+# lib/ui/screens/shelf.dart
+Ranger l'étagère à films
+Pas encore de film favori. Ouvre un film et touche le cœur.
+Charger dans l'appareil
+Voir l'exemple
+Carnet de recettes
+Gérer les recettes
+Quand tu trouves un look qui te plaît, enregistre-le comme recette et utilise-le sur toute une série.
+{} [réglage manuel|réglages manuels]
+par couleur
+Retour
+Ajouter ce film aux favoris
+Cartouche {}, balaie pour la tourner
+{} ISO {}, idéal pour : {}.
+Bain
+Exemple {}
+Développer une photo avec ce film
+Photos développées avec ce film
+Ranger
+Groupes visibles sur l'étagère
+Il faut garder au moins un groupe
+Ordre des films, maintiens et fais glisser pour changer
+Ordre des outils de réglage
+Modifier la recette
+Nom de la recette
+Enregistrer
+Noté dans le carnet de recettes
+Look {}
+Le carnet est vide. Enregistre des recettes depuis l'écran de développement.
+Supprimer {}
+Supprimer {} ?
+Les photos qui utilisent cette recette ne changeront pas.
+Le carnet de recettes est vide. Enregistre d'abord une recette depuis l'écran de développement.
+Planche d'essai
+Plus petit
+Plus grand
+# lib/ui/screens/viewer.dart
+Revenir à l'original
+Retirer toutes les retouches ?
+Cette photo redeviendra comme à la prise de vue.
+Tout retirer
+Une copie a été ajoutée à la table lumineuse
+Infos
+Supprimer cette photo ?
+L'original et les retouches dans Hiện seront perdus.
+Prise le
+Ajoutée
+Durée
+Lieu
+Réseaux sociaux
+Envoyée
+Non envoyée
+Cette photo a été supprimée
+Continuer
+Développer
+Exporter ou partager
+Publier sur les réseaux sociaux
+Cette photo n'a pas pu être ouverte
+Photo. Maintiens pour voir l'original
+# lib/ui/screens/welcome.dart
+Une chambre noire qui tient dans la poche. Touche le bac pour voir.
+Choisis ton premier film
+{}. {} Balaie sur le côté pour changer, tire vers le haut pour plus de film et des couleurs plus denses.
+Tes photos restent avec toi
+Tout reste sur le téléphone, sans compte, sans pub. Hiện ne demande l'appareil photo que lorsque tu l'ouvres, et la photothèque que lorsque tu importes ou enregistres.
+Allumer la lumière rouge
+Suivant
+# lib/ui/theme.dart
+Plus tard
+# lib/ui/widgets/parts.dart
+-
+Film {}, ISO {}. {}
+Fermer l'aperçu rapide

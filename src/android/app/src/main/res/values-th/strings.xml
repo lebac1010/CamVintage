@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">กล้อง</string>
+    <string name="go_import">นำเข้ารูป</string>
+    <string name="go_post">โพสต์รูป</string>
+    <string name="open_edit">ล้างรูปด้วย Hiện</string>
+</resources>

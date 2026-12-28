@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="camera" android:enabled="true" android:icon="@android:drawable/ic_menu_camera" android:shortcutShortLabel="@string/go_camera">
+        <intent android:action="app.hienlab.hien.GO" android:data="hien://go/camera" android:targetPackage="app.hienlab.hien" android:targetClass="app.hienlab.hien.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="import" android:enabled="true" android:icon="@android:drawable/ic_menu_gallery" android:shortcutShortLabel="@string/go_import">
+        <intent android:action="app.hienlab.hien.GO" android:data="hien://go/import" android:targetPackage="app.hienlab.hien" android:targetClass="app.hienlab.hien.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="post" android:enabled="true" android:icon="@android:drawable/ic_menu_share" android:shortcutShortLabel="@string/go_post">
+        <intent android:action="app.hienlab.hien.GO" android:data="hien://go/post" android:targetPackage="app.hienlab.hien" android:targetClass="app.hienlab.hien.MainActivity"/>
+    </shortcut>
+</shortcuts>

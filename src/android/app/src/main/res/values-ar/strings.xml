@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">الكاميرا</string>
+    <string name="go_import">استيراد صور</string>
+    <string name="go_post">نشر الصور</string>
+    <string name="open_edit">تحميض باستخدام Hiện</string>
+</resources>

@@ -1,0 +1,63 @@
+name: hien
+description: Phòng tối bỏ túi. Ứng dụng ảnh phim cho Android và iOS.
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  camera: ^0.12.0
+  camera_android_camerax: ^0.7.6
+  camera_platform_interface: ^2.15.0
+  gal: ^2.3.0
+  image: ^4.5.0
+  image_picker: ^1.2.0
+  path_provider: ^2.1.5
+  sensors_plus: any
+  share_plus: any
+  video_player: ^2.14.1
+  wakelock_plus: ^1.8.2
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/lab.frag
+    - shaders/live.frag
+    - shaders/canister.frag
+    - shaders/develop.frag
+    - shaders/tray.frag
+  assets:
+    - assets/fonts/OFL-BeVietnamPro.txt
+    - assets/fonts/OFL-Saira.txt
+    - assets/fonts/OFL-Manrope.txt
+  fonts:
+    # The interface.
+    - family: Manrope
+      fonts:
+        - asset: assets/fonts/Manrope-Regular.ttf
+        - asset: assets/fonts/Manrope-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Manrope-SemiBold.ttf
+          weight: 600
+    # Printed on cassettes and on people's photos: changing these would change finished work.
+    - family: BeVietnam
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BeVietnamPro-SemiBold.ttf
+          weight: 600
+    - family: Saira
+      fonts:
+        - asset: assets/fonts/SairaExtraCondensed-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SairaExtraCondensed-Bold.ttf
+          weight: 700

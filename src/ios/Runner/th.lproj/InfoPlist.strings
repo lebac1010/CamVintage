@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện ใช้กล้องเพื่อให้คุณถ่ายรูปและวิดีโอ";
+"NSMicrophoneUsageDescription" = "Hiện บันทึกเสียงขณะที่คุณถ่ายวิดีโอ";
+"NSPhotoLibraryUsageDescription" = "Hiện อ่านรูปที่คุณเลือกเพื่อนำมาวางบนโต๊ะไฟ";
+"NSPhotoLibraryAddUsageDescription" = "Hiện บันทึกรูปที่ล้างแล้วลงในคลังรูปของคุณ";
+"NSLocationWhenInUseUsageDescription" = "Hiện บันทึกสถานที่ถ่ายลงในรูปเมื่อคุณเปิดตัวเลือกนี้";
+"NSMotionUsageDescription" = "Hiện ใช้การเอียงของเครื่องเพื่อให้แสงบนม้วนฟิล์มเคลื่อนตามมือคุณ";
+"GO_CAMERA" = "กล้อง";
+"GO_IMPORT" = "นำเข้ารูป";
+"GO_POST" = "โพสต์รูป";

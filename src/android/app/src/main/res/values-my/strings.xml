@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">ကင်မရာ</string>
+    <string name="go_import">ပုံသွင်း</string>
+    <string name="go_post">ပုံတင်</string>
+    <string name="open_edit">Hiện နဲ့ ပုံဆေး</string>
+</resources>

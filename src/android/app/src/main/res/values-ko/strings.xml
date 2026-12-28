@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">카메라</string>
+    <string name="go_import">사진 가져오기</string>
+    <string name="go_post">사진 게시</string>
+    <string name="open_edit">Hiện으로 현상</string>
+</resources>

@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện कैमरे का इस्तेमाल करता है ताकि आप फ़ोटो खींच सकें और वीडियो बना सकें।";
+"NSMicrophoneUsageDescription" = "वीडियो रिकॉर्ड करते समय Hiện आवाज़ भी रिकॉर्ड करता है।";
+"NSPhotoLibraryUsageDescription" = "Hiện आपकी चुनी हुई फ़ोटो पढ़ता है ताकि उन्हें लाइट टेबल पर रख सके।";
+"NSPhotoLibraryAddUsageDescription" = "Hiện डेवलप की गई फ़ोटो आपकी लाइब्रेरी में सेव करता है।";
+"NSLocationWhenInUseUsageDescription" = "जब आप इसे चालू करते हैं, तो Hiện फ़ोटो में जगह दर्ज करता है।";
+"NSMotionUsageDescription" = "Hiện फ़ोन के झुकाव का इस्तेमाल करता है ताकि कैसेट पर पड़ती रोशनी आपके हाथ के साथ चले।";
+"GO_CAMERA" = "कैमरा";
+"GO_IMPORT" = "फ़ोटो इंपोर्ट करें";
+"GO_POST" = "फ़ोटो पोस्ट करें";

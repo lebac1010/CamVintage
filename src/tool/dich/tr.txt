@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Fotoğraf
+Video
+Montaj
+Kolaj
+Yaz akşamı
+Şehir gecesi
+Eski gazete
+Bu videonun süresi yok.
+RAW .{} dosyaları henüz okunamıyor. Önce JPG veya HEIC olarak dışa aktarın.
+Bu dosya okunamıyor.
+Video hazırlanıyor
+# lib/domain/board.dart
+Normal
+Çoğalt
+Ekran
+Kaplama
+Koyulaştır
+Açıklaştır
+Yumuşak ışık
+Sert ışık
+Fark
+Dışlama
+Parlaklık
+Renk
+Tam kaplama
+Geniş kenar
+İkili
+Yan yana
+Bir büyük, iki küçük
+Dörtlü ızgara
+Üç şerit
+Merdiven
+Masa
+# lib/domain/edit.dart
+Pozlama
+Kontrast
+Açık tonlar
+Gölgeler
+Sıcaklık
+Renk tonu
+Doygunluk
+Ten rengi
+Berraklık
+Keskinlik
+Soldur
+Vinyet
+Gren
+Gren boyutu
+Hale
+Gölge rengi
+Açık ton rengi
+Düzleştir
+Yatay eğim
+Dikey eğim
+Yok
+VHS bant
+Mercek saçağı
+Parazit
+Kaleydoskop
+Çift pozlama
+Üçlü pozlama
+8 mm kamera
+Tarama hatası
+Açık kapak
+Kırmızı köşe
+Çizgi
+Prizma
+Parlama
+Kâğıt kenar
+Siyah kenar
+Şipşak fotoğraf
+35 mm kenarı
+Asılı çerçeve
+Renkli kenar
+8 mm film
+16 mm film
+120 film
+Yırtık kenar
+Kırmızı
+Turuncu
+Sarı
+Yeşil
+Mavi
+Mor
+# lib/domain/film.dart
+Sokak
+Güneş
+Portre
+Gece
+Siyah beyaz
+Nostalji
+Tuhaf
+Normal
+Tam üreticinin dediği gibi.
+Uzun banyo
+Daha uzun banyo: sert, iri grenli, ışığa aç.
+Kısa banyo
+Daha kısa banyo: yumuşak, soluk, açık tonları korur.
+Ağartmasız
+Gümüş içinde kalır: ağır, mat, az renkli.
+Çapraz banyo
+Başka filmin kimyası: renkler yoldan çıkar.
+Bayat
+Çekmecede unutulmuş: puslu, mora çalan.
+Kaldırım
+Gölgede yosun yeşili, kararında sıcak ten.
+Adak Kâğıdı
+Kâğıt kırmızısı, yaldız sarısı, sert kontrast.
+Sokak Lambası
+Alacakaranlıkta sokaklar, yeşile çalan mavi.
+Karo
+Yumuşak sır renkleri, temiz nötrler.
+Sağanak
+Gümüş gri, hafif mavi, parlak ıslak yollar.
+Çekçek
+Ahşap kahvesi, koyu kırmızı, telaşsız.
+Deniz Tuzu
+Öğle vakti deniz, yanık beyazlar, duru mavi.
+Olgun Mango
+Bal sarısı, sıcak gölgeler.
+Taraça
+Kat kat taze yeşil, soluk gökyüzü.
+Ateş Ağacı
+Yaz kırmızısı, aydınlık ten, camgöbeği gökyüzü.
+Kayan Kum
+Kuru bej, güneşte ağarmış.
+Nilüfer Gölü
+Su yeşili üstünde pudra pembesi.
+Saten
+Pürüzsüz ten, çok yumuşak geçişler.
+Al Yanak
+Yumuşak zeminde sağlıklı pembe.
+Yuva
+Mutfağın sarı ışığı, sıcacık.
+Muson
+Soğuk ve berrak, ten hâlâ canlı.
+Ao Dai
+Fildişi beyazı, klasik kontrast.
+Çil
+Net ayrıntı, dürüst renk.
+Tabela
+Dağılan neon, derin siyahlar.
+Sodyum Lamba
+Eski yılların sodyum turuncusu.
+Gece Pazarı
+Kırmızı maviye karşı, gürültülü.
+Solgun Ay
+Gümüş mavisi, neredeyse tek renk.
+Karaoke
+Pembe ve mor, parlak, biraz çakırkeyif.
+Çini Mürekkebi
+Yoğun siyah, el yapımı kâğıt beyazı.
+Kömür
+İri gren, kalın gölgeler.
+Duman
+Uzun griler, hafif siyahlar.
+Kızıl Gök
+Kırmızı filtre, kabaran bulutlar.
+Sedef
+Pürüzsüz, soğuk gümüşe çalan.
+Vesikalık
+Fotoğrafçı dükkânı sepyası.
+Karne
+Soluk, yeşile çalan, gümüşi siyahlar.
+Ninemin Albümü
+Hatıraların kenarında sararmış.
+Lunapark 88
+Ucuz baskı, bol neşe.
+Manyetik Bant
+Taşan kırmızılar, soğuk video mavisi.
+Dijital 2004
+Küçük sensör, sert flaş, soluk gökyüzü.
+Açık Sinema
+Sinema turuncusu ve mavisi, öne çıkan ten.
+Yanlış Banyo
+Yanlış kimya, asi renkler.
+Kızılötesi
+Yapraklar pembeye, gökyüzü mürekkebe döner.
+Gümüş Banyo
+Ağartma atlanmış: sert, soluk, ağır.
+Bayat 1997
+Mora çalan, çarpık, öngörülemez.
+Kehribar
+İçten dışa tek bir kehribar rengi.
+# lib/domain/prompts.dart
+Kapıdan gelen ışık
+Bir kapı ya da pencere bulun, hikâyeyi ışık anlatsın.
+Açılı durun, doğrudan ışığa çekmeyin
+Işık huzmesinin biçimini korumak için pozlamayı düşürün
+Tek bir renk
+Bütün kare tek bir rengin etrafında döner.
+Diğer renkler kaybolana kadar yaklaşın
+Diğer renklerde eksi Doygunluk deneyin
+Sırtı dönük bir yabancı
+Birini yüzünü göstermeden anlatın.
+Duruş ve eller çok şey söyler
+Yakınsanız önce izin isteyin
+Yağmur
+Yağmur yağıyor ve makineniz yine yanınızda.
+Gece filmleri ıslak sokak ışıklarına bayılır
+Camdaki damlalara odaklanın
+Kahvaltı
+Bu sabah gerçekten yediğiniz şeyi çekin.
+Pencere ışığı yeter
+Yarım kalmış tabaklar da olur
+Çaprazlar
+Göze bir çapraz çizgi yol göstersin.
+Merdivenler, gölgeler, elektrik telleri
+Makineyi bilerek eğin
+Kimse yok
+Hep kalabalık olan bir yer, boşken.
+Çok erken gidin
+Karenin çoğunu boşluk kaplasın
+Eller
+Bir iş yapan eller.
+Düşündüğünüzden de çok yaklaşın
+Siyah beyaz film dokuyu öne çıkarır
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+Video kapatıldı
+# lib/main.dart
+Filmler
+Kamerayı aç
+Yayınla
+Ben
+# lib/ui/arrivals.dart
+Bazı dosyalar okunamıyor.
+Bazı dosyalar kopyalanamadı, telefon dolu olabilir.
+{} fotoğraf ışık masasına kondu.
+# lib/ui/player.dart
+Videoyu oynat veya durdur
+Bu video oynatılamıyor
+# lib/ui/rate.dart
+Uygulama mağazası açılamadı
+Neyi beğenmediniz?
+Gönder
+Hiện için geri bildirim: {}
+# lib/ui/screens/board_room.dart
+Fotoğraf veya video
+Yazı
+Tuvale yerleştir
+Dikdörtgen
+Oval
+Üçgen
+Kopyalanan katmanı yapıştır
+Tuval ve şablon
+Önce fotoğraf ekleyin, sonra şablon seçin
+Arka plan rengi
+Bu rengi her sahnede kullan
+Sahne {}
+Sahne süresi
+{} saniye
+Bu süreyi her sahnede kullan
+Sahneyi çoğalt
+Sahneyi sil
+Montaj kaydedilemedi
+Tuvale ekle
+Opaklık
+Karışım
+Ses
+Bu katmanı banyo et
+Fotoğrafı değiştir
+Yazıyı düzenle
+Bitti
+Yazı tipi
+Öne getir
+Arkaya gönder
+Aynala
+Dikey çevir
+Katmanı kopyala
+Katman kopyalandı. Başka bir sahneye yapıştırabilirsiniz.
+Katmanı çoğalt
+Katmanı sil
+Sahne ekle
+Sahne {}, {} saniye
+Süresini değiştirmek için seçili sahneye dokunun. Yerini değiştirmek için basılı tutup sürükleyin.
+Genel ses
+Ses {}
+Kapat
+Tuval, şablon ve arka plan
+Geri al
+Yinele
+Dışa aktar
+Durdur
+Oynat
+Ekle
+Ayarlamak için bir katmana dokunun. Banyo etmek için iki kez dokunun.
+Taslak saklansın mı?
+Işık masasında bekler, istediğiniz zaman açın.
+Sil
+Sakla
+Işık masasında uygun bir şey yok
+Birini seçin
+En fazla {} tane seçin
+{} tane ekle
+Tek seferde en fazla {}
+# lib/ui/screens/camera.dart
+Döngü
+Video sessiz olacak: mikrofon izni yok
+Hiện uygulamasının kamera izni yok. Telefonun Ayarlar bölümünden açıp yeniden deneyin.
+Bu telefonun kamerası açılamadı.
+Pozlama
+Sıcaklık
+ISO
+Enstantane
+Otomatik pozlamaya dön
+Odağı ve ışığı kilitle
+Oto
+Makara bitti. Işık masasında banyo edin.
+Fotoğraf çekilemedi. Yeniden deneyin.
+Kayıt başlatılamadı
+Bu klip kaydedilemedi
+Bu merceğin flaşı yok
+{} yüz bulundu
+Işık ölçüm noktası, odaktan ayırmak için sürükleyin
+Kamerayı kapat
+kapalı
+otomatik
+açık
+sürekli açık
+Flaş: {}
+Zamanlayıcı: {}
+Kılavuz çizgiler
+Pozlama, ISO, enstantane, odak kilidi
+Mühürlü makara
+Mühürlü makara: {} poz çekin, ancak banyodan sonra görün.
+Mühür açıldı. Fotoğraflar hemen görünür.
+Ayarlar'ı aç
+Yeniden dene
+{} kat yakınlaştır
+{}×
+çekildi
+Son çekilen kareyi gör
+film yok
+Takılı film: {}. Değiştirmek için dokunun
+Yalın
+Ön ve arka kamera arasında geç
+Film yok
+Kamera ne görüyorsa o.
+Çek
+Kaydı durdur
+Kayıt
+Döngü kaydetmek için basılı tutun
+# lib/ui/screens/develop.dart
+Banyo bekleyen makara yok.
+Işık masasına dön
+Bu kare hasarlı, okunamıyor.
+Favoriler
+Işık masasına koy
+Sonraki kare
+Banyoyu hızlandırmak için telefonu hafifçe sallayın veya kâğıdı okşayın.
+# lib/ui/screens/editor.dart
+Film
+Ayar
+Kırp
+Zaman
+Fırça
+Efekt
+Çerçeve
+Kaldığınız yerden devam edilsin mi?
+Geçen sefer bu kareyi banyo ederken yarıda bıraktınız.
+Devam et
+Değişiklikler silinsin mi?
+Az önce yaptığınız ayarlar kaybolacak.
+Kaydedilemedi. Yeniden deneyin.
+Yapılan adımlar
+Yalnızca bu adımı kaldır
+Başa dön
+Tarifi kaydet
+Stil kopyala
+Stil kopyalandı
+Stil yapıştır
+Tarif kullan
+Tarif {}
+Tarif olarak kaydet
+Yeni kopya olarak kaydet
+Tüm düzenlemeleri temizle
+Bu alan kaldırılamadı
+Koyult
+Aydınlat
+Arka plan onarılıyor
+Kırpma çerçevesi
+Kırpma
+Yazı yerleştir
+# lib/ui/screens/editor_model.dart
+Başlangıç
+Bu dosya açılamadı
+Kaldırılan adım: {}
+Yarım kalan çalışma kurtarıldı
+Nesneyi kaldır
+# lib/ui/screens/editor_panels.dart
+Filmi kaldır
+Film {}
+Banyo: {}
+Banyo: {}
+Tümü
+Buna uygun
+Geçmiş
+Tüm filmlerin deneme baskısı
+Burada henüz film yok
+Film yoğunluğu
+Favorilerden çıkarıldı
+{} favorilere eklendi
+Film seçmek için kaydırın. Daha derin renk için kaseti yukarı çekin.
+Yoğunluk
+Karakter
+Film karakteri
+Film sıcaklığı
+Renk renk
+Işık ölçümü
+Işık ölçümü yoğunluğu
+Ton
+Doygunluk
+Açıklık
+ton
+doygunluk
+açıklık
+{}, {}
+Ton rengi
+Renkleri sıfırla
+Sıfırla
+Serbest
+Orijinal
+Kırpma: {}
+90 derece döndür
+Döndür
+Aynala
+Küçük fırça
+Orta fırça
+Büyük fırça
+Kaldırılacak şeyin üstünü tamamen boyayın. Yama, fotoğrafın kendisinden, telefonun içinde yapılır.
+Tek parmakla boyayın. İki parmakla yakınlaştırın.
+Tüm fırça izlerini sil
+Bozulma
+Işık sızması
+Tarih damgası
+Efekti kaldır
+Şiddet
+Efekt şiddeti
+Işık sızmasını kaldır
+Başka bir sızma dene
+Sızmayı değiştir
+Parlaklık
+Sızma parlaklığı
+Toz
+Çizik
+Yanık kenar
+Çerçeveyi kaldır
+Çerçeve rengi
+Tarihi köşeye bas
+Tarih bas
+Tarihi kaldır
+Fotoğraf üstünde yazı
+Fotoğrafa yerleştir
+Yazı ekle
+Yazı yapıştır
+Yazı fotoğrafla birlikte, film greninin üstüne basılır.
+Düzenlemek için fotoğraftaki yazıya dokunun.
+Metni düzenle
+Hizala
+Tümü büyük harf
+Yazıyı kopyala
+Yazı kopyalandı
+Başka yazı ekle
+Yazıyı sil
+Boyut
+Yazı boyutu
+Yazıyı döndür
+Böl
+Hız
+Ses ve yön
+Kalan {}, toplam {}. Sonuç süresi {}.
+Seçili bölümün hızı
+Hız {}×
+Yavaş bölümü yumuşat
+Yumuşat
+Yumuşatma yok
+Geriye
+İleri ve geri
+Sessiz
+Zaman çizelgesi, başlangıç {}, bitiş {} saniye
+# lib/ui/screens/export.dart
+Hiện, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor
+{} kaydedildi, {} dışa aktarılamadı
+Hiện albümüne kaydedildi
+{} fotoğraf Hiện albümüne kaydedildi
+Telefonda yer kalmadı
+Telefona kaydedilemedi
+Dışa aktarılamadı. Daha küçük bir boyut deneyin.
+Basılıyor
+Kare {}, toplam {}. 
+Başka uygulamaları kullanabilirsiniz, Hiện arka planda çalışmayı sürdürür.
+Bitene kadar uygulamayı açık tutun.
+İptal
+{} fotoğrafı dışa aktar
+Çözünürlük
+Uzun kenar
+Tam boyut
+JPG kalitesi
+Konumu ekle
+Telefona kaydet
+Paylaş
+# lib/ui/screens/home.dart
+Fotoğraf veya video içe aktar
+Telefonun galerisinden
+Montaj
+Fotoğraf, video ve yazıyı birleştirin
+Kolaj
+Tek tuvalde birkaç fotoğraf
+Telefonun galerisi açılamadı
+{} fotoğraf ışık masasına kondu
+{} fotoğraf içe aktarıldı. {}
+Tür
+Düzenleme
+Düzenlenmiş
+Düzenlenmemiş
+Yayınlanmış
+Yayınlanmamış
+Yalnızca favoriler
+Fotoğraflarda simgeleri göster
+Işık masası, {} fotoğraf
+Fotoğrafları filtrele
+Oluştur
+Masada henüz bir şey yok. İlk makaranızı çekin ya da var olan fotoğraflarınızı içe aktarın.
+Filtreye uyan bir şey yok.
+Fotoğraf içe aktar
+Filtreyi temizle
+En yeni fotoğraf
+Makarada {} poz var, henüz kimse görmedi.
+Kamerayı açmak için aşağı çekin.
+Takılı film: {}.
+Makarayı banyo et
+favori
+düzenlenmiş
+{1}.{2}
+Düzenlemeler değiştirilsin mi?
+Bazı fotoğraflar zaten düzenlenmiş. Stil değişecek; kırpma, yazı ve fırça izleri kalacak.
+Değiştir
+{} fotoğraf işaretlendi
+Tümünü işaretle
+İşaretleri kaldır
+Stil kopyalandı. Başka fotoğrafları işaretleyip Stil yapıştır seçeneğine dokunun.
+Stil yapıştırıldı
+Tarif
+Kullanılan tarif: {}
+Çoğalt
+Sil
+{} fotoğraf silinsin mi?
+Orijinaller ve Hiện içindeki tüm düzenlemeler silinecek. Telefona kaydedilen kopyalar etkilenmez.
+Önce fotoğraf veya video işaretleyin
+Kolaj yalnızca hareketsiz fotoğraf alır
+İlk 5 taneyle devam edilsin mi?
+Tek seferde en fazla 5 tane eklenebilir. Montajı açtıktan sonra daha fazlasını ekleyebilirsiniz.
+Devam et
+# lib/ui/screens/publish.dart
+İlk 10 tanesi yayınlansın mı?
+Sosyal ağlar gönderi başına en fazla 10 tane kabul eder.
+-
+{} filmi
+Fotoğraflar hazırlanamadı
+Yazınız kopyalandı. Metin kutusu boşsa {} uygulamasına yapıştırın.
+bu serinin tamamını
+bu dosyayı
+{} uygulaması {} kabul etmiyor. Diğer uygulamalar seçeneğini deneyin.
+Tema: {}
+Bu kare hakkında bir şey söyleyin
+Etiket ekle: {}
+Basılıyor: %{}
+Şuraya götür
+Yayınla: {}
+Nerede yayınlanacağını seçin
+Diğer uygulamalar
+Hiện fotoğrafı basar ve seçtiğiniz uygulamayı açar. Orada zaten var olan hesabınızla yayınlarsınız. Konum asla birlikte gitmez.
+Yayınlanacak fotoğraf veya videoları seçin
+Bu haftanın teması, {} gün kaldı
+Çekime çık
+Daha fazla yayınla
+Yayınla
+Önceki temalar
+Önceki temalar, yaptığınız: {}
+Henüz bir şey gönderilmedi
+Gönderildi, {} fotoğraf
+{}, gönderi {}
+Bunu yaptınız
+# lib/ui/screens/settings.dart
+ışık masasında
+kullanılan makara
+gönderilen
+En çok kullanılan film: {}
+En çok kullanılan
+Sürüm {}
+Işık
+Karanlık oda
+Gün ışığı
+Telefona göre
+Daha az hareket
+Dalgalanmaları, eğim efektlerini ve ekran geçişlerini kapatır.
+Halkaları çevirirken titreşim
+Kamera
+Açılışta kamerayı aç
+Her yere dokunarak çek
+Tüm vizör deklanşör olur. Odaklamak için basılı tutun.
+Yüzlere odaklan
+Fotoğraf çekerken odak ve ışık en yakındaki kişiyi izler. Kimse tanımlanmaz, hiçbir şey saklanmaz.
+Fotoğraflar ancak banyodan sonra görünür. Her makarada {} poz var.
+Çekerken konumu kaydet
+Yalnızca telefonda saklanır.
+Dışa aktarırken konumu ekle
+Her dışa aktarmada değiştirilebilir. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
+Tüm fotoğrafları dışa aktar
+Işık masasında {} fotoğraf
+Dil
+Hiện hakkında
+Kılavuz
+Uygulamayı puanla
+Görüş yaz
+Kullanım koşulları
+Gizlilik
+Açık kaynak lisansları
+Çekim: ortadaki kırmızı düğmeye dokunun ya da ışık masasını sertçe aşağı çekin. Odaklamak için sahneye dokunun, ışığı başka yerden ölçmek için güneş halkasını sürükleyin. Filmi ve banyoyu değiştirmek için deklanşörün yanındaki kasete dokunun. Telefon elle ayara izin veriyorsa pozlama düğmesi ISO ve enstantane ayarlarını da açar.
+Mühürlü makara: kameradaki kilit düğmesini etkinleştirin. Fotoğraflar siz banyo edene kadar makarada kalır; telefonu hafifçe sallarsanız daha çabuk belirirler.
+Banyo: bir fotoğrafı açıp Banyo et düğmesine dokunun. Film değiştirmek için yana kaydırın, daha derin renk için kaseti yukarı çekin. Deney şişesi düğmesi banyoyu değiştirir. Orijinali görmek için fotoğrafı basılı tutun. Saat düğmesi yapılan tüm adımları gösterir, her adım tek başına kaldırılabilir.
+Stili başka fotoğraflara kopyalama: ışık masasında bir fotoğrafı basılı tutun, Stil kopyala seçeneğine dokunun, diğer fotoğrafları işaretleyin ve Stil yapıştır seçeneğine dokunun. Sık kullandığınız stilleri tarif olarak kaydedin.
+Montaj ve kolaj: birkaç fotoğraf işaretleyin, sonra Montaj veya Kolaj seçin. Yalnızca bir katmanı banyo etmek için o katmana iki kez dokunun.
+Fotoğraf getirme: ışık masasındaki artı işaretine dokunun ya da başka bir uygulamada Paylaş deyip Hiện uygulamasını seçin. Doğrudan kameraya geçmek için ana ekrandaki Hiện simgesini basılı tutun.
+Hızlı bakış: fotoğraf işaretlerken başka bir fotoğrafı basılı tutun.
+Yayınlama: Yayınla sekmesini açın, fotoğrafları seçin, birkaç söz yazın ve istediğiniz uygulamaya dokunun. Instagram ve Facebook fotoğrafla birlikte yazı kabul etmez, bu yüzden Hiện yapıştırmanız için yazıyı kopyalar.
+Videoların dışa aktarılması uzun sürer çünkü her kare banyo edilir. Android telefonlarda bu sırada başka uygulamaları kullanabilirsiniz.
+Fotoğraflarınız sizindir. İster çekin, ister içe aktarın, ister yayınlayın, Hiện onlar üzerinde hiçbir hak almaz.
+Bir fotoğrafı başka bir uygulamaya götürdüğünüzde o uygulamanın koşulları geçerli olur.
+Uygulama olduğu gibi sunulur. Fotoğraflar uygulamanın özel klasöründe durur ve uygulama kaldırılınca silinir, bu yüzden önemli olanları telefona aktarın.
+Hiện uygulamasında hesap yoktur, sunucu yoktur ve ağ erişimi istenmez. Fotoğraflar, videolar ve tüm düzenlemeler telefonunuzda, uygulamanın özel klasöründe kalır.
+Işık ölçümü, odak için yüz bulma, film önerileri ve nesne kaldırma telefonda çalışır, yüzlerle ilgili hiçbir şey saklanmaz. İzleme yoktur, reklam yoktur.
+Konum yalnızca Ayarlar bölümünde açarsanız kaydedilir ve yalnızca dışa aktarırken eklemeyi seçerseniz telefondan çıkar. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
+Bir sosyal ağ seçtiğinizde Hiện basılmış fotoğrafı telefonunuzdaki o uygulamaya verir. O andan sonra fotoğraftan o uygulama sorumludur.
+# lib/ui/screens/shelf.dart
+Film rafını düzenle
+Henüz favori film yok. Birini açıp kalbe dokunun.
+Kameraya tak
+Örneği gör
+Tarif defteri
+Tarifleri yönet
+Sevdiğiniz bir renk yakaladığınızda tarif olarak kaydedin ve bütün bir seride kullanın.
+{} elle ayar
+renk renk
+Geri
+Bu filmi favorilere ekle
+Film kaseti {}, döndürmek için kaydırın
+{} ISO {}, uygun olduğu tür: {}.
+Banyo
+Örnek {}
+Bu filmle bir fotoğraf banyo et
+Bu filmle banyo ettiğiniz fotoğraflar
+Düzenle
+Rafta görünen gruplar
+En az bir grup kalmalı
+Film sırası, değiştirmek için basılı tutup sürükleyin
+Ayar araçlarının sırası
+Tarifi düzenle
+Tarif adı
+Kaydet
+Tarif defterine yazıldı
+Renk {}
+Defter boş. Banyo ekranından tarif kaydedin.
+Sil: {}
+Silinsin mi: {}?
+Bu tarifi kullanan fotoğraflar değişmez.
+Tarif defteri boş. Önce banyo ekranından bir tarif kaydedin.
+Deneme baskısı
+Daha küçük
+Daha büyük
+# lib/ui/screens/viewer.dart
+Orijinale dön
+Tüm düzenlemeler kaldırılsın mı?
+Bu fotoğraf ilk çekildiği hâline dönecek.
+Tümünü kaldır
+Işık masasına bir kopya eklendi
+Bilgi
+Bu fotoğraf silinsin mi?
+Orijinal ve Hiện içindeki düzenlemeler silinecek.
+Çekildi
+Eklendi
+Süre
+Konum
+Sosyal ağlar
+Gönderildi
+Gönderilmedi
+Bu fotoğraf silindi
+Montaja devam et
+Banyo et
+Dışa aktar veya paylaş
+Sosyal ağlarda yayınla
+Bu fotoğraf açılamadı
+Fotoğraf. Orijinali görmek için basılı tutun
+# lib/ui/screens/welcome.dart
+Cebinize sığan bir karanlık oda. Küvete dokunun ve görün.
+İlk makaranızı seçin
+{}. {} Değiştirmek için yana kaydırın, filmi uzatıp rengi derinleştirmek için yukarı çekin.
+Fotoğraflarınız sizde kalır
+Her şey telefonda kalır; hesap yok, reklam yok. Hiện kamera iznini yalnızca kamerayı açtığınızda, galeri iznini yalnızca fotoğraf içe aktarırken veya kaydederken ister.
+Kırmızı ışığı yak
+İleri
+# lib/ui/theme.dart
+Vazgeç
+# lib/ui/widgets/parts.dart
+-
+Film {}, ISO {}. {}
+Hızlı bakışı kapat

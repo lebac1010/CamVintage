@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện использует камеру, чтобы вы могли снимать фото и видео.";
+"NSMicrophoneUsageDescription" = "Hiện записывает звук, пока вы снимаете видео.";
+"NSPhotoLibraryUsageDescription" = "Hiện читает выбранные вами фото, чтобы положить их на светостол.";
+"NSPhotoLibraryAddUsageDescription" = "Hiện сохраняет проявленные фото в вашу медиатеку.";
+"NSLocationWhenInUseUsageDescription" = "Hiện записывает в фото место съёмки, когда вы это включаете.";
+"NSMotionUsageDescription" = "Hiện использует наклон телефона, чтобы свет на кассетах следовал за вашей рукой.";
+"GO_CAMERA" = "Камера";
+"GO_IMPORT" = "Импорт фото";
+"GO_POST" = "Выложить фото";

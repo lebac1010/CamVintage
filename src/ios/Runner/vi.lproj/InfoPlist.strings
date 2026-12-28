@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "Hiện dùng máy ảnh để bạn chụp ảnh và quay video.";
+"NSMicrophoneUsageDescription" = "Hiện thu tiếng khi bạn quay video.";
+"NSPhotoLibraryUsageDescription" = "Hiện đọc những ảnh bạn chọn để đặt lên bàn soi.";
+"NSPhotoLibraryAddUsageDescription" = "Hiện lưu ảnh đã tráng vào thư viện của bạn.";
+"NSLocationWhenInUseUsageDescription" = "Hiện ghi nơi chụp vào ảnh khi bạn bật mục này.";
+"NSMotionUsageDescription" = "Hiện dùng độ nghiêng của máy để ánh sáng trên cuộn phim đi theo tay bạn.";
+"GO_CAMERA" = "Máy ảnh";
+"GO_IMPORT" = "Nhập ảnh";
+"GO_POST" = "Đăng ảnh";

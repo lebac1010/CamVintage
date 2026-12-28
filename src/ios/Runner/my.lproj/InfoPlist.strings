@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "သင် ပုံနဲ့ဗီဒီယို ရိုက်နိုင်ဖို့ Hiện က ကင်မရာကို သုံးပါတယ်။";
+"NSMicrophoneUsageDescription" = "သင် ဗီဒီယိုရိုက်နေစဉ် Hiện က အသံဖမ်းပါတယ်။";
+"NSPhotoLibraryUsageDescription" = "သင်ရွေးတဲ့ပုံတွေကို အလင်းခုံပေါ်တင်ဖို့ Hiện က ဖတ်ပါတယ်။";
+"NSPhotoLibraryAddUsageDescription" = "ဆေးပြီးသားပုံတွေကို Hiện က သင့်ပုံတိုက်ထဲ သိမ်းပါတယ်။";
+"NSLocationWhenInUseUsageDescription" = "ဒါကို ဖွင့်ထားရင် Hiện က ရိုက်တဲ့နေရာကို ပုံထဲ မှတ်ပါတယ်။";
+"NSMotionUsageDescription" = "ဖလင်လိပ်ပေါ်က အလင်းက သင့်လက်နောက် လိုက်ဖို့ Hiện က ဖုန်းစောင်းတာကို သုံးပါတယ်။";
+"GO_CAMERA" = "ကင်မရာ";
+"GO_IMPORT" = "ပုံသွင်း";
+"GO_POST" = "ပုံတင်";

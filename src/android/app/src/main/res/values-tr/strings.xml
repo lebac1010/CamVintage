@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">Kamera</string>
+    <string name="go_import">Fotoğraf içe aktar</string>
+    <string name="go_post">Fotoğraf yayınla</string>
+    <string name="open_edit">Hiện ile banyo et</string>
+</resources>

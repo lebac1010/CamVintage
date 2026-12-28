@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">Cámara</string>
+    <string name="go_import">Importar fotos</string>
+    <string name="go_post">Publicar fotos</string>
+    <string name="open_edit">Revelar con Hiện</string>
+</resources>

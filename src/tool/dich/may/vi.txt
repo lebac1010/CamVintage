@@ -1,0 +1,10 @@
+Hiện dùng máy ảnh để bạn chụp ảnh và quay video.
+Hiện thu tiếng khi bạn quay video.
+Hiện đọc những ảnh bạn chọn để đặt lên bàn soi.
+Hiện lưu ảnh đã tráng vào thư viện của bạn.
+Hiện ghi nơi chụp vào ảnh khi bạn bật mục này.
+Hiện dùng độ nghiêng của máy để ánh sáng trên cuộn phim đi theo tay bạn.
+Máy ảnh
+Nhập ảnh
+Đăng ảnh
+Tráng bằng Hiện

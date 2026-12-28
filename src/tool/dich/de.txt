@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Foto
+Video
+Montage
+Collage
+Sommerabend
+Stadt bei Nacht
+Altes Zeitungspapier
+Dieses Video hat keine Länge.
+RAW-Dateien (.{}) können noch nicht gelesen werden. Exportiere sie zuerst als JPG oder HEIC.
+Diese Datei kann nicht gelesen werden.
+Video wird erstellt
+# lib/domain/board.dart
+Normal
+Multiplizieren
+Screen
+Überlagern
+Abdunkeln
+Aufhellen
+Weiches Licht
+Hartes Licht
+Differenz
+Ausschluss
+Luminanz
+Farbe
+Randlos
+Breiter Rand
+Geteilt
+Nebeneinander
+Eins groß, zwei klein
+Viererraster
+Drei Streifen
+Treppe
+Leuchttisch
+# lib/domain/edit.dart
+Belichtung
+Kontrast
+Lichter
+Tiefen
+Temperatur
+Tönung
+Sättigung
+Hautton
+Klarheit
+Schärfe
+Verblassen
+Vignette
+Korn
+Korngröße
+Lichthof
+Tiefen tönen
+Lichter tönen
+Begradigen
+Seitlich kippen
+Vertikal kippen
+Ohne
+VHS-Band
+Farbsaum
+Bildrauschen
+Kaleidoskop
+Doppelbelichtung
+Dreifachbelichtung
+8-mm-Kamera
+Scanfehler
+Rückwand auf
+Rote Ecke
+Streifen
+Prisma
+Blendenfleck
+Papierrand
+Schwarzer Rand
+Sofortbild
+35-mm-Filmrand
+Hängerahmen
+Farbrand
+8-mm-Film
+16-mm-Film
+120er-Film
+Risskante
+Rot
+Orange
+Gelb
+Grün
+Blau
+Lila
+# lib/domain/film.dart
+Straße
+Sonne
+Porträt
+Nacht
+Schwarzweiß
+Damals
+Schräg
+Nominal
+Genau wie vom Hersteller empfohlen.
+Push
+Längeres Bad: härter, gröber, lichthungrig.
+Pull
+Kürzeres Bad: sanft, blass, schont die Lichter.
+Bleach Bypass
+Das Silber bleibt drin: schwer, matt, wenig Farbe.
+Crossentwicklung
+Die falsche Chemie: Die Farben geraten aus der Spur.
+Abgelaufen
+In der Schublade vergessen: trüb, mit Lilastich.
+Gehweg
+Moosgrüne Schatten, Haut gerade warm genug.
+Opferpapier
+Papierrot, Foliengold, harter Kontrast.
+Laterne
+Straßen in der Dämmerung, Blau mit Hang zu Grün.
+Zementfliese
+Sanfte Glasuren, saubere Neutraltöne.
+Platzregen
+Silbergrau, ein Hauch Blau, nasse Straßen.
+Rikscha
+Holzbraun, Dunkelrot, ohne Eile.
+Meersalz
+Mittag am Meer, ausgebranntes Weiß, klares Blau.
+Reife Mango
+Honiggelb, warme Schatten.
+Reisterrassen
+Junges Grün in Schichten, blasser Himmel.
+Flammenbaum
+Sommerrot, helle Haut, cyanblauer Himmel.
+Treibsand
+Trockenes Beige, von der Sonne gebleicht.
+Lotusteich
+Puderrosa auf wässrigem Grün.
+Seide
+Glatte Haut, sehr sanfte Übergänge.
+Rosige Wangen
+Gesundes Rosa auf mildem Grund.
+Zuhause
+Gelbes Küchenlicht, ganz vertraut.
+Monsun
+Kalt und klar, die Haut bleibt lebendig.
+Ao Dai
+Elfenbeinweiß, klassischer Kontrast.
+Sommersprossen
+Klare Details, ehrliche Farben.
+Leuchtreklame
+Auslaufendes Neon, tiefes Schwarz.
+Natriumlampe
+Das Natriumorange früherer Jahre.
+Nachtmarkt
+Rot gegen Blau, laut.
+Fahler Mond
+Silberblau, fast einfarbig.
+Karaoke
+Pink und Lila, glühend, leicht beschwipst.
+Tusche
+Dichtes Schwarz, Weiß wie Büttenpapier.
+Kohle
+Grobes Korn, dichte Schatten.
+Rauch
+Lange Grautöne, helles Schwarz.
+Roter Himmel
+Rotfilter, die Wolken treten hervor.
+Perle
+Fein, mit Hang zu kaltem Silber.
+Passbild
+Sepia aus dem Fotostudio.
+Bezugsschein
+Verblasst, grünlich, silbriges Schwarz.
+Omas Album
+Vergilbt am Rand der Erinnerung.
+Rummel 88
+Billig gedruckt, viel Spaß.
+Magnetband
+Auslaufendes Rot, kaltes Videoblau.
+Knipse 2004
+Kleiner Sensor, harter Blitz, blasser Himmel.
+Freiluftkino
+Kino-Orange und Blau, die Haut tritt hervor.
+Falsches Bad
+Falsche Chemie, rebellische Farben.
+Infrarot
+Blätter werden rosa, der Himmel wird zu Tinte.
+Silberbad
+Ohne Bleichbad: hart, blass, schwer.
+Abgelaufen 1997
+Lilastichig, schief, unberechenbar.
+Bernstein
+Ein einziger Bernsteinton, von innen heraus.
+# lib/domain/prompts.dart
+Licht durch eine Tür
+Such dir eine Tür und lass das Licht die Geschichte erzählen.
+Stell dich schräg hin, fotografiere nicht direkt ins Licht
+Verringere die Belichtung, damit der Lichtstrahl seine Form behält
+Eine einzige Farbe
+Das ganze Bild dreht sich um eine Farbe.
+Geh näher ran, bis die anderen Farben verschwunden sind
+Probier bei den anderen Farben eine negative Sättigung
+Fremde von hinten
+Erzähl von einem Menschen, ohne ein Gesicht zu zeigen.
+Haltung und Hände sagen viel
+Frag vorher, wenn du nah dran bist
+Regen
+Es regnet, und du hast die Kamera trotzdem dabei.
+Nachtfilme lieben Straßenlaternen auf nassem Asphalt
+Stell auf die Tropfen an der Scheibe scharf
+Frühstück
+Fotografiere, was du heute Morgen wirklich gegessen hast.
+Fensterlicht reicht
+Halb leere Schüsseln zählen auch
+Diagonalen
+Lass eine Diagonale den Blick führen.
+Treppen, Schatten, Stromleitungen
+Halte die Kamera absichtlich schräg
+Niemand da
+Ein Ort, der sonst voll ist, während er leer ist.
+Geh sehr früh los
+Lass leeren Raum den größten Teil des Bildes einnehmen
+Hände
+Hände, die gerade etwas tun.
+Geh näher ran, als du denkst
+Schwarzweißfilm bringt Strukturen zur Geltung
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+Das Video wurde geschlossen
+# lib/main.dart
+Filme
+Kamera öffnen
+Posten
+Ich
+# lib/ui/arrivals.dart
+Einige Dateien können nicht gelesen werden.
+Einige Dateien konnten nicht kopiert werden, vielleicht ist das Handy voll.
+{} [Foto|Fotos] auf den Leuchttisch gelegt.
+# lib/ui/player.dart
+Video abspielen oder anhalten
+Dieses Video kann nicht abgespielt werden
+# lib/ui/rate.dart
+Der App-Store ließ sich nicht öffnen
+Was stimmt noch nicht?
+Senden
+Feedback zu Hiện: {}
+# lib/ui/screens/board_room.dart
+Foto oder Video
+Text
+Auf dem Bild platzieren
+Rechteck
+Oval
+Dreieck
+Kopierte Ebene einfügen
+Format und Layout
+Füge zuerst Fotos hinzu, dann wähle ein Layout
+Hintergrundfarbe
+Diese Farbe für alle Szenen verwenden
+Szene {}
+Szenenlänge
+{} s
+Diese Länge für alle Szenen verwenden
+Szene duplizieren
+Szene löschen
+Die Montage konnte nicht gespeichert werden
+Zum Bild hinzufügen
+Deckkraft
+Mischen
+Lautstärke
+Diese Ebene entwickeln
+Foto ersetzen
+Text bearbeiten
+Fertig
+Schrift ändern
+Nach vorne
+Nach hinten
+Spiegeln
+Vertikal spiegeln
+Ebene kopieren
+Ebene kopiert. Du kannst sie in einer anderen Szene einfügen.
+Ebene duplizieren
+Ebene löschen
+Szene hinzufügen
+Szene {}, {} s
+Tippe auf die gewählte Szene, um ihre Länge zu ändern. Halte und zieh sie, um sie zu verschieben.
+Gesamtlautstärke
+Ton {}
+Schließen
+Format, Layout und Hintergrund
+Rückgängig
+Wiederholen
+Export
+Stopp
+Abspielen
+Hinzufügen
+Tippe auf eine Ebene, um sie anzupassen. Tippe doppelt, um sie zu entwickeln.
+Entwurf behalten?
+Er wartet auf dem Leuchttisch, du kannst ihn jederzeit öffnen.
+Verwerfen
+Behalten
+Auf dem Leuchttisch ist nichts Passendes
+Wähle ein Foto
+Wähle bis zu {}
+{} hinzufügen
+Höchstens {} auf einmal
+# lib/ui/screens/camera.dart
+Loop
+Das Video wird stumm: Der Zugriff aufs Mikrofon fehlt
+Hiện darf die Kamera nicht verwenden. Erlaube es in den Einstellungen deines Handys und versuch es noch einmal.
+Die Kamera dieses Handys ließ sich nicht öffnen.
+Belichtung
+Wärme
+ISO
+Verschluss
+Zurück zur Belichtungsautomatik
+Fokus und Licht sperren
+Auto
+Die Rolle ist voll. Entwickle sie auf dem Leuchttisch.
+Das hat nicht geklappt. Versuch es noch einmal.
+Die Aufnahme ist nicht gestartet
+Der Clip konnte nicht gespeichert werden
+Dieses Objektiv hat keinen Blitz
+{} [Gesicht|Gesichter] gefunden
+Messpunkt, zum Trennen vom Fokus ziehen
+Kamera schließen
+aus
+automatisch
+an
+Dauerlicht
+Blitz: {}
+Selbstauslöser: {}
+Gitterlinien
+Belichtung, ISO, Verschluss, Fokussperre
+Versiegelte Rolle
+Versiegelte Rolle: Mach {} Aufnahmen und sieh sie erst nach dem Entwickeln.
+Siegel geöffnet. Fotos erscheinen sofort.
+Einstellungen öffnen
+Noch einmal
+{}-fach zoomen
+{}×
+belichtet
+Letzte Aufnahme ansehen
+kein Film
+Eingelegter Film: {}. Zum Wechseln tippen
+Pur
+Zwischen Front- und Rückkamera wechseln
+Kein Film
+Genau das, was die Kamera sieht.
+Auslösen
+Aufnahme beenden
+Aufnehmen
+Halten, um einen Loop aufzunehmen
+# lib/ui/screens/develop.dart
+Keine Rolle wartet mehr aufs Entwickeln.
+Zurück zum Leuchttisch
+Diese Aufnahme ist beschädigt und kann nicht gelesen werden.
+Favoriten
+Auf den Leuchttisch legen
+Nächste Aufnahme
+Schüttle das Handy sanft oder streich über das Papier, damit das Bad schneller wirkt.
+# lib/ui/screens/editor.dart
+Film
+Anpassen
+Zuschnitt
+Zeit
+Pinsel
+Effekte
+Rahmen
+Weitermachen?
+Du warst gerade dabei, dieses Foto zu entwickeln.
+Fortsetzen
+Änderungen verwerfen?
+Was du gerade angepasst hast, geht verloren.
+Speichern hat nicht geklappt. Versuch es noch einmal.
+Bisherige Schritte
+Nur diesen Schritt entfernen
+Zurück zum Anfang
+Rezept speichern
+Look kopieren
+Look kopiert
+Look einfügen
+Rezept verwenden
+Rezept {}
+Als Rezept speichern
+Als neue Kopie speichern
+Alle Änderungen löschen
+Dieser Bereich konnte nicht entfernt werden
+Abdunkeln
+Aufhellen
+Hintergrund wird ausgebessert
+Zuschnittrahmen
+Zuschneiden
+Text platzieren
+# lib/ui/screens/editor_model.dart
+Anfang
+Diese Datei konnte nicht geöffnet werden
+Schritt entfernt: {}
+Unfertige Arbeit wiederhergestellt
+Objekt entfernen
+# lib/ui/screens/editor_panels.dart
+Film entfernen
+Film {}
+Bad: {}
+Bad: {}
+Alle
+Passt zum Foto
+Zuletzt
+Probeabzug mit allen Filmen
+Hier sind noch keine Filme
+Filmstärke
+Aus den Favoriten entfernt
+{} zu den Favoriten hinzugefügt
+Wische, um einen Film zu wählen. Zieh die Patrone hoch für kräftigere Farben.
+Stärke
+Charakter
+Filmcharakter
+Filmwärme
+Je Farbe
+Messung
+Stärke der Messung
+Farbton
+Sättigung
+Helligkeit
+Farbton
+Sättigung
+Helligkeit
+Farbe {}, {}
+Tönungsfarbe
+Einzelfarben zurücksetzen
+Zurücksetzen
+Frei
+Original
+Format {}
+Um 90 Grad drehen
+Drehen
+Spiegeln
+Kleiner Pinsel
+Mittlerer Pinsel
+Großer Pinsel
+Übermale, was weg soll. Der Hintergrund wird aus dem Foto selbst ergänzt, direkt auf dem Handy.
+Male mit einem Finger. Zoome mit zweien.
+Alle Striche wegwischen
+Verzerrung
+Lichteinfall
+Datumsstempel
+Effekt entfernen
+Intensität
+Effektintensität
+Lichteinfall entfernen
+Anderen Lichteinfall probieren
+Lichteinfall ändern
+Helligkeit
+Helligkeit des Lichteinfalls
+Staub
+Kratzer
+Brandkante
+Rahmen entfernen
+Rahmenfarbe
+Datum in die Ecke drucken
+Datum drucken
+Datum entfernen
+Text auf dem Foto
+Auf dem Foto platzieren
+Text hinzufügen
+Text einfügen
+Der Text wird mit dem Foto gedruckt, über dem Filmkorn.
+Tippe auf den Text im Foto, um ihn zu bearbeiten.
+Text ändern
+Ausrichten
+Großbuchstaben
+Text kopieren
+Text kopiert
+Weiterer Text
+Text löschen
+Größe
+Textgröße
+Text drehen
+Schneiden
+Tempo
+Ton und Richtung
+{} von {} bleiben. Das Ergebnis ist {} lang.
+Tempo des gewählten Abschnitts
+Tempo {}×
+Langsamen Teil glätten
+Glätten
+Nicht glätten
+Rückwärts
+Hin und zurück
+Stumm
+Zeitachse, von {} bis {} s
+# lib/ui/screens/export.dart
+Hiện braucht die Erlaubnis, Fotos auf dem Handy zu speichern
+{} gespeichert, {} nicht exportiert
+Im Album Hiện gespeichert
+{} im Album Hiện gespeichert
+Auf dem Handy ist kein Platz mehr
+Konnte nicht auf dem Handy gespeichert werden
+Der Export ist fehlgeschlagen. Versuch es mit einer kleineren Größe.
+Wird gedruckt
+Bild {} von {}. 
+Du kannst ruhig andere Apps nutzen, Hiện arbeitet im Hintergrund weiter.
+Lass die App offen, bis alles fertig ist.
+Abbrechen
+{} [Foto|Fotos] exportieren
+Auflösung
+Lange Kante
+Volle Größe
+JPG-Qualität
+Mit Standort
+Auf Handy sichern
+Teilen
+# lib/ui/screens/home.dart
+Fotos oder Videos importieren
+Aus der Mediathek des Handys
+Montage
+Verbinde Fotos, Videos und Text
+Collage
+Mehrere Fotos in einem Bild
+Die Mediathek des Handys ließ sich nicht öffnen
+{} [Foto|Fotos] auf den Leuchttisch gelegt
+{} [Foto|Fotos] importiert. {}
+Art
+Bearbeitung
+Bearbeitet
+Unbearbeitet
+Gepostet
+Nicht gepostet
+Nur Favoriten
+Symbole auf Fotos zeigen
+Leuchttisch, {} [Foto|Fotos]
+Fotos filtern
+Erstellen
+Noch liegt nichts auf dem Tisch. Mach deine erste Rolle voll oder importiere Fotos, die du schon hast.
+Nichts passt zum Filter.
+Fotos importieren
+Filter löschen
+Neuestes Foto
+{} [Aufnahme|Aufnahmen] in der Rolle, noch von niemandem gesehen.
+Zieh nach unten, um die Kamera zu öffnen.
+Eingelegt: {}.
+Rolle entwickeln
+Favorit
+bearbeitet
+{}.{}.
+Bearbeitung ersetzen?
+Einige Fotos sind schon bearbeitet. Der Look wird ersetzt, Zuschnitt, Text und Pinselstriche bleiben.
+Ersetzen
+{} markiert
+Alle markieren
+Markierung aufheben
+Look kopiert. Markiere andere Fotos und wähle Look einfügen.
+Look eingefügt
+Rezept
+Gemischt nach {}
+Duplizieren
+Löschen
+{} [Foto|Fotos] löschen?
+Die Originale und alle Änderungen in Hiện gehen verloren. Auf dem Handy gespeicherte Kopien bleiben.
+Markiere zuerst Fotos oder Videos
+Eine Collage nimmt nur Fotos auf
+Mit den ersten 5 weitermachen?
+Es lassen sich höchstens 5 auf einmal hinzufügen. Weitere kannst du danach ergänzen.
+Weiter
+# lib/ui/screens/publish.dart
+Die ersten 10 posten?
+Soziale Netzwerke nehmen höchstens 10 pro Beitrag.
+-
+Film {}
+Die Fotos konnten nicht vorbereitet werden
+Dein Text ist kopiert. Füge ihn in {} ein, falls das Textfeld leer ist.
+die ganze Serie
+diese Datei
+{} nimmt {} nicht an. Probier Andere Apps.
+Thema: {}
+Sag etwas zu diesem Bild
+Tag #{} hinzufügen
+Wird gedruckt, {} %
+Weitergeben an
+Auf {} posten
+Wähle, wo du postest
+Andere Apps
+Hiện druckt das Foto und öffnet die App deiner Wahl. Du postest mit dem Konto, das du dort schon hast. Der Standort geht nie mit.
+Fotos oder Videos zum Posten wählen
+Thema der Woche, noch {} [Tag|Tage]
+Losziehen
+Mehr posten
+Posten
+Frühere Themen
+Frühere Themen, {} davon gemacht
+Noch nichts verschickt
+Verschickt, {} [Foto|Fotos]
+Verschickt: {} {}
+Geschafft
+# lib/ui/screens/settings.dart
+auf dem Tisch
+Rollen belichtet
+verschickt
+Meistgenutzter Film: {}
+Meistgenutzt
+Version {}
+Licht
+Dunkelkammer
+Tageslicht
+Wie Handy
+Weniger Bewegung
+Schaltet Wellen, Neigungseffekte und Bildschirmübergänge aus.
+Beim Drehen der Regler vibrieren
+Kamera
+Kamera beim Start öffnen
+Tippen löst überall aus
+Der ganze Sucher wird zum Auslöser. Halten, um scharf zu stellen.
+Auf Gesichter scharf stellen
+Beim Fotografieren folgen Fokus und Licht der nächsten Person. Niemand wird erkannt, nichts wird gespeichert.
+Fotos erscheinen erst nach dem Entwickeln. {} Aufnahmen pro Rolle.
+Standort beim Fotografieren speichern
+Bleibt nur auf dem Handy.
+Standort beim Export mitgeben
+Lässt sich bei jedem Export ändern. Beiträge in sozialen Netzwerken enthalten nie den Standort.
+Alle Fotos exportieren
+{} [Foto|Fotos] auf dem Leuchttisch
+Sprache
+Über Hiện
+Anleitung
+App bewerten
+Feedback schreiben
+Nutzungsbedingungen
+Datenschutz
+Open-Source-Lizenzen
+Fotografieren: Tippe auf den roten Knopf in der Mitte oder zieh den Leuchttisch kräftig nach unten. Tippe ins Motiv, um scharf zu stellen, und zieh den Sonnenring, um die Belichtung woanders zu messen. Tippe auf die Patrone neben dem Auslöser, um Film und Bad zu wechseln. Der Belichtungsknopf öffnet auch ISO und Verschluss, wenn das Handy manuelle Einstellungen erlaubt.
+Versiegelte Rolle: Schalte in der Kamera das Schloss ein. Die Fotos bleiben in der Rolle, bis du sie entwickelst. Schüttle das Handy sanft, dann erscheinen sie schneller.
+Entwickeln: Öffne ein Foto und wähle Entwickeln. Wische seitwärts, um den Film zu wechseln, und zieh die Patrone hoch für kräftigere Farben. Der Knopf mit dem Laborkolben wechselt das Bad. Halte das Foto gedrückt, um das Original zu sehen. Der Knopf mit der Uhr zeigt alle bisherigen Schritte, und jeder lässt sich einzeln entfernen.
+Look auf andere Fotos übertragen: Halte ein Foto auf dem Leuchttisch gedrückt, wähle Look kopieren, markiere die anderen und wähle Look einfügen. Looks, die du oft nutzt, speicherst du als Rezept.
+Montagen und Collagen: Markiere ein paar Fotos und wähle dann Montage oder Collage. Tippe doppelt auf eine Ebene, um nur diese Ebene zu entwickeln.
+Fotos hereinholen: Tippe auf das Plus auf dem Leuchttisch oder wähle in einer anderen App Teilen und dann Hiện. Halte das Hiện-Symbol auf dem Startbildschirm gedrückt, um direkt zur Kamera zu kommen.
+Schnellansicht: Halte beim Markieren ein beliebiges anderes Foto gedrückt.
+Posten: Öffne den Tab Posten, wähle Fotos, schreib ein paar Worte und tippe auf die gewünschte App. Instagram und Facebook nehmen keinen Text zu Fotos an, deshalb kopiert Hiện ihn für dich zum Einfügen.
+Der Export von Videos dauert eine Weile, weil jedes einzelne Bild entwickelt wird. Unter Android kannst du währenddessen ruhig andere Apps nutzen.
+Deine Fotos gehören dir. Hiện beansprucht keine Rechte daran, egal ob du fotografierst, importierst oder postest.
+Wenn du ein Foto in eine andere App mitnimmst, gelten die Bedingungen dieser App.
+Die App wird so bereitgestellt, wie sie ist. Fotos liegen im privaten Ordner der App und gehen verloren, wenn die App entfernt wird. Exportiere die wichtigen deshalb auf das Handy.
+Hiện hat keine Konten, keine Server und fragt nicht nach Netzwerkzugriff. Fotos, Videos und alle Änderungen bleiben im privaten Ordner der App auf deinem Handy.
+Belichtungsmessung, Gesichtersuche für den Fokus, Filmvorschläge und das Entfernen von Objekten laufen auf dem Handy, und nichts über Gesichter wird gespeichert. Es gibt kein Tracking und keine Werbung.
+Der Standort wird nur gespeichert, wenn du es in den Einstellungen einschaltest, und verlässt das Handy nur, wenn du ihn beim Export mitgibst. Beiträge in sozialen Netzwerken enthalten nie den Standort.
+Wenn du ein soziales Netzwerk wählst, übergibt Hiện das gedruckte Foto an diese App auf deinem Handy. Ab dann ist diese App für das Foto zuständig.
+# lib/ui/screens/shelf.dart
+Filmregal ordnen
+Noch keine Lieblingsfilme. Öffne einen Film und tippe auf das Herz.
+In Kamera einlegen
+Muster ansehen
+Rezeptbuch
+Rezepte verwalten
+Wenn dir ein Look richtig gut gelingt, speichere ihn als Rezept und nutze ihn für eine ganze Serie.
+{} manuelle [Anpassung|Anpassungen]
+je Farbe
+Zurück
+Diesen Film zu den Favoriten hinzufügen
+Filmpatrone {}, zum Drehen wischen
+{} ISO {}, passt zu: {}.
+Bad
+Muster {}
+Ein Foto mit diesem Film entwickeln
+Fotos, die du mit diesem Film entwickelt hast
+Ordnen
+Gruppen im Regal
+Mindestens eine Gruppe muss bleiben
+Reihenfolge der Filme, zum Ändern halten und ziehen
+Reihenfolge der Anpassungen
+Rezept bearbeiten
+Name des Rezepts
+Speichern
+Ins Rezeptbuch eingetragen
+Look {}
+Das Buch ist leer. Speichere Rezepte beim Entwickeln.
+{} löschen
+{} löschen?
+Fotos mit diesem Rezept ändern sich nicht.
+Das Rezeptbuch ist leer. Speichere zuerst beim Entwickeln ein Rezept.
+Probeabzug
+Kleiner
+Größer
+# lib/ui/screens/viewer.dart
+Zurück zum Original
+Alle Änderungen entfernen?
+Dieses Foto wird wieder so, wie es aufgenommen wurde.
+Alle entfernen
+Eine Kopie liegt jetzt auf dem Leuchttisch
+Info
+Dieses Foto löschen?
+Das Original und die Änderungen in Hiện gehen verloren.
+Aufgenommen
+Hinzugefügt
+Länge
+Standort
+Soziale Netzwerke
+Verschickt
+Nicht verschickt
+Dieses Foto wurde gelöscht
+Weiterbauen
+Entwickeln
+Exportieren oder teilen
+In sozialen Netzwerken posten
+Dieses Foto konnte nicht geöffnet werden
+Foto. Halten, um das Original zu sehen
+# lib/ui/screens/welcome.dart
+Eine Dunkelkammer für die Hosentasche. Berühr die Schale und schau, was passiert.
+Wähle deinen ersten Film
+{}. {} Wische seitwärts zum Wechseln, zieh hoch für mehr Film und kräftigere Farben.
+Deine Fotos bleiben bei dir
+Alles bleibt auf dem Handy, ohne Konto, ohne Werbung. Hiện fragt erst nach der Kamera, wenn du sie öffnest, und erst nach der Mediathek, wenn du Fotos importierst oder speicherst.
+Rotlicht einschalten
+Weiter
+# lib/ui/theme.dart
+Nicht jetzt
+# lib/ui/widgets/parts.dart
+-
+Film {}, ISO {}. {}
+Schnellansicht schließen

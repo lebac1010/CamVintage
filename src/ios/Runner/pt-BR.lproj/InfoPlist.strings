@@ -1,0 +1,9 @@
+"NSCameraUsageDescription" = "O Hiện usa a câmera para você tirar fotos e gravar vídeos.";
+"NSMicrophoneUsageDescription" = "O Hiện grava o som enquanto você filma.";
+"NSPhotoLibraryUsageDescription" = "O Hiện lê as fotos que você escolhe para colocá-las na mesa de luz.";
+"NSPhotoLibraryAddUsageDescription" = "O Hiện salva as fotos reveladas na sua galeria.";
+"NSLocationWhenInUseUsageDescription" = "O Hiện registra o local nas fotos quando você ativa esta opção.";
+"NSMotionUsageDescription" = "O Hiện usa a inclinação do celular para que a luz nos cartuchos acompanhe sua mão.";
+"GO_CAMERA" = "Câmera";
+"GO_IMPORT" = "Importar fotos";
+"GO_POST" = "Postar fotos";

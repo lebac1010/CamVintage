@@ -1,0 +1,10 @@
+Hiện usa la cámara para que puedas tomar fotos y grabar videos.
+Hiện graba el sonido mientras grabas video.
+Hiện lee las fotos que eliges para ponerlas en la mesa de luz.
+Hiện guarda las fotos reveladas en tu galería.
+Hiện anota el lugar en las fotos cuando activas esta opción.
+Hiện usa la inclinación del teléfono para que la luz sobre los cartuchos siga tu mano.
+Cámara
+Importar fotos
+Publicar fotos
+Revelar con Hiện

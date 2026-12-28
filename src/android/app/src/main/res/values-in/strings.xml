@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">Kamera</string>
+    <string name="go_import">Impor foto</string>
+    <string name="go_post">Unggah foto</string>
+    <string name="open_edit">Cuci dengan Hiện</string>
+</resources>

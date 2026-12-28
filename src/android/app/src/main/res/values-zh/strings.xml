@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="go_camera">相机</string>
+    <string name="go_import">导入照片</string>
+    <string name="go_post">发布照片</string>
+    <string name="open_edit">用 Hiện 冲洗</string>
+</resources>

@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Photo
+Video
+Montage
+Collage
+Summer dusk
+City night
+Old newsprint
+This video has no length.
+RAW .{} files can't be read yet. Export to JPG or HEIC first.
+This file can't be read.
+Building the video
+# lib/domain/board.dart
+Normal
+Multiply
+Screen
+Overlay
+Darken
+Lighten
+Soft light
+Hard light
+Difference
+Exclusion
+Luminosity
+Color
+Full bleed
+Wide margin
+Split
+Side by side
+One large, two small
+Grid of four
+Three strips
+Staircase
+Light table
+# lib/domain/edit.dart
+Exposure
+Contrast
+Highlights
+Shadows
+Temperature
+Tint
+Saturation
+Skin tone
+Clarity
+Sharpness
+Fade
+Vignette
+Grain
+Grain size
+Halation
+Tint shadows
+Tint highlights
+Straighten
+Tilt sideways
+Tilt up, down
+None
+VHS tape
+Lens fringe
+Signal noise
+Kaleidoscope
+Double exposure
+Triple exposure
+8 mm camera
+Scan fault
+Open back
+Red corner
+Streak
+Prism
+Lens flare
+Paper border
+Black border
+Instant photo
+35 mm rebate
+Hanging frame
+Color border
+8 mm film
+16 mm film
+120 film
+Torn edge
+Red
+Orange
+Yellow
+Green
+Blue
+Purple
+# lib/domain/film.dart
+Street
+Sun
+Portrait
+Night
+Black and white
+Bygone
+Odd
+Box speed
+Just as the maker says.
+Push
+Longer bath: harder, coarser, hungry for light.
+Pull
+Shorter bath: gentle, pale, keeps the highlights.
+Bleach bypass
+Silver stays in: heavy, flat, little color.
+Cross process
+The wrong chemistry: colors go astray.
+Expired
+Forgotten in a drawer: hazy, leaning purple.
+Sidewalk
+Mossy shadows, skin just warm enough.
+Joss Paper
+Paper red, foil gold, hard contrast.
+Lamppost
+Streets at dusk, blue leaning green.
+Encaustic
+Soft glazes, clean neutrals.
+Downpour
+Silver grey, a touch of blue, wet roads.
+Cyclo
+Wood brown, dark red, unhurried.
+Sea Salt
+Noon at sea, burnt whites, clear blue.
+Ripe Mango
+Honey yellow, warm shadows.
+Terraces
+Layers of young green, pale sky.
+Flame Tree
+Summer red, bright skin, cyan sky.
+Quicksand
+Dry beige, bleached by the sun.
+Lotus Pond
+Powder pink on watery green.
+Silk
+Smooth skin, very gentle falloff.
+Rosy Cheek
+Healthy pink on a mild ground.
+Home
+Yellow kitchen light, close to home.
+Monsoon
+Cold and clear, skin still alive.
+Ao Dai
+Ivory whites, classic contrast.
+Freckles
+Crisp detail, honest color.
+Signboard
+Bleeding neon, deep blacks.
+Sodium Lamp
+Sodium orange from older years.
+Night Market
+Red against blue, loud.
+Pale Moon
+Silver blue, almost one color.
+Karaoke
+Pink and purple, glowing, a little drunk.
+India Ink
+Dense black, handmade paper white.
+Charcoal
+Coarse grain, thick shadows.
+Smoke
+Long greys, light blacks.
+Red Sky
+Red filter, clouds stand out.
+Pearl
+Fine, leaning to cold silver.
+ID Photo
+Photo studio sepia.
+Ration Stamp
+Faded, greenish, silvery blacks.
+Grandma's Album
+Yellowed at the edge of memory.
+Funfair 88
+Cheap printing, good fun.
+Magnetic Tape
+Bleeding reds, cold video blue.
+Pocket Cam 2004
+Small sensor, harsh flash, pale sky.
+Drive-In
+Cinema orange and blue, skin stands out.
+Wrong Soup
+Wrong chemistry, rebel colors.
+Infrared
+Leaves turn pink, the sky turns to ink.
+Silver Bath
+Bleach skipped: hard, pale, heavy.
+Expired 1997
+Purple, crooked, unpredictable.
+Amber
+One amber, from the inside out.
+# lib/domain/prompts.dart
+Light through a door
+Find a doorway and let the light tell the story.
+Stand at an angle, don't shoot straight into the light
+Lower the exposure to keep the shape of the sunbeam
+One single color
+The whole frame turns around one color.
+Step closer until the other colors are gone
+Try negative Saturation on the other colors
+A stranger's back
+Tell us about someone without showing a face.
+Posture and hands say a lot
+Ask first if you stand close
+Rain
+It's raining, and you still brought the camera.
+Night film loves wet street lights
+Focus on the drops on the glass
+Breakfast
+Shoot what you really ate this morning.
+Window light is enough
+Half-eaten bowls count too
+Diagonals
+Let one diagonal lead the eye.
+Stairs, shadows, power lines
+Tilt the camera on purpose
+Nobody there
+A place that's usually crowded, while it's empty.
+Go very early
+Let empty space take most of the frame
+Hands
+Hands in the middle of doing something.
+Get closer than you think
+Black and white film brings out texture
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+The video was closed
+# lib/main.dart
+Films
+Open the camera
+Post
+Me
+# lib/ui/arrivals.dart
+Some files can't be read.
+Some files couldn't be copied, the phone may be full.
+{} [photo|photos] placed on the light table.
+# lib/ui/player.dart
+Play or stop the video
+This video can't be played
+# lib/ui/rate.dart
+The app store couldn't be opened
+What isn't right yet?
+Send
+Feedback for Hiện: {}
+# lib/ui/screens/board_room.dart
+Photo or video
+Text
+Place on the frame
+Rectangle
+Oval
+Triangle
+Paste the copied layer
+Frame and layout
+Add photos first, then pick a layout
+Background color
+Use this color for every scene
+Scene {}
+Scene length
+{} seconds
+Use this length for every scene
+Duplicate scene
+Delete scene
+The montage couldn't be saved
+Add to the frame
+Opacity
+Blend
+Volume
+Develop this layer
+Replace photo
+Edit text
+Done
+Change font
+Bring forward
+Send backward
+Mirror
+Flip upside down
+Copy layer
+Layer copied. You can paste it in another scene.
+Duplicate layer
+Delete layer
+Add scene
+Scene {}, {} seconds
+Tap the selected scene to change its length. Hold and drag to move it.
+Overall volume
+Sound {}
+Close
+Frame, layout and background
+Undo
+Redo
+Export
+Stop
+Play
+Add
+Tap a layer to adjust it. Tap twice to develop it.
+Keep the draft?
+It will wait on the light table, open it whenever you like.
+Discard
+Keep
+Nothing on the light table fits
+Pick one
+Pick up to {}
+Add {}
+Up to {} at a time
+# lib/ui/screens/camera.dart
+Loop
+The video will be silent: there is no microphone permission
+Hiện isn't allowed to use the camera. Turn it on in the phone's Settings and try again.
+The camera on this phone couldn't be opened.
+Exposure
+Warmth
+ISO
+Shutter
+Back to auto exposure
+Lock focus and light
+Auto
+End of the roll. Develop it on the light table.
+That shot didn't take. Try again.
+Recording didn't start
+That clip couldn't be saved
+This lens has no light
+{} [face|faces] found
+Metering spot, drag to part it from the focus
+Close the camera
+off
+auto
+on
+always on
+Light: {}
+Timer: {}
+Grid lines
+Exposure, ISO, shutter, focus lock
+Sealed roll
+Sealed roll: take {} frames, see them only once developed.
+Seal opened. Photos show right away.
+Open Settings
+Try again
+Zoom {} times
+{}×
+taken
+See the last shot
+no film
+Film loaded: {}. Tap to change
+Bare
+Switch front and back camera
+No film
+Just what the camera sees.
+Shoot
+Stop recording
+Record
+Hold to record a loop
+# lib/ui/screens/develop.dart
+No rolls waiting to be developed.
+Back to the light table
+This frame is damaged and can't be read.
+Favorite
+Place on the light table
+Next frame
+Shake the phone gently or stroke the paper to speed up the bath.
+# lib/ui/screens/editor.dart
+Film
+Adjust
+Crop
+Time
+Brush
+Effects
+Frame
+Pick up where you left off?
+You were in the middle of developing this one.
+Continue
+Discard changes?
+What you just adjusted will be lost.
+Couldn't save. Try again.
+Steps so far
+Remove only this step
+Back to the start
+Save recipe
+Copy look
+Look copied
+Paste look
+Use a recipe
+Recipe {}
+Save as recipe
+Save as a new copy
+Clear all edits
+This area couldn't be removed
+Burn
+Dodge
+Mending the background
+Crop frame
+Crop
+Place text
+# lib/ui/screens/editor_model.dart
+Start
+This file couldn't be opened
+Removed step: {}
+Recovered unfinished work
+Remove object
+# lib/ui/screens/editor_panels.dart
+Remove film
+Film {}
+Bath: {}
+Bath: {}
+All
+Suits this photo
+Recent
+Test print of every film
+No films here yet
+Film strength
+Removed from favorites
+{} added to favorites
+Swipe to choose a film. Pull the cassette up for deeper color.
+Strength
+Character
+Film character
+Film warmth
+By color
+Metering
+Metering strength
+Hue
+Saturation
+Lightness
+hue
+saturation
+lightness
+{}, {}
+Tint color
+Reset by color
+Reset
+Free
+Original
+Frame {}
+Turn 90 degrees
+Rotate
+Mirror
+Small brush
+Medium brush
+Large brush
+Paint over what should go. The patch comes from the photo itself, right on the phone.
+Paint with one finger. Zoom with two.
+Wipe all strokes
+Distortion
+Light leak
+Date stamp
+Remove effect
+Intensity
+Effect intensity
+Remove light leak
+Try another leak
+Change leak
+Brightness
+Leak brightness
+Dust
+Scratches
+Burnt edge
+Remove frame
+Frame color
+Print the date in the corner
+Print date
+Remove date
+Text on the photo
+Place on photo
+Add text
+Paste text
+Text is printed with the photo, on top of the film grain.
+Tap the text on the photo to edit it.
+Edit words
+Align
+All capitals
+Copy text
+Text copied
+Add more text
+Delete text
+Size
+Text size
+Rotate text
+Split
+Speed
+Sound and direction
+Keeping {} of {}. The result is {} long.
+Speed of the selected part
+Speed {}×
+Smooth the slow part
+Smooth
+No smoothing
+Backward
+There and back
+Mute
+Timeline, from {} to {} seconds
+# lib/ui/screens/export.dart
+Hiện needs permission to save photos to the phone
+{} saved, {} couldn't be exported
+Saved to the Hiện album
+{} saved to the Hiện album
+The phone is out of space
+Couldn't save to the phone
+The export failed. Try a smaller size.
+Printing
+{} of {}. 
+Feel free to use other apps, Hiện keeps working in the background.
+Keep the app open until it's done.
+Cancel
+Export {} [photo|photos]
+Resolution
+Long edge
+Full size
+JPG quality
+Include location
+Save to phone
+Share
+# lib/ui/screens/home.dart
+Import photos or videos
+From the phone's library
+Montage
+Join photos, video and text
+Collage
+Several photos in one frame
+The phone's photo library couldn't be opened
+{} [photo|photos] placed on the light table
+{} [photo|photos] imported. {}
+Kind
+Edits
+Edited
+Not edited
+Posted
+Not posted
+Favorites only
+Show marks on photos
+Light table, {} [photo|photos]
+Filter photos
+Create
+Nothing on the table yet. Shoot your first roll, or import photos you already have.
+Nothing matches the filter.
+Import photos
+Clear filter
+Latest photo
+{} [frame|frames] in the roll, unseen by anyone.
+Pull down to open the camera.
+Loaded with {}.
+Develop the roll
+favorite
+edited
+{2}/{1}
+Replace the edits?
+Some photos are already edited. The look will change, while crops, text and brushwork stay.
+Replace
+{} marked
+Mark all
+Clear marks
+Look copied. Mark other photos and choose Paste look.
+Look pasted
+Recipe
+Mixed after {}
+Duplicate
+Delete
+Delete {} [photo|photos]?
+The originals and all edits in Hiện will be gone. Copies saved to the phone stay.
+Mark photos or videos first
+A collage only takes still photos
+Continue with the first 5?
+Up to 5 can be added at a time. You can add more once it's open.
+Continue
+# lib/ui/screens/publish.dart
+Post the first 10?
+Social networks take up to 10 per post.
+-
+{} film
+The photos couldn't be prepared
+Your words are copied. Paste them in {} if the text box is empty.
+the whole set
+this file
+{} doesn't accept {}. Try Other apps.
+Theme: {}
+Say something about this one
+Add tag {}
+Printing {}%
+Take it to
+Post to {}
+Choose where to post
+Other apps
+Hiện prints the photo and opens the app you pick. You post with the account you already have there. The location never goes along.
+Choose photos or videos to post
+This week's theme, {} [day|days] left
+Go shoot
+Post more
+Post
+Earlier themes
+Earlier themes, you did {}
+Nothing sent yet
+Sent out, {} [photo|photos]
+{} sent {}
+You did it
+# lib/ui/screens/settings.dart
+on the table
+rolls used
+sent out
+Most used film: {}
+Most used
+Version {}
+Light
+Darkroom
+Daylight
+Follow phone
+Less motion
+Turns off ripples, tilt effects and screen transitions.
+Vibrate when turning dials
+Camera
+Open the camera on launch
+Tap anywhere to shoot
+The whole viewfinder becomes the shutter. Hold to focus.
+Focus on faces
+Focus and light follow the nearest person in photos. Nobody is identified, nothing is stored.
+Photos only appear once developed. {} frames per roll.
+Record location when shooting
+Kept on the phone only.
+Include location when exporting
+Can be changed for each export. Posts to social networks never carry the location.
+Export all photos
+{} [photo|photos] on the light table
+Language
+About Hiện
+Guide
+Rate the app
+Write feedback
+Terms of use
+Privacy
+Open source licenses
+Shoot: tap the red button in the middle, or pull the light table down hard. Tap the scene to focus, drag the sun ring to meter somewhere else. Tap the cassette next to the shutter to change film and bath. The exposure button also opens ISO and shutter speed if the phone allows manual control.
+Sealed roll: turn on the lock in the camera. Photos stay in the roll until you develop them; shake the phone gently and they appear faster.
+Develop: open a photo and choose Develop. Swipe sideways to change film, pull the cassette up for deeper color. The beaker button changes the bath. Hold the photo to see the original. The clock button lists every step so far, and any single step can be removed.
+Copy a look to other photos: hold a photo on the light table, choose Copy look, mark the others and Paste look. Save looks you use often as recipes.
+Montages and collages: mark a few photos, then choose Montage or Collage. Tap a layer twice to develop just that layer.
+Bring photos in: tap the plus on the light table, or choose Share in another app and pick Hiện. Hold the Hiện icon on the home screen to go straight to the camera.
+Quick look: while marking photos, hold any other photo.
+Post: open the Post tab, choose photos, write a few words and tap the app you want. Instagram and Facebook don't accept words with photos, so Hiện copies them for you to paste.
+Videos take a while to export because every frame is developed. On Android, feel free to use other apps meanwhile.
+Your photos are yours. Hiện takes no rights to them, whether you shoot, import or post.
+When you take a photo to another app, that app's terms apply.
+The app is provided as is. Photos live in the app's private folder and are lost when the app is removed, so export the important ones to the phone.
+Hiện has no accounts, no servers and does not ask for network access. Photos, videos and all edits stay in the app's private folder on your phone.
+Metering, finding faces for focus, film suggestions and object removal all run on the phone, and nothing about faces is kept. There is no tracking and no advertising.
+Location is recorded only if you turn it on in Settings, and only leaves the phone if you include it when exporting. Posts to social networks never carry the location.
+When you pick a social network, Hiện hands the printed photo to that app on your phone. From then on, that app handles the photo.
+# lib/ui/screens/shelf.dart
+Arrange the film shelf
+No favorite films yet. Open one and tap the heart.
+Load in camera
+See sample
+Recipe book
+Manage recipes
+When you mix a look you love, save it as a recipe and use it on a whole set.
+{} manual [adjustment|adjustments]
+by color
+Back
+Add this film to favorites
+Film cassette {}, swipe to turn
+{} ISO {}, suits {}.
+Bath
+Sample {}
+Develop a photo with this film
+Photos you developed with this film
+Arrange
+Groups shown on the shelf
+At least one group has to stay
+Film order, hold and drag to change
+Order of adjustment tools
+Edit recipe
+Recipe name
+Save
+Written in the recipe book
+Look {}
+The book is empty. Save recipes from the developing screen.
+Delete {}
+Delete {}?
+Photos that used this recipe won't change.
+The recipe book is empty. Save a recipe from the developing screen first.
+Test print
+Smaller
+Larger
+# lib/ui/screens/viewer.dart
+Return to the original
+Remove all edits?
+This photo will be as it was when taken.
+Remove all
+A copy was added to the light table
+Info
+Delete this photo?
+The original and the edits in Hiện will be gone.
+Taken
+Added
+Length
+Location
+Social networks
+Sent
+Not sent
+This photo was deleted
+Keep building
+Develop
+Export or share
+Post to social networks
+This one couldn't be opened
+Photo. Hold to see the original
+# lib/ui/screens/welcome.dart
+A darkroom that fits in your pocket. Touch the tray and see.
+Choose your first film
+{}. {} Swipe sideways to change, pull up for more film and deeper color.
+Your photos stay with you
+Everything stays on the phone, no account, no ads. Hiện asks for the camera only when you open it, and for the library only when you import or save.
+Turn on the red light
+Next
+# lib/ui/theme.dart
+Not now
+# lib/ui/widgets/parts.dart
+-
+Film {}, ISO {}. {}
+Close quick look

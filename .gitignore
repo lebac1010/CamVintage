@@ -1,0 +1,13 @@
+# Never published: signing keys
+key.properties
+*.jks
+*.keystore
+*.p12
+
+# Kept on this machine only: another company's app and the notes about it, and bulky test screenshots
+/docs/*.apk
+/docs/*.xapk
+/docs/PHAN_TICH_VSCO_v508.md
+/docs/anh/
+
+/hien/

@@ -1,0 +1,712 @@
+# lib/data/library.dart
+Foto
+Video
+Montase
+Kolase
+Senja kemarau
+Malam kota
+Koran lama
+Video ini tidak punya durasi.
+File RAW .{} belum bisa dibaca. Ekspor dulu ke JPG atau HEIC.
+File ini tidak bisa dibaca.
+Menyusun video
+# lib/domain/board.dart
+Normal
+Multiply
+Screen
+Overlay
+Gelap
+Terang
+Cahaya lembut
+Cahaya keras
+Selisih
+Eksklusi
+Luminositas
+Warna
+Penuh
+Tepi lebar
+Bagi dua
+Berdampingan
+Satu besar, dua kecil
+Kisi empat
+Tiga strip
+Tangga
+Meja cahaya
+# lib/domain/edit.dart
+Eksposur
+Kontras
+Highlight
+Bayangan
+Suhu
+Rona
+Saturasi
+Warna kulit
+Kejernihan
+Ketajaman
+Pudar
+Vinyet
+Grain
+Ukuran grain
+Halasi
+Warnai gelap
+Warnai terang
+Luruskan
+Miring datar
+Miring tegak
+Tidak ada
+Pita VHS
+Bias lensa
+Derau sinyal
+Kaleidoskop
+Eksposur ganda
+Eksposur tripel
+Kamera 8 mm
+Cacat pindai
+Bodi bocor
+Sudut merah
+Berkas
+Prisma
+Flare lensa
+Tepi kertas
+Tepi hitam
+Foto instan
+Tepi film 35 mm
+Bingkai gantung
+Tepi warna
+Film 8 mm
+Film 16 mm
+Film 120
+Tepi sobek
+Merah
+Oranye
+Kuning
+Hijau
+Biru
+Ungu
+# lib/domain/film.dart
+Jalanan
+Terik
+Potret
+Malam
+Hitam putih
+Lawas
+Unik
+Normal
+Persis seperti anjuran pembuatnya.
+Push
+Dicuci lebih lama: keras, kasar, haus cahaya.
+Pull
+Dicuci lebih singkat: lembut, pucat, menjaga area terang.
+Bleach bypass
+Peraknya ditinggal: berat, datar, sedikit warna.
+Cross process
+Obat untuk film lain: warnanya melenceng.
+Kedaluwarsa
+Terlupa di laci: berkabut, condong ke ungu.
+Trotoar
+Bayangan hijau lumut, kulit hangat secukupnya.
+Kertas Dupa
+Merah kertas, emas prada, kontras keras.
+Tiang Lampu
+Jalanan kala senja, biru condong ke hijau.
+Tegel Kunci
+Warna glasir lembut, netral yang bersih.
+Hujan Deras
+Abu perak, sedikit biru, jalan basah mengilap.
+Becak
+Cokelat kayu, merah tua, santai.
+Garam Laut
+Laut siang hari, putih menyilaukan, biru jernih.
+Mangga Ranum
+Kuning madu, bayangan hangat.
+Terasering
+Hijau muda berlapis, langit pucat.
+Flamboyan
+Merah musim panas, kulit cerah, langit sian.
+Pasir Isap
+Krem kering, pudar oleh matahari.
+Kolam Teratai
+Merah muda bedak di atas hijau air.
+Sutra
+Kulit halus, peralihan cahaya sangat lembut.
+Pipi Merona
+Merah muda segar, latar yang lembut.
+Rumah
+Lampu dapur kuning, terasa dekat.
+Muson
+Dingin dan jernih, kulit tetap hidup.
+Ao Dai
+Putih gading, kontras klasik.
+Bintik Pipi
+Detail jelas, warna jujur.
+Papan Neon
+Neon melebar, hitam pekat.
+Lampu Natrium
+Oranye natrium dari tahun-tahun lama.
+Pasar Malam
+Merah melawan biru, ramai.
+Bulan Pucat
+Biru perak, nyaris satu warna.
+Karaoke
+Merah muda dan ungu, menyala, agak mabuk.
+Tinta Cina
+Hitam pekat, putih kertas buatan tangan.
+Arang
+Grain kasar, bayangan tebal.
+Asap
+Abu yang panjang, hitam yang ringan.
+Langit Merah
+Filter merah, awan tampak menonjol.
+Mutiara
+Halus, condong ke perak dingin.
+Pas Foto
+Sepia khas studio foto.
+Kupon Ransum
+Pudar, kehijauan, hitam keperakan.
+Album Nenek
+Menguning di tepi kenangan.
+Pekan Raya 88
+Cetakan murah yang ceria.
+Pita Magnetik
+Merah meluber, biru dingin ala video.
+Digicam 2004
+Sensor kecil, flash keras, langit pucat.
+Layar Tancap
+Oranye dan biru ala bioskop, kulit menonjol.
+Salah Obat
+Kimia yang keliru, warna yang memberontak.
+Inframerah
+Daun jadi merah muda, langit jadi tinta.
+Rendam Perak
+Tanpa pemutih: keras, pucat, berat.
+Basi 1997
+Keunguan, melenceng, tak tertebak.
+Ambar
+Satu warna ambar, dari dalam ke luar.
+# lib/domain/prompts.dart
+Cahaya lewat pintu
+Cari sebuah bukaan dan biarkan cahaya bercerita.
+Berdirilah menyamping, jangan memotret lurus ke sumber cahaya
+Turunkan eksposur agar bentuk berkas cahaya terjaga
+Satu warna saja
+Seluruh bingkai berpusat pada satu warna.
+Mendekatlah sampai warna lain menghilang
+Coba Saturasi negatif untuk warna lainnya
+Punggung orang asing
+Ceritakan seseorang tanpa memperlihatkan wajahnya.
+Sikap tubuh dan tangan banyak bercerita
+Minta izin dulu kalau kamu berdiri dekat
+Hujan
+Hujan turun, dan kamu tetap membawa kamera.
+Film malam indah untuk lampu jalan yang basah
+Fokus ke tetes air di kaca
+Sarapan
+Potret apa yang benar-benar kamu makan pagi ini.
+Cahaya jendela sudah cukup
+Mangkuk yang tinggal separuh juga boleh
+Diagonal
+Biarkan satu diagonal menuntun mata.
+Tangga, bayangan, kabel listrik
+Miringkan kamera dengan sengaja
+Tanpa orang
+Tempat yang biasanya ramai, saat sedang sepi.
+Datang sangat pagi
+Biarkan ruang kosong mengisi sebagian besar bingkai
+Tangan
+Tangan yang sedang mengerjakan sesuatu.
+Lebih dekat dari yang kamu kira
+Film hitam putih menonjolkan tekstur
+# lib/engine/lab.dart
+-
+-
+-
+# lib/engine/reel.dart
+Video sudah ditutup
+# lib/main.dart
+Film
+Buka kamera
+Unggah
+Saya
+# lib/ui/arrivals.dart
+Ada file yang tidak bisa dibaca.
+Ada file yang tidak bisa disalin, mungkin ponsel sudah penuh.
+{} foto ditaruh di meja cahaya.
+# lib/ui/player.dart
+Putar atau hentikan video
+Video ini tidak bisa diputar
+# lib/ui/rate.dart
+Toko aplikasi tidak bisa dibuka
+Apa yang belum pas?
+Kirim
+Masukan untuk Hiện: {}
+# lib/ui/screens/board_room.dart
+Foto atau video
+Teks
+Taruh di kanvas
+Persegi panjang
+Oval
+Segitiga
+Tempel lapisan yang disalin
+Kanvas dan tata letak
+Tambahkan foto dulu, lalu pilih tata letak
+Warna latar
+Pakai warna ini untuk semua adegan
+Adegan {}
+Durasi adegan
+{} detik
+Pakai durasi ini untuk semua adegan
+Duplikat adegan
+Hapus adegan
+Montase tidak bisa disimpan
+Tambah ke kanvas
+Opasitas
+Campuran
+Volume
+Cuci lapisan ini
+Ganti foto
+Edit teks
+Selesai
+Ganti font
+Majukan
+Mundurkan
+Cerminkan
+Balik vertikal
+Salin lapisan
+Lapisan disalin. Bisa ditempel di adegan lain.
+Duplikat lapisan
+Hapus lapisan
+Tambah adegan
+Adegan {}, {} detik
+Ketuk adegan terpilih untuk mengubah durasinya. Tahan dan seret untuk memindahkannya.
+Volume keseluruhan
+Suara {}
+Tutup
+Kanvas, tata letak, dan latar
+Urung
+Ulang
+Ekspor
+Stop
+Putar
+Tambah
+Ketuk lapisan untuk mengaturnya. Ketuk dua kali untuk mencucinya.
+Simpan draf?
+Draf akan menunggu di meja cahaya, buka lagi kapan saja.
+Buang
+Simpan
+Tidak ada yang cocok di meja cahaya
+Pilih satu
+Pilih maksimal {}
+Tambah {}
+Maksimal {} sekali tambah
+# lib/ui/screens/camera.dart
+Loop
+Video akan tanpa suara karena belum ada izin mikrofon
+Hiện belum diizinkan memakai kamera. Aktifkan di Pengaturan ponsel, lalu coba lagi.
+Kamera di ponsel ini tidak bisa dibuka.
+Eksposur
+Hangat
+ISO
+Rana
+Kembali ke eksposur otomatis
+Kunci fokus dan cahaya
+Auto
+Rol habis. Cuci di meja cahaya.
+Jepretan itu gagal. Coba lagi.
+Rekaman gagal dimulai
+Klip itu tidak bisa disimpan
+Lensa ini tidak punya lampu
+{} wajah terdeteksi
+Titik ukur cahaya, seret untuk memisahkannya dari titik fokus
+Tutup kamera
+mati
+auto
+nyala
+terus nyala
+Lampu: {}
+Timer: {}
+Garis bantu
+Eksposur, ISO, rana, kunci fokus
+Rol tersegel
+Rol tersegel: ambil {} jepretan, baru terlihat setelah dicuci.
+Segel dibuka. Foto langsung terlihat.
+Buka Pengaturan
+Coba lagi
+Zoom {} kali
+{}×
+terambil
+Lihat jepretan terakhir
+tanpa film
+Film terpasang: {}. Ketuk untuk mengganti
+Polos
+Ganti kamera depan, belakang
+Tanpa film
+Persis seperti yang dilihat kamera.
+Jepret
+Berhenti merekam
+Rekam
+Tahan untuk merekam loop
+# lib/ui/screens/develop.dart
+Tidak ada rol yang menunggu dicuci.
+Kembali ke meja cahaya
+Foto ini rusak dan tidak bisa dibaca.
+Favorit
+Taruh di meja cahaya
+Foto berikutnya
+Goyangkan ponsel perlahan atau usap kertasnya ke atas agar obatnya meresap lebih cepat.
+# lib/ui/screens/editor.dart
+Film
+Atur
+Pangkas
+Waktu
+Kuas
+Efek
+Bingkai
+Lanjutkan yang tadi?
+Terakhir kali kamu sedang mencuci foto ini.
+Lanjutkan
+Buang perubahan?
+Yang baru kamu atur akan hilang.
+Tidak bisa disimpan. Coba lagi.
+Langkah sejauh ini
+Hapus langkah ini saja
+Kembali ke awal
+Simpan resep
+Salin warna
+Warna disalin
+Tempel warna
+Pakai resep
+Resep {}
+Simpan sebagai resep
+Simpan salinan baru
+Hapus semua editan
+Area ini tidak bisa dihapus
+Gelapkan
+Terangkan
+Menambal latar
+Area pangkas
+Pangkas
+Taruh teks
+# lib/ui/screens/editor_model.dart
+Awal
+File ini tidak bisa dibuka
+Langkah dihapus: {}
+Pekerjaan yang belum selesai dipulihkan
+Hapus objek
+# lib/ui/screens/editor_panels.dart
+Lepas film
+Film {}
+Proses: {}
+Proses: {}
+Semua
+Cocok untuk foto ini
+Terbaru
+Cetak uji semua film
+Belum ada film di sini
+Kekuatan film
+Dihapus dari favorit
+{} ditambahkan ke favorit
+Usap untuk memilih film. Tarik rol ke atas agar warna lebih pekat.
+Kekuatan
+Karakter
+Karakter film
+Kehangatan film
+Per warna
+Ukur cahaya
+Kekuatan ukur cahaya
+Rona
+Saturasi
+Terang
+rona
+saturasi
+terang
+{}, {}
+Warna toning
+Reset per warna
+Reset
+Bebas
+Asli
+Rasio {}
+Putar 90 derajat
+Putar
+Cerminkan
+Kuas kecil
+Kuas sedang
+Kuas besar
+Sapukan pada benda yang ingin dihapus. Tambalannya diambil dari foto itu sendiri, langsung di ponsel.
+Sapukan dengan satu jari. Perbesar dengan dua jari.
+Hapus semua sapuan
+Distorsi
+Cahaya bocor
+Cap tanggal
+Hapus efek
+Intensitas
+Intensitas efek
+Hapus cahaya bocor
+Coba kebocoran lain
+Ganti kebocoran
+Kecerahan
+Kecerahan kebocoran
+Debu
+Goresan
+Tepi terbakar
+Hapus bingkai
+Warna bingkai
+Cetak tanggal di sudut foto
+Cetak tanggal
+Hapus tanggal
+Teks di foto
+Taruh di foto
+Tambah teks
+Tempel teks
+Teks dicetak bersama foto, di atas lapisan grain film.
+Ketuk teks di foto untuk mengeditnya.
+Edit isi
+Perataan
+Huruf besar semua
+Salin teks
+Teks disalin
+Tambah teks lain
+Hapus teks
+Ukuran
+Ukuran teks
+Putar teks
+Potong
+Kecepatan
+Suara dan arah
+Disimpan {} dari {}. Hasilnya sepanjang {}.
+Kecepatan bagian terpilih
+Kecepatan {}×
+Haluskan bagian lambat
+Haluskan
+Tanpa penghalusan
+Mundur
+Maju mundur
+Bisukan
+Lini masa, dari {} sampai {} detik
+# lib/ui/screens/export.dart
+Hiện perlu izin untuk menyimpan foto ke ponsel
+{} disimpan, {} gagal diekspor
+Disimpan ke album Hiện
+{} foto disimpan ke album Hiện
+Ruang ponsel sudah habis
+Tidak bisa disimpan ke ponsel
+Ekspor gagal. Coba ukuran yang lebih kecil.
+Mencetak
+Foto {} dari {}. 
+Silakan pakai aplikasi lain, Hiện tetap bekerja di latar belakang.
+Biarkan aplikasi terbuka sampai selesai.
+Batal
+Ekspor {} foto
+Resolusi
+Sisi panjang
+Ukuran penuh
+Kualitas JPG
+Sertakan lokasi
+Simpan ke ponsel
+Bagikan
+# lib/ui/screens/home.dart
+Impor foto atau video
+Dari galeri ponsel
+Montase
+Gabungkan foto, video, dan teks
+Kolase
+Beberapa foto dalam satu bingkai
+Galeri foto ponsel tidak bisa dibuka
+{} foto ditaruh di meja cahaya
+{} foto diimpor. {}
+Jenis
+Editan
+Diedit
+Belum diedit
+Diunggah
+Belum diunggah
+Favorit saja
+Tampilkan tanda di foto
+Meja cahaya, {} foto
+Saring foto
+Buat baru
+Mejanya masih kosong. Habiskan rol pertamamu, atau impor foto yang sudah ada.
+Tidak ada yang cocok dengan filter.
+Impor foto
+Hapus filter
+Foto terbaru
+{} jepretan di dalam rol, belum dilihat siapa pun.
+Tarik ke bawah untuk membuka kamera.
+Terpasang {}.
+Cuci rol
+favorit
+diedit
+{}/{}
+Timpa editan?
+Beberapa foto sudah diedit. Warnanya akan diganti, sedangkan pangkasan, teks, dan sapuan kuas tetap ada.
+Timpa
+{} ditandai
+Tandai semua
+Hapus tanda
+Warna disalin. Tandai foto lain, lalu pilih Tempel warna.
+Warna ditempel
+Resep
+Diracik dengan {}
+Duplikat
+Hapus
+Hapus {} foto?
+Foto asli dan semua editan di Hiện akan hilang. Salinan yang sudah disimpan ke ponsel tetap aman.
+Tandai foto atau video dulu
+Kolase hanya menerima foto diam
+Lanjut dengan 5 yang pertama?
+Maksimal 5 foto sekali tambah. Kamu bisa menambah lagi setelah terbuka.
+Lanjut
+# lib/ui/screens/publish.dart
+Unggah 10 yang pertama?
+Media sosial menerima maksimal 10 foto per kiriman.
+-
+film {}
+Foto tidak bisa disiapkan
+Kata-katamu disalin. Tempel di {} kalau kolom teksnya masih kosong.
+semua foto ini
+file ini
+{} tidak menerima {}. Coba Aplikasi lain.
+Tema: {}
+Ceritakan sedikit tentang foto ini
+Tambah tagar #{}
+Mencetak {}%
+Bawa ke
+Unggah ke {}
+Pilih tempat mengunggah
+Aplikasi lain
+Hiện mencetak foto, lalu membuka aplikasi pilihanmu. Kamu mengunggah dengan akun yang sudah ada di sana. Lokasi tidak ikut terkirim.
+Pilih foto atau video untuk diunggah
+Tema minggu ini, sisa {} hari
+Ayo memotret
+Unggah lagi
+Unggah
+Tema sebelumnya
+Tema sebelumnya, {} sudah kamu kerjakan
+Belum ada yang dikirim
+Terkirim, {} foto
+{} terkirim {}
+Sudah beres
+# lib/ui/screens/settings.dart
+di meja cahaya
+rol terpakai
+terkirim
+Film paling sering: {}
+Paling sering
+Versi {}
+Cahaya
+Kamar gelap
+Siang hari
+Ikuti ponsel
+Kurangi gerakan
+Mematikan riak air, efek miring, dan transisi layar.
+Getar saat memutar cincin
+Kamera
+Buka kamera saat aplikasi dimulai
+Ketuk di mana pun, jepret
+Seluruh jendela bidik menjadi tombol rana. Tahan untuk fokus.
+Fokus pada wajah
+Fokus dan cahaya mengikuti orang terdekat saat memotret. Tidak ada yang dikenali, tidak ada yang disimpan.
+Foto baru terlihat setelah dicuci. {} jepretan per rol.
+Catat lokasi saat memotret
+Hanya disimpan di ponsel.
+Sertakan lokasi saat ekspor
+Bisa diubah di setiap ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
+Ekspor semua foto
+{} foto di meja cahaya
+Bahasa
+Tentang Hiện
+Panduan
+Beri nilai aplikasi
+Tulis masukan
+Ketentuan pakai
+Privasi
+Lisensi sumber terbuka
+Memotret: ketuk tombol merah di tengah, atau tarik meja cahaya ke bawah dengan kuat. Ketuk pemandangan untuk fokus, seret cincin matahari untuk mengukur cahaya di tempat lain. Ketuk rol film di sebelah tombol rana untuk mengganti film dan proses. Tombol eksposur juga membuka ISO dan kecepatan rana, jika ponsel mendukung pengaturan manual.
+Rol tersegel: nyalakan ikon gembok di kamera. Foto tetap di dalam rol sampai kamu mencucinya, goyangkan ponsel perlahan agar foto muncul lebih cepat.
+Mencuci: buka sebuah foto, lalu pilih Cuci. Usap ke samping untuk mengganti film, tarik rol ke atas agar warna lebih pekat. Tombol gelas kimia mengganti proses rol itu. Tahan foto untuk melihat aslinya. Tombol jam menampilkan semua langkah sejauh ini, dan tiap langkah bisa dihapus satu per satu.
+Menyalin warna ke foto lain: tahan sebuah foto di meja cahaya, pilih Salin warna, tandai foto lain, lalu Tempel warna. Simpan warna yang sering kamu pakai sebagai resep.
+Montase dan kolase: tandai beberapa foto, lalu pilih Montase atau Kolase. Ketuk dua kali sebuah lapisan untuk mencuci lapisan itu saja.
+Membawa foto masuk: ketuk tanda plus di meja cahaya, atau pilih Bagikan di aplikasi lain, lalu pilih Hiện. Tahan ikon Hiện di layar utama untuk langsung membuka kamera.
+Lihat cepat: saat menandai foto, tahan foto yang lain.
+Mengunggah: buka tab Unggah, pilih foto, tulis beberapa kata, lalu ketuk aplikasi yang kamu mau. Instagram dan Facebook tidak menerima teks bersama foto, jadi Hiện menyalinkannya untuk kamu tempel.
+Ekspor video butuh waktu karena setiap bingkai harus dicuci. Di Android, silakan pakai aplikasi lain sambil menunggu.
+Fotomu milikmu. Hiện tidak mengambil hak apa pun atas foto itu, baik kamu memotret, mengimpor, maupun mengunggahnya.
+Saat kamu membawa foto ke aplikasi lain, ketentuan aplikasi itu yang berlaku.
+Aplikasi ini disediakan apa adanya. Foto berada di folder pribadi aplikasi dan hilang saat aplikasi dihapus, jadi eksporlah foto yang penting ke ponsel.
+Hiện tidak punya akun, tidak punya server, dan tidak meminta akses jaringan. Foto, video, dan semua editan tetap di folder pribadi aplikasi di ponselmu.
+Pengukuran cahaya, pencarian wajah untuk fokus, saran film, dan penghapusan objek semuanya berjalan di ponsel, dan tidak ada data wajah yang disimpan. Tidak ada pelacakan, tidak ada iklan.
+Lokasi hanya dicatat jika kamu mengaktifkannya di Pengaturan, dan hanya keluar dari ponsel jika kamu menyertakannya saat ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
+Saat kamu memilih media sosial, Hiện menyerahkan foto yang sudah dicetak ke aplikasi itu di ponselmu. Sejak saat itu, foto ditangani oleh aplikasi tersebut.
+# lib/ui/screens/shelf.dart
+Atur rak film
+Belum ada film favorit. Buka satu rol, lalu ketuk hatinya.
+Pasang di kamera
+Lihat contoh
+Buku resep
+Kelola resep
+Saat kamu meracik warna yang kamu suka, simpan sebagai resep dan pakai untuk banyak foto sekaligus.
+{} penyesuaian manual
+per warna
+Kembali
+Jadikan film ini favorit
+Rol film {}, usap untuk memutar
+{} ISO {}, cocok untuk {}.
+Proses
+Contoh {}
+Cuci foto dengan film ini
+Foto yang kamu cuci dengan film ini
+Atur
+Kelompok yang tampil di rak
+Minimal satu kelompok harus tetap ada
+Urutan film, tahan dan seret untuk mengubah
+Urutan alat pengaturan
+Edit resep
+Nama resep
+Simpan
+Tercatat di buku resep
+Warna {}
+Bukunya masih kosong. Simpan resep dari layar cuci.
+Hapus {}
+Hapus {}?
+Foto yang memakai resep ini tidak berubah.
+Buku resep masih kosong. Simpan dulu resep dari layar cuci.
+Cetak uji
+Kecilkan
+Besarkan
+# lib/ui/screens/viewer.dart
+Kembali ke foto asli
+Hapus semua editan?
+Foto ini akan kembali seperti saat baru diambil.
+Hapus semua
+Salinan ditambahkan ke meja cahaya
+Info
+Hapus foto ini?
+Foto asli dan editannya di Hiện akan hilang.
+Diambil
+Ditambahkan
+Durasi
+Lokasi
+Media sosial
+Terkirim
+Belum dikirim
+Foto ini sudah dihapus
+Lanjut menyusun
+Cuci
+Ekspor atau bagikan
+Unggah ke media sosial
+Foto ini tidak bisa dibuka
+Foto. Tahan untuk melihat aslinya
+# lib/ui/screens/welcome.dart
+Kamar gelap yang muat di saku. Sentuh baki obatnya dan lihat.
+Pilih rol pertamamu
+{}. {} Usap ke samping untuk mengganti, tarik ke atas agar film keluar lebih panjang dan warna lebih pekat.
+Fotomu tetap bersamamu
+Semua foto ada di ponsel, tanpa akun, tanpa iklan. Hiện meminta izin kamera hanya saat kamu membuka kamera, dan izin galeri hanya saat kamu mengimpor atau menyimpan foto.
+Nyalakan lampu merah
+Lanjut
+# lib/ui/theme.dart
+Nanti saja
+# lib/ui/widgets/parts.dart
+-
+Film {}, ISO {}. {}
+Tutup lihat cepat
