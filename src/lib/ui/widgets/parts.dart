@@ -263,7 +263,7 @@ class _CanisterState extends State<Canister> {
 
 /// The rack: cassettes stand on a turntable. Swipe to choose, pull up to draw film out.
 class FilmRack extends StatefulWidget {
-  const FilmRack({super.key, required this.films, required this.selected, required this.onSelect, this.pull = .5, this.onPull, this.onPullEnd, this.fraction = .36, this.onTapSelected});
+  const FilmRack({super.key, required this.films, required this.selected, required this.onSelect, this.pull = .5, this.onPull, this.onPullEnd, this.fraction = .36, this.onTapSelected, this.onSettled});
   final List<Film?> films;
   final String? selected;
   final ValueChanged<Film?> onSelect;
@@ -271,6 +271,9 @@ class FilmRack extends StatefulWidget {
   final ValueChanged<double>? onPull;
   final VoidCallback? onPullEnd;
   final VoidCallback? onTapSelected;
+
+  /// The rack came to rest; [onSelect] hears every film that goes by.
+  final VoidCallback? onSettled;
   @override
   State<FilmRack> createState() => _FilmRackState();
 }
@@ -318,10 +321,17 @@ class _FilmRackState extends State<FilmRack> {
         child: _rack());
   }
 
+  double _pulled = 0; // Several moves may come before the next frame.
   Widget _rack() => GestureDetector(
-      onVerticalDragUpdate: widget.onPull == null ? null : (d) => widget.onPull!((widget.pull - d.delta.dy / 160).clamp(0, 1)),
+      onVerticalDragStart: widget.onPull == null ? null : (_) => _pulled = widget.pull,
+      onVerticalDragUpdate: widget.onPull == null ? null : (d) => widget.onPull!(_pulled = (_pulled - d.delta.dy / 160).clamp(0, 1)),
       onVerticalDragEnd: widget.onPull == null ? null : (_) => widget.onPullEnd?.call(),
-      child: PageView.builder(
+      child: NotificationListener<ScrollEndNotification>(
+          onNotification: (_) {
+            if (!_quiet) widget.onSettled?.call();
+            return false;
+          },
+          child: PageView.builder(
           controller: _c,
           itemCount: widget.films.length,
           onPageChanged: (i) {
@@ -357,7 +367,7 @@ class _FilmRackState extends State<FilmRack> {
                                 ..rotateY(d * .22),
                               child: Transform.scale(scale: 1.18 - .3 * a.clamp(0, 1), child: body))));
                 });
-          }));
+          })));
 }
 
 class _Bare extends StatelessWidget {
@@ -387,6 +397,7 @@ class Ring extends StatefulWidget {
 
 class _RingState extends State<Ring> with SingleTickerProviderStateMixin {
   double? _live;
+  double? _raw; // Where the finger is, before the notch at the middle holds it.
   int _notch = 0;
   double get _v => _live ?? widget.value;
   String _text(double v) {
@@ -396,7 +407,7 @@ class _RingState extends State<Ring> with SingleTickerProviderStateMixin {
   }
 
   void _move(double v) {
-    v = v.clamp(widget.min, widget.max);
+    v = _raw = v.clamp(widget.min, widget.max);
     final span = (widget.max - widget.min).abs();
     if ((v - widget.zero).abs() < span * .008) v = widget.zero;
     final n = (v / span * 40).round();
@@ -409,7 +420,7 @@ class _RingState extends State<Ring> with SingleTickerProviderStateMixin {
   }
 
   void _done() {
-    setState(() => _live = null);
+    setState(() => _live = _raw = null);
     widget.onEnd?.call();
   }
 
@@ -432,7 +443,7 @@ class _RingState extends State<Ring> with SingleTickerProviderStateMixin {
         excludeSemantics: true,
         child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onHorizontalDragUpdate: (d) => _move(_v - d.delta.dx / 340 * span),
+            onHorizontalDragUpdate: (d) => _move((_raw ?? _v) - d.delta.dx / 340 * span),
             onHorizontalDragEnd: (_) => _done(),
             onHorizontalDragCancel: _done,
             onDoubleTap: () {
@@ -646,7 +657,7 @@ void quickLook(BuildContext c, double aspect, Widget child) {
   showGeneralDialog<void>(
       context: c,
       barrierDismissible: true,
-      barrierLabel: 'Đóng xem nhanh',
+      barrierLabel: tr('Đóng xem nhanh'),
       barrierColor: const Color(0xDD0B0505),
       transitionDuration: const Duration(milliseconds: 240),
       transitionBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: .9, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)), child: child)),

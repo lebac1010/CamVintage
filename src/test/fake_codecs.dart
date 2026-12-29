@@ -50,7 +50,7 @@ class FakeCodecs implements Codecs {
   }
 
   @override
-  Future<int> encode(String path, int w, int h, int fps, {String? pcm}) async {
+  Future<int> encode(String path, int w, int h, int fps, {String? pcm, DateTime? at, (double, double)? place}) async {
     if (w > most || h > most) throw PlatformException(code: 'reel');
     size = (w, h);
     pcmGiven = pcm;

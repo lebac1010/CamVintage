@@ -90,7 +90,7 @@ void main() {
     float seg = 3.14159265 / n;
     float a = atan(k.y, k.x) + 1.5707963;
     a = abs(mod(a, 2.0 * seg) - seg);
-    vec2 kk = vec2(sin(a), cos(a)) * length(k) / vec2(aspect, 1.0) + 0.5;
+    vec2 kk = vec2(sin(a), cos(a)) * length(k) * (1.6 - amt) / vec2(aspect, 1.0) + 0.5; // More of it: the mirrors come closer.
     q = mix(p, kk, step(0.02, amt));
   }
   float tick = floor(uMisc.y * 18.0) + uFx.z * 23.0;
@@ -123,7 +123,7 @@ void main() {
 
   // Detail
   if (uB3.w > 0.001) {
-    vec2 px = 1.0 / uFrame * max(1.0, max(uFrame.x, uFrame.y) / 2400.0);
+    vec2 px = max(uFrame.x, uFrame.y) / 2400.0 / uFrame; // The same share of the picture at every size, so the print is as crisp as the preview.
     if (mod(uMisc.x, 2.0) > 0.5) px = px.yx; // The frame is measured after the turn, the source before it.
     vec3 n = texture(uImg, uv + vec2(px.x, 0.0)).rgb + texture(uImg, uv - vec2(px.x, 0.0)).rgb
            + texture(uImg, uv + vec2(0.0, px.y)).rgb + texture(uImg, uv - vec2(0.0, px.y)).rgb;
@@ -183,7 +183,7 @@ void main() {
     else if (uLeak.x < 3.5) m = smoothstep(0.24, 0.0, abs(p.y - 0.28 - 0.25 * uLeak.z + (n - 0.4) * 0.3));
     else if (uLeak.x < 4.5) m = smoothstep(0.1, 0.0, abs(p.x + p.y * 0.35 - 0.75 + n * 0.06)) * 0.9;
     else {
-      vec2 fp = (p - vec2(0.74, 0.22)) * vec2(aspect, 1.0);
+      vec2 fp = (p - vec2(0.74 - 0.4 * abs(sin((uLeak.z - 0.4) * 9.0)), 0.22 + 0.2 * abs(sin((uLeak.z - 0.4) * 15.0)))) * vec2(aspect, 1.0);
       float r = length(fp);
       m = 0.55 * exp(-r * 5.0) + 0.3 * smoothstep(0.012, 0.0, abs(r - 0.27)) + 0.35 * exp(-abs(fp.y) * 60.0) * exp(-abs(fp.x) * 2.2);
     }

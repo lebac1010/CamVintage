@@ -485,6 +485,7 @@ Bisukan
 Lini masa, dari {} sampai {} detik
 # lib/ui/screens/export.dart
 Hiện perlu izin untuk menyimpan foto ke ponsel
+{} gagal diekspor
 {} disimpan, {} gagal diekspor
 Tersimpan di galeri foto
 Disimpan ke album Hiện

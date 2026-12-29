@@ -484,6 +484,7 @@ const zh = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': '时间线，从{}秒到{}秒',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'Hiện 需要将照片保存到手机的权限',
+  '{} tấm không xuất được': '{}张无法导出',
   'Đã lưu {} tấm, {} tấm không xuất được': '已保存{}张，{}张无法导出',
   'Đã lưu vào thư viện ảnh': '已保存到照片图库',
   'Đã lưu vào album Hiện': '已保存到 Hiện 相册',

@@ -80,7 +80,7 @@ class HomeState extends State<Home> {
 
   Future<void> import() async {
     if (_importing) return;
-    _importing = true;
+    setState(() => _importing = true); // Pictures may first have to come down from iCloud.
     var files = const <XFile>[];
     try {
       files = await ImagePicker().pickMultipleMedia();
@@ -90,7 +90,8 @@ class HomeState extends State<Home> {
       final one = Platform.isIOS && e is PlatformException && e.code != 'multiple_request';
       if (mounted) say(context, one ? 'Có tệp không đọc được nên chưa nhập tấm nào. Bỏ tệp đó ra rồi chọn lại.' : 'Chưa mở được thư viện ảnh của máy');
     }
-    _importing = false;
+    if (!mounted) return;
+    setState(() => _importing = false);
     await _take(files);
   }
 
@@ -550,7 +551,7 @@ class _Tools extends StatelessWidget {
                                 _tool(Icons.send_rounded, 'Đăng', () => publish(context, photos)),
                                 _tool(Icons.movie_creation_outlined, 'Dựng phim', () => newBoard(context, photos, movie: true)),
                                 _tool(Icons.grid_view_rounded, 'Ghép ảnh', () => newBoard(context, photos, movie: false)),
-                                if (one != null && !one.isBoard)
+                                if (one != null && !one.isBoard && !one.edit.recipe.isEmpty)
                                   _tool(Icons.content_copy_rounded, 'Chép màu', () {
                                     lib.clipboard = one.edit.recipe;
                                     say(context, 'Đã chép màu. Khoanh tấm khác rồi chọn Dán màu.');

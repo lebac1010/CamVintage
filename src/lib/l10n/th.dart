@@ -484,6 +484,7 @@ const th = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'ไทม์ไลน์ ตั้งแต่ {} ถึง {} วินาที',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'Hiện ต้องขอสิทธิ์บันทึกรูปลงเครื่อง',
+  '{} tấm không xuất được': 'ส่งออกไม่ได้ {} รูป',
   'Đã lưu {} tấm, {} tấm không xuất được': 'บันทึก {} รูป ส่งออกไม่ได้ {} รูป',
   'Đã lưu vào thư viện ảnh': 'บันทึกลงคลังรูปภาพแล้ว',
   'Đã lưu vào album Hiện': 'บันทึกลงอัลบั้ม Hiện แล้ว',

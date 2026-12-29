@@ -146,7 +146,7 @@ class EditorModel extends ChangeNotifier {
       final text = jsonEncode({'edit': edit.toJson(), if (clip != null) 'clip': clip!.toJson()});
       _drafting = _drafting.then((_) async {
         try {
-          if (!_finished) await _draft.writeAsString(text);
+          if (!_finished) await Library.put(_draft, text);
         } catch (e) {
           debugPrint('draft: $e');
         }

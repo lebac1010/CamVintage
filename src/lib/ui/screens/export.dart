@@ -50,8 +50,7 @@ class _ExportState extends State<_Export> {
     _prefs
       ..longSide = _side
       ..movieSide = _movie
-      ..quality = _quality
-      ..sharePlace = _place;
+      ..quality = _quality; // The place counts for this time only; "Tôi" keeps the rule.
     lib.save().ignore();
     setState(() => _progress = 0);
     var ok = 0, lent = false;
@@ -104,6 +103,7 @@ class _ExportState extends State<_Export> {
       if (share) {
         lent = true;
         await SharePlus.instance.share(ShareParams(files: files, sharePositionOrigin: spot));
+        if (ok < widget.photos.length && host.mounted) say(host, '${widget.photos.length - ok} tấm không xuất được');
       } else if (host.mounted) {
         say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? (Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album Hiện') : (Platform.isIOS ? 'Đã lưu $ok tấm vào thư viện ảnh' : 'Đã lưu $ok tấm vào album Hiện')));
         countExport(host);

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart' hide Text;
@@ -32,7 +33,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
   late String? _id = widget.id;
   late final head = Playhead(b, context.library.pathOf, this, side: 900);
   Layer? _from;
-  bool _snapX = false, _snapY = false, _saving = false;
+  bool _snapX = false, _snapY = false, _tickX = false, _tickY = false, _saving = false;
   bool _saved = true;
 
   Scene get _s => b.scenes[_scene];
@@ -82,6 +83,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
   void _commit([Board? n]) {
     if (n != null) b = n;
     if (identical(b, _steps[_at])) return;
+    if (jsonEncode(b.toJson()) == jsonEncode(_steps[_at].toJson())) return _sync(); // Nothing to take back.
     _steps.removeRange(_at + 1, _steps.length);
     _steps.add(b);
     if (_steps.length > 80) _steps.removeAt(0);
@@ -294,7 +296,9 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
 
   Widget _stage() => LayoutBuilder(builder: (_, c) {
         final s = c.biggest;
-        return GestureDetector(
+        return Listener(
+            onPointerDown: (d) => _down = _from == null ? d.localPosition : null,
+            child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) {
               if (head.playing) return _halt();
@@ -309,9 +313,10 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
             onDoubleTap: () => _layer?.media == null ? null : _editMedia(_layer!),
             onScaleStart: (d) {
               _halt();
-              final now = _layer;
-              if (now == null || !now.hit(d.localFocalPoint, s)) {
-                final hit = _s.layers.reversed.where((l) => l.hit(d.localFocalPoint, s)).firstOrNull;
+              final now = _layer, at = d.pointerCount == 1 ? _down ?? d.localFocalPoint : d.localFocalPoint;
+              _down = null;
+              if (now == null || !now.hit(at, s)) {
+                final hit = _s.layers.reversed.where((l) => l.hit(at, s)).firstOrNull;
                 if (hit != null) setState(() => _sel = hit.id);
               }
               _from = _layer;
@@ -330,24 +335,27 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
               double snap(double v, double half) => [.5, half, 1 - half].firstWhere((t) => (v - t).abs() < .013, orElse: () => v);
               final x = a == 0 ? snap(p.dx, w / 2) : ((p.dx - .5).abs() < .013 ? .5 : p.dx), y = a == 0 ? snap(p.dy, h * b.ratio / 2) : ((p.dy - .5).abs() < .013 ? .5 : p.dy);
               final sx = x != p.dx, sy = y != p.dy;
-              if ((sx && !_snapX) || (sy && !_snapY)) Feel.tap();
-              _snapX = sx;
-              _snapY = sy;
+              if ((sx && !_tickX) || (sy && !_tickY)) Feel.tap();
+              _tickX = sx;
+              _tickY = sy;
+              _snapX = sx && x == .5; // The line drawn is the middle one.
+              _snapY = sy && y == .5;
               p = Offset(x.clamp(-.2, 1.2), y.clamp(-.2, 1.2));
               _put(f.copy(pos: p, w: w, h: h, angle: a), live: true);
             },
             onScaleEnd: (_) {
               _from = null;
-              _snapX = _snapY = false;
+              _snapX = _snapY = _tickX = _tickY = false;
               _commit();
             },
             child: Stack(clipBehavior: Clip.none, children: [
               Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: BoardPainter(head)))),
               if (!head.playing) Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _Marks(_layer, _snapX, _snapY)))),
               if (_s.layers.isEmpty && !head.playing) Center(child: FilledButton(onPressed: _add, child: const Text('Thêm vào khung'))),
-            ]));
+            ])));
       });
   Offset _start = Offset.zero;
+  Offset? _down; // Where the finger landed: a drag is only known some way further on.
 
   Future<void> _editMedia(Layer l) async {
     head.pause();
@@ -357,7 +365,10 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
     open = false;
     _inside = null;
     if (_id != null && _saved) lib.layBoard(null).ignore(); // Laid down while the layer was open, and no longer needed.
-    if (m != null && mounted) _put(l.copy(media: m));
+    if (m == null || !mounted) return;
+    // A box that had the shape of its picture takes the new shape; one cut to a template keeps it.
+    final own = (l.w / l.h / l.media!.aspect - 1).abs() < .03;
+    _put(l.copy(media: m, h: own ? l.w / m.aspect : null));
   }
 
   void _order(Layer l, int by) {
@@ -466,6 +477,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
           canPop: false,
           onPopInvokedWithResult: (did, _) => did ? null : _leave(),
           child: Scaffold(
+              resizeToAvoidBottomInset: false, // Words are written in a window of their own; the board keeps its size behind it.
               body: SafeArea(
                   child: Column(children: [
             SizedBox(
@@ -560,8 +572,7 @@ Future<void> offerBoard(BuildContext c) async {
   final lib = c.library, left = await lib.laidBoard();
   if (left == null || !c.mounted) return;
   final (b, id) = left;
-  final v = await askKeep(c);
-  if (v == null) return; // Asked again next time.
+  final v = await askKeep(c) ?? 1; // No answer keeps it: there is room for one draft only, and the next board would take it.
   if (v == 1 && (!c.mounted || !await attempt(c, () => id == null || lib.byId(id) == null ? lib.addBoard(b) : lib.commitBoard(id, b)))) return;
   await lib.layBoard(null);
 }

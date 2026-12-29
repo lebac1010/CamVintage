@@ -485,6 +485,7 @@ Sem som
 Linha do tempo, de {} a {} segundos
 # lib/ui/screens/export.dart
 O Hiện precisa de permissão para salvar fotos no celular
+Não exportadas: {}
 Salvas: {}, não exportadas: {}
 Salva na sua fototeca
 Salvo no álbum Hiện

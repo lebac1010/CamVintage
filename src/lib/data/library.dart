@@ -62,9 +62,9 @@ class Photo {
   double get seconds => board?.seconds ?? clip?.duration ?? 0;
   Media get media => Media(file, edit: edit, clip: clip, aspect: aspect, at: when);
 
-  Photo copy({Edit? edit, bool? loved, bool develop = false, int? rev, double? aspect, Cut? clip, Board? board, bool? posted}) => Photo(
+  Photo copy({Edit? edit, bool? loved, bool develop = false, int? rev, double? aspect, Cut? clip, Board? board, bool? posted, (double, double)? place}) => Photo(
       id: id, file: file, taken: taken, edit: edit ?? this.edit, loved: loved ?? this.loved, roll: develop ? null : roll, rev: rev ?? this.rev, aspect: aspect ?? this.aspect,
-      kind: kind, clip: clip ?? this.clip, board: board ?? this.board, posted: posted ?? this.posted, place: place, source: source, shot: shot);
+      kind: kind, clip: clip ?? this.clip, board: board ?? this.board, posted: posted ?? this.posted, place: place ?? this.place, source: source, shot: shot);
   Map<String, Object?> toJson() => {
         'id': id, 'file': file, 'at': taken.millisecondsSinceEpoch, 'edit': edit.toJson(), if (loved) 'loved': true, if (roll != null) 'roll': roll, 'rev': rev, 'asp': aspect,
         'src': source, if (kind != Kind.photo) 'kind': kind.name, if (clip != null) 'clip': clip!.toJson(), if (board != null) 'board': board!.toJson(),
@@ -98,7 +98,7 @@ class Recipe {
 }
 
 class Prefs {
-  bool haptics = true, sealed = false, cameraFirst = false, calm = false, keepBoth = false, welcomed = false, geotag = false, sharePlace = false, badges = true, bigShutter = false, faces = true;
+  bool haptics = true, sealed = false, cameraFirst = false, calm = false, welcomed = false, geotag = false, sharePlace = false, badges = true, bigShutter = false, faces = true;
   String tongue = 'en'; // 'phone' follows the phone
   int light = 0, prompted = 0;
   int quality = 95, longSide = 4096, movieSide = 1920;
@@ -108,7 +108,7 @@ class Prefs {
   /// Weeks whose prompt has been answered.
   List<int> answers = [];
   Map<String, Object?> toJson() => {
-        'haptics': haptics, 'sealed': sealed, 'cameraFirst': cameraFirst, 'calm': calm, 'keepBoth': keepBoth, 'welcomed': welcomed,
+        'haptics': haptics, 'sealed': sealed, 'cameraFirst': cameraFirst, 'calm': calm, 'welcomed': welcomed,
         'quality': quality, 'longSide': longSide, 'movieSide': movieSide, 'film': film, 'lovedFilms': lovedFilms,
         'recentFilms': recentFilms, 'filmOrder': filmOrder, 'hiddenFamilies': hiddenFamilies, 'toolOrder': toolOrder, 'answers': answers,
         'geotag': geotag, 'sharePlace': sharePlace, 'badges': badges, 'bigShutter': bigShutter, 'faces': faces, 'tongue': tongue, 'light': light, 'prompted': prompted,
@@ -119,7 +119,6 @@ class Prefs {
     sealed = b('sealed', false);
     cameraFirst = b('cameraFirst', false);
     calm = b('calm', false);
-    keepBoth = b('keepBoth', false);
     welcomed = b('welcomed', false);
     quality = (j['quality'] as int?) ?? 95;
     longSide = (j['longSide'] as int?) ?? 4096;
@@ -186,7 +185,7 @@ class Library extends ChangeNotifier {
 
   Future<void> load() async {
     await root.create(recursive: true);
-    var lost = false;
+    var lost = false, torn = false;
     // One entry that makes no sense must not take the others with it.
     List<X> each<X>(Object? l, X Function(Map) read) => [
           for (final x in l as List)
@@ -195,7 +194,7 @@ class Library extends ChangeNotifier {
                 return read(x as Map);
               } catch (e) {
                 debugPrint('library entry: $e');
-                lost = true;
+                lost = torn = true;
                 return null;
               }
             }(),
@@ -208,19 +207,30 @@ class Library extends ChangeNotifier {
         recipes = each(j['recipes'], Recipe.from);
         prefs.read(j['prefs'] as Map);
         _gone = {...((j['gone'] as List?) ?? const []).whereType<String>()};
+        // The next save would drop what could not be read: a copy is kept.
+        if (torn) await _setAside(f);
         if (f.path == _index.path && !lost) unawaited(_sweep(text));
         break;
       } catch (e) {
         debugPrint('library index unreadable: $e');
         lost = true;
         // Never write over an index that could not be read: someone may still rescue it.
-        await f.copy('${f.path}.${DateTime.now().millisecondsSinceEpoch}.broken').then<void>((_) {}, onError: (_) {});
+        await _setAside(f);
       }
     }
     notifyListeners();
     if (lost) prefs.welcomed = true;
     unawaited(_rescue(await _strays(sure: !lost)) // Looked for before anything new can arrive.
         .whenComplete(_mend));
+  }
+
+  Future<void> _setAside(File f) => f.copy('${f.path}.${DateTime.now().millisecondsSinceEpoch}.broken').then<void>((_) {}, onError: (_) {});
+
+  /// Whole or not at all: what stood there before is only replaced by something finished.
+  static Future<void> put(File f, String text) async {
+    final tmp = File('${f.path}.tmp');
+    await tmp.writeAsString(text, flush: true);
+    await tmp.rename(f.path);
   }
 
   static final _original = RegExp(r'^photo_(\d+_\d+)\.(?!(?:.*\.)?part$)');
@@ -333,7 +343,7 @@ class Library extends ChangeNotifier {
   Future<void> layBoard(Board? b, [String? id]) => _laying = _laying.then((_) async {
         try {
           if (b != null) {
-            await _table.writeAsString(jsonEncode({'id': id, 'board': b.toJson()}), flush: true);
+            await put(_table, jsonEncode({'id': id, 'board': b.toJson()}));
           } else if (await _table.exists()) {
             await _table.delete();
           }
@@ -434,7 +444,15 @@ class Library extends ChangeNotifier {
     final id = _newId();
     final p = await _thumbnail(Photo(id: id, file: '', taken: DateTime.now(), kind: b.movie ? Kind.montage : Kind.collage, board: b));
     _photos.insert(0, p);
-    await _keep();
+    try {
+      await _keep();
+    } catch (_) {
+      // Told that it failed, the person tries again: that must not leave two.
+      _photos.removeWhere((x) => x.id == id);
+      notifyListeners();
+      thumb(p).delete().ignore();
+      rethrow;
+    }
     return p;
   }
 
@@ -465,7 +483,7 @@ class Library extends ChangeNotifier {
   /// One finished still: the picture itself, a video's first frame, or a board's first scene.
   Future<ui.Image> still(Photo p, {required int side}) async {
     if (p.board case final b?) {
-      final pj = Projector(pathOf, side: side);
+      final pj = Projector(pathOf, side: side, ratio: b.ratio);
       try {
         await pj.ready(b.scenes.first, 0);
         final s = evenSize(b.ratio, side), r = ui.PictureRecorder();
@@ -514,6 +532,14 @@ class Library extends ChangeNotifier {
 
   Future<void> commit(String id, Edit e, {Cut? clip}) => _redo(id, (p) => p.copy(edit: e, clip: clip));
 
+  /// Where it was taken, when that is known only after the picture is safe.
+  void locate(String id, (double, double)? place) {
+    final p = byId(id);
+    if (p == null || place == null) return;
+    _swap(p.copy(place: place));
+    touch();
+  }
+
   void love(String id) {
     final p = byId(id);
     if (p == null) return;
@@ -531,10 +557,11 @@ class Library extends ChangeNotifier {
     touch();
   }
 
-  Future<Photo> duplicate(String id) async {
+  /// A copy, with another [edit] when one is given.
+  Future<Photo> duplicate(String id, {Edit? edit, Cut? clip}) async {
     final p = byId(id)!;
     if (p.board case final b?) return addBoard(b);
-    return add(pathOf(p.file), edit: p.edit, clip: p.clip, place: p.place, shot: p.when);
+    return add(pathOf(p.file), edit: edit ?? p.edit, clip: clip ?? p.clip, place: p.place, shot: p.when);
   }
 
   Future<void> remove(Iterable<String> ids) async {
@@ -596,7 +623,7 @@ class Library extends ChangeNotifier {
       final out = File('$name.mp4');
       const title = 'Đang dựng phim';
       var told = 0;
-      return Phone.during(tr(title), () => (cutter ?? Cutter()).run(p.board ?? boardOf(p.media), pathOf, out, side: math.min(side ?? prefs.movieSide, 1920), onProgress: (v) {
+      return Phone.during(tr(title), () => (cutter ?? Cutter()).run(p.board ?? boardOf(p.media), pathOf, out, side: math.min(side ?? prefs.movieSide, 1920), at: p.isBoard ? null : p.when, place: (place ?? prefs.sharePlace) ? p.place : null, onProgress: (v) {
           onProgress?.call(v);
           final n = (v * 100).round();
           if (n < told + 4) return;

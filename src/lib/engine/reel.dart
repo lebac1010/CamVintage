@@ -31,7 +31,8 @@ abstract class Codecs {
   Future<ui.Image> frame(int id, double seconds);
   Future<void> close(int id);
   Future<int> pcm(String path, String out, double from, double to);
-  Future<int> encode(String path, int w, int h, int fps, {String? pcm});
+  /// [at] and [place] are written into the film: when and where it was taken.
+  Future<int> encode(String path, int w, int h, int fps, {String? pcm, DateTime? at, (double, double)? place});
   Future<void> push(int id, Uint8List rgba);
   Future<void> finish(int id);
   Future<void> cancel(int id);
@@ -67,8 +68,8 @@ class PhoneCodecs implements Codecs {
   Future<int> pcm(String path, String out, double from, double to) async =>
       (await _c.invokeMethod<int>('pcm', {'path': path, 'out': out, 'from': (from * 1e6).round(), 'to': (to * 1e6).round()}))!;
   @override
-  Future<int> encode(String path, int w, int h, int fps, {String? pcm}) async =>
-      (await _c.invokeMethod<int>('encode', {'path': path, 'w': w, 'h': h, 'fps': fps, 'rate': (w * h * fps * .16).round().clamp(1500000, 40000000), 'pcm': pcm}))!;
+  Future<int> encode(String path, int w, int h, int fps, {String? pcm, DateTime? at, (double, double)? place}) async =>
+      (await _c.invokeMethod<int>('encode', {'path': path, 'w': w, 'h': h, 'fps': fps, 'rate': (w * h * fps * .16).round().clamp(1500000, 40000000), 'pcm': pcm, 'at': at?.millisecondsSinceEpoch, 'place': place == null ? null : [place.$1, place.$2]}))!;
   @override
   Future<void> push(int id, Uint8List rgba) => _c.invokeMethod('push', {'id': id, 'rgba': rgba});
   @override
@@ -183,12 +184,18 @@ class Strip {
 
 /// Draws boards. The preview and the export call exactly the same code.
 class Projector {
-  Projector(this.pathOf, {required this.side});
+  Projector(this.pathOf, {required this.side, this.ratio = 1});
   final String Function(String file) pathOf;
   final int side;
+
+  /// Shape of the board: [side] is the longer of its two.
+  double ratio;
   final _strips = <int, Strip>{};
   final _shaders = <int, ui.FragmentShader>{};
   bool _closed = false;
+
+  @visibleForTesting
+  Size? sizeOf(int layer) => _strips[layer]?.plate?.size;
 
   @visibleForTesting
   ui.Image? maskOf(int layer) => _strips[layer]?.mask;
@@ -196,7 +203,32 @@ class Projector {
   /// True when every picture of [s] can be drawn.
   bool holds(Scene s) => s.layers.every((l) => l.media == null || (_strips[l.id]?.plate != null && _strips[l.id]!.media.source == l.media!.source));
 
-  Strip _strip(Layer l, Media m) => Strip(pathOf(m.source), m, side: math.max(64, (side * math.max(l.w, l.h)).clamp(64, side).round()));
+  Strip _strip(Layer l, Media m) => Strip(pathOf(m.source), m, side: sideFor(l, m));
+
+  /// How large a source has to be opened to fill its box without being blown up:
+  /// the picture covers the box, and what is cut away does not count.
+  @visibleForTesting
+  int sideFor(Layer l, Media m) {
+    final unit = side * math.min(1, ratio), a = m.aspect, w = math.max(l.w * unit, l.h * unit * a);
+    final kept = math.max(m.edit.crop.width, m.edit.crop.height).clamp(.25, 1.0);
+    return (math.max(w, w / a) / kept).round().clamp(64, m.clip == null ? 4096 : math.max(side, 2560));
+  }
+
+  static double _local(Media m, double t) => m.clip == null ? 0 : math.min(t, m.clip!.duration - .001);
+
+  /// A layer grew or was cut closer: a sharper strip takes over once it has something to show.
+  Future<void> _enlarge(Layer l, Media m, double t) async {
+    final old = _strips[l.id], big = _strip(l, m);
+    try {
+      await big.seek(_local(m, t));
+    } catch (_) {
+      big.close().ignore();
+      rethrow;
+    }
+    if (_closed || !identical(_strips[l.id], old)) return big.close();
+    _strips[l.id] = big;
+    old!.close().ignore();
+  }
 
   /// Loads [s] at second [t]. [keep] is still on screen; [next] follows and is opened ahead of its turn.
   Future<void> ready(Scene s, double t, {Scene? keep, Scene? next}) async {
@@ -213,10 +245,12 @@ class Projector {
             if (st == null || st.media.source != m.source) {
               if (st != null) unawaited(st.close());
               st = _strips[l.id] = _strip(l, m);
+            } else if (sideFor(l, m) > st.side * 1.3) {
+              return _enlarge(l, m, t);
             }
             st.media = m;
             // Shorter clips hold their last frame while the scene runs on.
-            return st.seek(m.clip == null ? 0 : math.min(t, m.clip!.duration - .001));
+            return st.seek(_local(m, t));
           }(),
     ]);
     if (next == null || _closed) return;
@@ -466,9 +500,9 @@ class Cutter {
   /// Renders [b] to an mp4. Returns null when cancelled.
   /// Android may take a codec away half way, for a call or a game; a film that was already being written is begun once more.
   /// iOS takes everything away from an app that is left, however often that happens: there each return begins it again.
-  Future<File?> run(Board b, String Function(String) pathOf, File out, {int side = 1280, int fps = 30, void Function(double)? onProgress}) async {
+  Future<File?> run(Board b, String Function(String) pathOf, File out, {int side = 1280, int fps = 30, DateTime? at, (double, double)? place, void Function(double)? onProgress}) async {
     var begun = false, again = false;
-    Future<File?> once() => _run(b, pathOf, out, side: side, fps: fps, onProgress: (v) {
+    Future<File?> once() => _run(b, pathOf, out, side: side, fps: fps, at: at, place: place, onProgress: (v) {
           begun = true;
           onProgress?.call(v);
         });
@@ -496,7 +530,7 @@ class Cutter {
   /// How often the app was left while it worked. Counted on iOS only.
   int _leaves = 0;
 
-  Future<File?> _run(Board b, String Function(String) pathOf, File out, {required int side, required int fps, required void Function(double) onProgress}) async {
+  Future<File?> _run(Board b, String Function(String) pathOf, File out, {required int side, required int fps, DateTime? at, (double, double)? place, required void Function(double) onProgress}) async {
     final dir = await Directory.systemTemp.createTemp('hien_cut');
     late Size size;
     late Projector pj;
@@ -517,7 +551,7 @@ class Cutter {
       for (final s in sides) {
         size = evenSize(b.ratio, s);
         try {
-          enc = await Codecs.I.encode(out.path, size.width.toInt(), size.height.toInt(), fps, pcm: sound?.path);
+          enc = await Codecs.I.encode(out.path, size.width.toInt(), size.height.toInt(), fps, pcm: sound?.path, at: at, place: place);
           side = s;
           break;
         } on PlatformException catch (e) {
@@ -525,7 +559,7 @@ class Cutter {
           if (s == sides.last) rethrow;
         }
       }
-      pj = Projector(pathOf, side: side);
+      pj = Projector(pathOf, side: side, ratio: b.ratio);
       open = true;
       ahead = load(0);
       for (var i = 0; i <= last; i++) {

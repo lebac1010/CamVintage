@@ -485,6 +485,7 @@ Mute
 Timeline, from {} to {} seconds
 # lib/ui/screens/export.dart
 Hiện needs permission to save photos to the phone
+{} couldn't be exported
 {} saved, {} couldn't be exported
 Saved to your photo library
 Saved to the Hiện album

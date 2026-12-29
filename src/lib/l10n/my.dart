@@ -484,6 +484,7 @@ const my = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'အချိန်မျဉ်း၊ {} မှ {} စက္ကန့်အထိ',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'ဖုန်းထဲ ပုံသိမ်းဖို့ Hiện ကို ခွင့်ပြုပေးပါ',
+  '{} tấm không xuất được': '{} ပုံ ထုတ်မရပါ',
   'Đã lưu {} tấm, {} tấm không xuất được': '{} ပုံ သိမ်းပြီး၊ {} ပုံ ထုတ်မရပါ',
   'Đã lưu vào thư viện ảnh': 'ဓာတ်ပုံစာကြည့်တိုက်တွင် သိမ်းပြီးပါပြီ',
   'Đã lưu vào album Hiện': 'Hiện အယ်လ်ဘမ်ထဲ သိမ်းပြီးပါပြီ',

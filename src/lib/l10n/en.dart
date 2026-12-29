@@ -484,6 +484,7 @@ const en = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'Timeline, from {} to {} seconds',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'Hiện needs permission to save photos to the phone',
+  '{} tấm không xuất được': '{} couldn\'t be exported',
   'Đã lưu {} tấm, {} tấm không xuất được': '{} saved, {} couldn\'t be exported',
   'Đã lưu vào thư viện ảnh': 'Saved to your photo library',
   'Đã lưu vào album Hiện': 'Saved to the Hiện album',

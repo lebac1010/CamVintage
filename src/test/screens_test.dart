@@ -3,13 +3,17 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hien/domain/board.dart';
+import 'package:hien/domain/edit.dart';
 import 'package:hien/domain/prompts.dart';
+import 'package:hien/ui/screens/board_room.dart';
 import 'package:hien/ui/screens/editor.dart';
 import 'package:hien/ui/screens/publish.dart';
 import 'package:hien/ui/screens/camera.dart';
 import 'package:hien/ui/screens/export.dart';
 import 'package:hien/ui/screens/home.dart';
 import 'package:hien/ui/screens/shelf.dart';
+import 'package:hien/ui/screens/viewer.dart';
 import 'package:hien/ui/theme.dart';
 import 'package:hien/ui/widgets/parts.dart';
 
@@ -163,6 +167,122 @@ void main() {
     await b.up();
     await settle(t);
     expect(r.m.edit.strokes, hasLength(2), reason: 'two fingers zoom, they do not paint');
+    await leave(t);
+  }, timeout: const Timeout(Duration(seconds: 40)));
+
+  testWidgets('a slow finger moves everything a quick one does', (t) async {
+    await open(t);
+    await t.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
+    await settle(t);
+    await t.tap(find.byKey(ValueKey(lib.photos[1].id)));
+    await settle(t, 10);
+    await t.tap(find.text(tr('Tráng màu')));
+    await settle(t, 14);
+    final r = t.state<EditorState>(find.byType(EditorRoom)), m = r.m;
+    // One point at a time, after a moment's rest: that is how a careful finger moves.
+    Future<void> creep(Offset from, Offset step, int n, {int rest = 0}) async {
+      final g = await t.startGesture(from);
+      if (rest > 0) await t.pump(Duration(milliseconds: rest));
+      for (var i = 0; i < n; i++) {
+        await g.moveBy(step);
+        await t.pump(const Duration(milliseconds: 8));
+      }
+      await g.up();
+      await settle(t);
+    }
+
+    await creep(t.getCenter(find.byType(Ring)), const Offset(1, 0), 90);
+    expect(m.edit.strength, inExclusiveRange(.6, .95), reason: 'off the notch it started on');
+    await tap(t, 'Chỉnh');
+    await creep(t.getCenter(find.byType(Ring)), const Offset(-1, 0), 90);
+    expect(m.edit.v(Tool.exposure), greaterThan(.2));
+    await creep(t.getCenter(find.byType(Ring)), const Offset(1, 0), 160);
+    expect(m.edit.v(Tool.exposure), lessThan(-.1), reason: 'and through it');
+
+    await tap(t, 'Cắt');
+    Rect box() {
+      final r = t.getRect(find.byType(CropFrame)), c = m.edit.crop;
+      return Rect.fromLTRB(r.left + c.left * r.width, r.top + c.top * r.height, r.left + c.right * r.width, r.top + c.bottom * r.height);
+    }
+
+    await creep(box().centerRight - const Offset(4, 0), const Offset(-1.5, 0), 60);
+    expect((m.edit.crop.right < .9, m.edit.crop.left, m.edit.crop.height), (true, 0.0, 1.0), reason: 'an edge pulled straight in');
+    await creep(box().topCenter + const Offset(0, 4), const Offset(0, 1.5), 50, rest: 700);
+    expect((m.edit.crop.top > .05, m.edit.crop.bottom), (true, 1.0), reason: 'after resting on it');
+    final was = m.edit.crop;
+    await creep(box().center, const Offset(-1.5, -1.5), 40);
+    expect(m.edit.crop.size.width, closeTo(was.width, 1e-9), reason: 'the middle moves the box');
+    m.commit('Cắt khung', m.edit.copy(crop: const Rect.fromLTWH(.4, 0, .1, .05)));
+    await settle(t);
+    await creep(box().bottomRight, const Offset(1.5, 1.5), 50);
+    expect(t.takeException(), isNull);
+    expect(m.edit.crop.right, greaterThan(.55), reason: 'even the smallest box can be taken by its corner');
+
+    await tap(t, 'Chữ');
+    m.commit('Thêm chữ', m.edit.copy(crop: Edit.empty.crop, captions: const [Caption('Một', pos: Offset(.5, .3)), Caption('Hai', pos: Offset(.5, .7))]));
+    r.refresh(() => r.caption = 0);
+    await settle(t);
+    final w = t.getRect(find.byType(CaptionStage));
+    await creep(Offset(w.center.dx, w.top + w.height * .7), const Offset(0, -1.5), 60);
+    expect((m.edit.captions[0].pos.dy, m.edit.captions[1].pos.dy < .6), (.3, true), reason: 'the words under the finger move, not the ones chosen before');
+
+    r.refresh(() => r.bench = Bench.film);
+    await settle(t);
+    final steps = m.steps.length, film = m.edit.film, rack = t.getRect(find.byType(FilmRack));
+    final g = await t.startGesture(rack.center);
+    for (var i = 0; i < 40; i++) {
+      await g.moveBy(Offset(Words.rtl ? 8 : -8, 0));
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    await g.up();
+    await settle(t);
+    expect(m.edit.film, isNot(film));
+    expect(m.steps.length, steps + 1, reason: 'however many films went by');
+    m.undo();
+    await settle(t);
+    expect(m.edit.film, film);
+    await leave(t);
+  }, timeout: const Timeout(Duration(seconds: 60)));
+
+  testWidgets('a quick flick turns the page', (t) async {
+    await open(t);
+    Navigator.push(t.element(find.byType(Home)), Lift(Viewer(ids: [for (final p in lib.photos) p.id], start: lib.photos[1].id))).ignore();
+    await settle(t, 12);
+    for (final (step, page) in [(-45.0, 2), (45.0, 1)]) {
+      final g = await t.startGesture(t.getCenter(find.byType(PageView)));
+      for (var i = 1; i <= 6; i++) {
+        await g.moveBy(Offset(Words.rtl ? -step : step, 0), timeStamp: Duration(milliseconds: 16 * i));
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      await g.up(timeStamp: const Duration(milliseconds: 100));
+      await settle(t, 10);
+      expect(t.widget<Still>(find.byType(Still).hitTestable()).p.id, lib.photos[page].id);
+    }
+    await leave(t);
+  }, timeout: const Timeout(Duration(seconds: 40)));
+
+  testWidgets('words on a board move, not the picture behind them', (t) async {
+    await open(t);
+    final media = lib.photos[1].media;
+    final l = [Layer(1, LayerKind.media, media: media, w: 1, h: 16 / 9), const Layer(2, LayerKind.text, text: 'Hai', pos: Offset(.5, .5), w: .6, h: .16)];
+    Navigator.push(t.element(find.byType(Home)), Lift(BoardRoom(board: Board(movie: true, ratio: 9 / 16, scenes: [Scene(layers: l)])))).ignore();
+    await settle(t, 12);
+    Board b() => (t.state(find.byType(BoardRoom)) as dynamic).b as Board;
+    final paper = t.getRect(find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == 'BoardPainter'));
+    final g = await t.startGesture(paper.center);
+    for (var i = 0; i < 40; i++) {
+      await g.moveBy(const Offset(0, -1.5));
+      await t.pump(const Duration(milliseconds: 8));
+    }
+    await g.up();
+    await settle(t);
+    final now = b().scenes.first.layers;
+    expect(now[0].pos, const Offset(.5, .5));
+    expect(now[1].pos.dy, lessThan(.47));
+    await tap(t, 'Đưa lên');
+    expect((t.state(find.byType(BoardRoom)) as dynamic).b, same(b()), reason: 'the top layer goes no higher');
+    await tap(t, 'Hoàn tác');
+    expect(b().scenes.first.layers[1].pos.dy, .5, reason: 'one step back is the drag, not an empty step');
     await leave(t);
   }, timeout: const Timeout(Duration(seconds: 40)));
 

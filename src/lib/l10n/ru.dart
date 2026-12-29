@@ -484,6 +484,7 @@ const ru = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'Шкала времени, от {} до {} с',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'Hiện нужно разрешение, чтобы сохранять фото на телефон',
+  '{} tấm không xuất được': 'Не экспортировано: {}',
   'Đã lưu {} tấm, {} tấm không xuất được': 'Сохранено: {}, не экспортировано: {}',
   'Đã lưu vào thư viện ảnh': 'Сохранено в медиатеку',
   'Đã lưu vào album Hiện': 'Сохранено в альбом Hiện',

@@ -484,6 +484,7 @@ const ja = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'タイムライン、{}秒から{}秒まで',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': '端末に写真を保存する許可が必要です',
+  '{} tấm không xuất được': '{}枚は書き出せませんでした',
   'Đã lưu {} tấm, {} tấm không xuất được': '{}枚を保存、{}枚は書き出せませんでした',
   'Đã lưu vào thư viện ảnh': '写真ライブラリに保存しました',
   'Đã lưu vào album Hiện': 'Hiệnアルバムに保存しました',

@@ -485,6 +485,7 @@ Muto
 Linea temporale, da {} a {} s
 # lib/ui/screens/export.dart
 Hiện ha bisogno del permesso per salvare le foto sul telefono
+Non esportate: {}
 Salvate: {}, non esportate: {}
 Salvata nella libreria foto
 Salvato nell'album Hiện

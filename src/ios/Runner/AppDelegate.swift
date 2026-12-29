@@ -130,7 +130,8 @@ final class Reel {
     case "pcm":
       return try Reel.pcm(try text("path"), try text("out"), from: Int64(try int("from")), to: Int64(try int("to")))
     case "encode":
-      let e = try Encoder(try text("path"), w: try int("w"), h: try int("h"), fps: try int("fps"), rate: try int("rate"), pcm: a["pcm"] as? String)
+      let e = try Encoder(try text("path"), w: try int("w"), h: try int("h"), fps: try int("fps"), rate: try int("rate"), pcm: a["pcm"] as? String,
+        at: (a["at"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) }, place: a["place"] as? [Double])
       return locked { () -> Int in
         ids += 1
         encoders[ids] = e
@@ -272,6 +273,7 @@ final class Encoder {
     AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 2, AVLinearPCMBitDepthKey: 16,
     AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false, AVLinearPCMIsNonInterleaved: false,
   ]
+  private static let srgb = CGColorSpace(name: CGColorSpace.sRGB)!
   private let writer: AVAssetWriter
   private let video: AVAssetWriterInput
   private let adaptor: AVAssetWriterInputPixelBufferAdaptor
@@ -288,7 +290,7 @@ final class Encoder {
   private let gate = NSLock()
   private var soundOver = true
 
-  init(_ path: String, w: Int, h: Int, fps: Int, rate: Int, pcm: String?) throws {
+  init(_ path: String, w: Int, h: Int, fps: Int, rate: Int, pcm: String?, at: Date?, place: [Double]?) throws {
     self.path = path
     self.w = w
     self.h = h
@@ -306,6 +308,7 @@ final class Encoder {
         AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: rate, AVVideoExpectedSourceFrameRateKey: fps, AVVideoMaxKeyFrameIntervalKey: fps],
       ])
     video.expectsMediaDataInRealTime = false
+    writer.metadata = Encoder.note(at, place)
     adaptor = AVAssetWriterInputPixelBufferAdaptor(
       assetWriterInput: video,
       sourcePixelBufferAttributes: [
@@ -332,6 +335,23 @@ final class Encoder {
         throw error
       }
     }
+  }
+
+  /// When and where, so the photo library files the film under the day it was taken.
+  private static func note(_ at: Date?, _ place: [Double]?) -> [AVMetadataItem] {
+    func item(_ id: AVMetadataIdentifier, _ value: String) -> AVMetadataItem {
+      let m = AVMutableMetadataItem()
+      m.identifier = id
+      m.value = value as NSString
+      m.dataType = kCMMetadataBaseDataType_UTF8 as String
+      return m
+    }
+    var all: [AVMetadataItem] = []
+    if let at = at { all.append(item(.quickTimeMetadataCreationDate, ISO8601DateFormatter().string(from: at))) }
+    if let p = place, p.count == 2 {
+      all.append(item(.quickTimeMetadataLocationISO6709, String(format: "%+08.4f%+09.4f/", locale: Locale(identifier: "en_US_POSIX"), p[0], p[1])))
+    }
+    return all
   }
 
   /// Sound runs on its own queue: the writer interleaves, so either input may have to wait for the other.
@@ -417,6 +437,10 @@ final class Encoder {
       }
     }
     CVPixelBufferUnlockBaseAddress(b, [])
+    // Said out loud, or the writer takes the numbers for BT.709 and every film comes out paler than its preview.
+    CVBufferSetAttachment(b, kCVImageBufferCGColorSpaceKey, Encoder.srgb, .shouldPropagate)
+    CVBufferSetAttachment(b, kCVImageBufferColorPrimariesKey, kCVImageBufferColorPrimaries_ITU_R_709_2, .shouldPropagate)
+    CVBufferSetAttachment(b, kCVImageBufferTransferFunctionKey, kCVImageBufferTransferFunction_sRGB, .shouldPropagate)
     guard adaptor.append(b, withPresentationTime: CMTime(value: n, timescale: CMTimeScale(fps))) else { throw writer.error ?? Trouble("Không ghi được khung hình") }
     n += 1
   }

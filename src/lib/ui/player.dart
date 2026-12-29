@@ -85,7 +85,7 @@ class Sound {
 
 /// Plays a board frame by frame with the export engine.
 class Playhead extends ChangeNotifier {
-  Playhead(this._board, this.pathOf, TickerProvider v, {int side = 720}) : projector = Projector(pathOf, side: side) {
+  Playhead(this._board, this.pathOf, TickerProvider v, {int side = 720}) : projector = Projector(pathOf, side: side, ratio: _board.ratio) {
     _ticker = v.createTicker(_tick);
     _life = AppLifecycleListener(onHide: pause);
     seek(0);
@@ -118,6 +118,7 @@ class Playhead extends ChangeNotifier {
 
   void update(Board b, {bool sound = true}) {
     _board = b;
+    projector.ratio = b.ratio;
     t = t.clamp(0, b.seconds);
     if (sound) {
       final was = playing;

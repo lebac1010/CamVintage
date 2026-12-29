@@ -202,6 +202,9 @@ class Edit {
   }
 
   /// What can travel to another photo: everything except geometry, brushwork, words and retouching.
+  /// The untouched picture, still cut and set straight: what holding a finger on it compares with.
+  Edit get unprinted => Edit(healed: healed, crop: crop, turns: turns, flip: flip, values: {for (final e in values.entries) if (e.key.index >= Tool.straighten.index) e.key: e.value});
+
   Edit get recipe => copy(
       crop: const Rect.fromLTWH(0, 0, 1, 1), turns: 0, flip: false, captions: const [], strokes: const [], healed: null,
       values: {for (final e in values.entries) if (e.key.index < Tool.straighten.index) e.key: e.value});

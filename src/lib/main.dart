@@ -38,6 +38,8 @@ Future<void> main() async {
   final dir = Directory('${(await getApplicationSupportDirectory()).path}/hien');
   // Files handed to other apps last time are no longer needed.
   Directory('${Directory.systemTemp.path}/hien_export').delete(recursive: true).ignore();
+  // Nor is the sound of a film that was never finished.
+  Directory.systemTemp.list().where((f) => f is Directory && RegExp(r'/hien_(cut|snd)[^/]*/?$').hasMatch(f.path)).forEach((f) => f.delete(recursive: true).ignore()).ignore();
   final library = Library(dir);
   await Future.wait([Lab.load(), library.load()]);
   Feel.on = library.prefs.haptics;

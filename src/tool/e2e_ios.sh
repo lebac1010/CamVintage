@@ -27,5 +27,5 @@ while [ $SECONDS -lt $END ]; do
 done
 cp $BOX/out_* "$OUT/" 2>/dev/null
 xcrun simctl terminate "$S" $P 2>/dev/null
-grep -aE 'E2E-(STEP|NOTE|DONE)|PROOF-|EXCEPTION|Exception|Error|overflow|passed|failed|waited' "$OUT/run.log" | cut -c1-260 | head -60
+grep -aE 'E2E-(STEP|NOTE|DONE)|PROOF-|TRUTH|EXCEPTION|Exception|Error|overflow|passed|failed|waited' "$OUT/run.log" | cut -c1-260 | head -60
 grep -aq 'E2E-DONE' "$OUT/run.log" && ! grep -aqE 'Some tests failed|\[E\]' "$OUT/run.log"

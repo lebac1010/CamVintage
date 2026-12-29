@@ -485,6 +485,7 @@ Silenciar
 Línea de tiempo, de {} a {} segundos
 # lib/ui/screens/export.dart
 Hiện necesita permiso para guardar fotos en el teléfono
+Sin exportar: {}
 Guardadas: {}, sin exportar: {}
 Guardada en tu fototeca
 Guardado en el álbum Hiện

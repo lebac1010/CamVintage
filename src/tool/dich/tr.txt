@@ -485,6 +485,7 @@ Sessiz
 Zaman çizelgesi, başlangıç {}, bitiş {} saniye
 # lib/ui/screens/export.dart
 Hiện, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor
+{} dışa aktarılamadı
 {} kaydedildi, {} dışa aktarılamadı
 Fotoğraf arşivine kaydedildi
 Hiện albümüne kaydedildi

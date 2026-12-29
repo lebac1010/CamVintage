@@ -484,6 +484,7 @@ const ko = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': '타임라인, {}초부터 {}초까지',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': '사진을 휴대폰에 저장하려면 권한이 필요해요',
+  '{} tấm không xuất được': '{}장은 내보내지 못했어요',
   'Đã lưu {} tấm, {} tấm không xuất được': '{}장 저장, {}장은 내보내지 못했어요',
   'Đã lưu vào thư viện ảnh': '사진 보관함에 저장했습니다',
   'Đã lưu vào album Hiện': 'Hiện 앨범에 저장했어요',

@@ -176,6 +176,25 @@ void main() {
       expect(p.holds(a), isFalse);
       await p.close();
     });
+    test('a picture is opened as large as its box needs', () async {
+      const wide = Media('a.jpg', aspect: 16 / 9);
+      Layer box(double w, double h, [Media m = wide]) => Layer(1, LayerKind.media, media: m, w: w, h: h);
+      final tall = Projector((x) => x, side: 1920, ratio: 9 / 16);
+      expect(tall.sideFor(box(1, 16 / 9), wide), closeTo(1920 * 16 / 9, 2), reason: 'a landscape covering a tall frame is as high as it');
+      expect(tall.sideFor(box(1, 9 / 16), wide), 1080);
+      final cut = wide.copy(edit: const Edit(crop: Rect.fromLTWH(0, 0, .5, .5)));
+      expect(tall.sideFor(box(1, 9 / 16, cut), cut), 2160, reason: 'what is cut away does not count');
+    });
+    test('a layer made larger gets a sharper picture', () async {
+      final p = Projector((x) => x, side: 800);
+      Scene at(double w) => Scene(layers: [Layer(1, LayerKind.media, media: const Media('test/fixtures/photo1.jpg', aspect: 1.5), w: w, h: w / 1.5)]);
+      await p.ready(at(.2), 0);
+      final small = p.sizeOf(1)!;
+      await p.ready(at(1), 0);
+      expect(p.sizeOf(1)!.longestSide, greaterThan(small.longestSide * 3));
+      expect(p.holds(at(1)), isTrue);
+      await p.close();
+    });
     test('brush marks follow a layer that was edited again', () async {
       final p = Projector((x) => x, side: 200);
       Scene with_(List<Stroke> s) => Scene(layers: [Layer(1, LayerKind.media, media: Media('test/fixtures/photo1.jpg', edit: Edit(strokes: s)))]);
@@ -458,6 +477,53 @@ void main() {
       expect(b.media.single.at, DateTime(2019, 5, 4), reason: 'the date printed in the corner');
       await a.layBoard(null);
       expect(await a.laidBoard(), isNull);
+    });
+    test('a draft is whole or not there at all', () async {
+      final a = Library(dir);
+      await a.load();
+      final p = await a.add('test/fixtures/photo1.jpg');
+      await a.layBoard(Board.collage([p.media]), 'x');
+      Directory('${dir.path}/draft_board.json.tmp').createSync(); // As good as a full phone: the new one cannot be written.
+      await a.layBoard(Board.collage([p.media, p.media]), 'y');
+      expect((await a.laidBoard())!.$2, 'x', reason: 'the last good one stays');
+    });
+    test('an entry that cannot be read is kept aside before the next save', () async {
+      final a = Library(dir);
+      await a.load();
+      await a.add('test/fixtures/photo1.jpg');
+      await a.save();
+      final f = File('${dir.path}/library.json'), j = jsonDecode(f.readAsStringSync()) as Map;
+      (j['photos'] as List).add({'id': 'nonsense'});
+      f.writeAsStringSync(jsonEncode(j));
+      final b = Library(dir);
+      await b.load();
+      expect(b.photos, hasLength(1));
+      final aside = dir.listSync().whereType<File>().where((x) => x.path.endsWith('.broken')).toList();
+      expect(aside.single.readAsStringSync(), contains('nonsense'));
+    });
+    test('a board that could not be saved does not come twice', () async {
+      final a = Library(dir);
+      await a.load();
+      final p = await a.add('test/fixtures/photo1.jpg'), wall = Directory('${dir.path}/library.json.tmp')..createSync();
+      await expectLater(a.addBoard(Board.collage([p.media])), throwsA(isA<FileSystemException>()));
+      expect(a.photos, hasLength(1));
+      wall.deleteSync();
+      await a.addBoard(Board.collage([p.media]));
+      expect(a.photos, hasLength(2));
+    });
+    test('a new version is made in one go, and a place may follow the picture', () async {
+      final a = Library(dir);
+      await a.load();
+      final p = await a.add('test/fixtures/photo1.jpg', edit: const Edit(film: 'xoai'));
+      final q = await a.duplicate(p.id, edit: const Edit(film: 'than'));
+      expect((a.byId(p.id)!.edit.film, q.edit.film), ('xoai', 'than'));
+      a.locate(p.id, null);
+      expect(a.byId(p.id)!.place, isNull);
+      a.locate(p.id, (21.0, 105.8));
+      await a.save();
+      final b = Library(dir);
+      await b.load();
+      expect(b.byId(p.id)!.place, (21.0, 105.8));
     });
     test('redraws a missing thumbnail', () async {
       final a = await open();

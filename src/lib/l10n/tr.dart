@@ -484,6 +484,7 @@ const tr = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'Zaman çizelgesi, başlangıç {}, bitiş {} saniye',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'Hiện, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor',
+  '{} tấm không xuất được': '{} dışa aktarılamadı',
   'Đã lưu {} tấm, {} tấm không xuất được': '{} kaydedildi, {} dışa aktarılamadı',
   'Đã lưu vào thư viện ảnh': 'Fotoğraf arşivine kaydedildi',
   'Đã lưu vào album Hiện': 'Hiện albümüne kaydedildi',

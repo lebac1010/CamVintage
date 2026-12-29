@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart' hide Text;
 
 import '../../data/library.dart';
@@ -36,8 +37,11 @@ class _FilmPanelState extends State<FilmPanel> {
   /// Another film keeps the bath that was chosen.
   void _pick(Film? f) {
     final g = f?.dip(m.edit.stock?.soak ?? Soak.normal);
-    m.commit(g == null ? 'Bỏ phim' : 'Phim ${g.title}', m.edit.copy(film: g?.id));
+    m.live(m.edit.copy(film: g?.id));
   }
+
+  /// The rack stands still: however many films went by, it was one step.
+  void _settled() => m.commit(m.edit.stock == null ? 'Bỏ phim' : 'Phim ${m.edit.stock!.title}');
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +86,7 @@ class _FilmPanelState extends State<FilmPanel> {
           if (id != null) {
             setState(() => _group = 'all');
             _pick(Film.byId(id));
+            _settled();
           }
         }),
         const SizedBox(width: 8),
@@ -96,11 +101,15 @@ class _FilmPanelState extends State<FilmPanel> {
                   fraction: .27,
                   pull: .12 + e.strength * .7,
                   onSelect: _pick,
+                  onSettled: _settled,
                   onPull: e.film == null ? null : (v) => m.live(m.edit.copy(strength: ((v - .12) / .7).clamp(0, 1))),
                   onPullEnd: () => m.commit('~Độ mạnh phim'),
                   onTapSelected: () {
                     final id = list.where((f) => f?.id == m.edit.stock?.base).firstOrNull?.id ?? list.first?.id;
-                    if (id != null && id != m.edit.stock?.base) return _pick(Film.byId(id));
+                    if (id != null && id != m.edit.stock?.base) {
+                      _pick(Film.byId(id));
+                      return _settled();
+                    }
                     if (id == null) return;
                     final on = prefs.lovedFilms.contains(id);
                     prefs.lovedFilms = on ? [for (final x in prefs.lovedFilms) if (x != id) x] : [...prefs.lovedFilms, id];
@@ -713,6 +722,7 @@ class _TimelineState extends State<Timeline> {
             label: tr('Dòng thời gian, từ ${dec(_now.$1)} đến ${dec(_now.$2)} giây'),
             child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
+                dragStartBehavior: DragStartBehavior.down, // A handle is taken where the finger landed.
                 onTapDown: (d) => head(d.localPosition.dx),
                 onHorizontalDragStart: (d) {
                   final x = d.localPosition.dx, a = _now.$1 / len * w, z = _now.$2 / len * w;

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart' hide Text;
 
 import '../../domain/board.dart';
@@ -70,16 +71,21 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
       final draft = await m.hasDraft();
       if (!mounted) return;
       if (!draft) {
-        if (widget.film case final f? when f != m.edit.film) m.commit('Phim', m.edit.copy(film: f, strength: 1));
-        return;
+        return _loadFilm();
       }
       final yes = await ask(context, 'Làm tiếp?', 'Lần trước bạn đang tráng dở tấm này.', 'Làm tiếp');
       if (yes == null) {
         _later = true; // Asked again next time.
         return;
       }
-      yes ? await m.restoreDraft() : await m.dropDraft();
+      if (yes) return m.restoreDraft();
+      await m.dropDraft();
+      if (mounted) _loadFilm();
     });
+  }
+
+  void _loadFilm() {
+    if (widget.film case final f? when f != m.edit.film) m.commit('Phim', m.edit.copy(film: f, strength: 1));
   }
 
   @override
@@ -110,9 +116,8 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
         return closeRoom(context, widget.media!.copy(edit: m.edit, clip: m.clip, aspect: size?.aspectRatio));
       }
       var id = widget.id!;
-      if (copy) id = (await lib.duplicate(id)).id;
       if (m.edit.film != null) lib.usedFilm(m.edit.film!);
-      await lib.commit(id, m.edit, clip: m.clip);
+      copy ? await lib.duplicate(id, edit: m.edit, clip: m.clip) : await lib.commit(id, m.edit, clip: m.clip);
       await m.dropDraft(last: true);
       Feel.clunk();
       if (mounted) closeRoom(context);
@@ -201,7 +206,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
     if (pl == null) return const Center(child: CircularProgressIndicator());
     // The crop bench shows the whole frame with the cut drawn over it.
     final cropping = bench == Bench.crop;
-    final e = m.compare ? Edit(crop: m.edit.crop, turns: m.edit.turns, flip: m.edit.flip, healed: m.edit.healed) : (cropping ? m.edit.copy(crop: Edit.empty.crop, frame: Frame.none, captions: const [], stamp: false) : m.edit);
+    final e = m.compare ? m.edit.unprinted : (cropping ? m.edit.copy(crop: Edit.empty.crop, frame: Frame.none, captions: const [], stamp: false) : m.edit);
     final outer = Finish.outer(e.content(pl.size), e.frame);
     return Center(
         child: AspectRatio(
@@ -294,7 +299,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                                   child: GestureDetector(
                                   onLongPressStart: _touching ? null : (_) => m.hold(true),
                                   onLongPressEnd: _touching ? null : (_) => m.hold(false),
-                                  onLongPressCancel: () => m.compare ? m.hold(false) : null,
+                                  onLongPressCancel: _touching ? null : () => m.compare ? m.hold(false) : null, // Any one of these would take the finger from the cut and the words.
                                   onTap: m.isVideo && !_touching ? m.toggle : null,
                                   child: InteractiveViewer(
                                       transformationController: view,
@@ -336,6 +341,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                                       onTap: () => setState(() {
                                             bench = b;
                                             if (b == Bench.crop) view.value = Matrix4.identity();
+                                            if (b == Bench.crop || b == Bench.brush || b == Bench.words) m.pause(); // There a tap does not stop it.
                                           }),
                                       child: SizedBox(
                                           width: 74,
@@ -431,15 +437,22 @@ class _CropFrameState extends State<CropFrame> {
             label: tr('Khung cắt'),
             child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
+                dragStartBehavior: DragStartBehavior.down, // The side is chosen where the finger landed, not where it got to.
                 onPanStart: (d) {
                   final p = d.localPosition;
-                  double g(double v, double a, double b) => (v - a).abs() < 34 ? -1 : ((v - b).abs() < 34 ? 1 : 0);
+                  // On a small box the sides leave the middle free, so it can still be moved.
+                  double g(double v, double a, double b) {
+                    final near = math.min(34, (b - a) / 3), x = (v - a).abs(), y = (v - b).abs();
+                    final out = v < a || v > b;
+                    return math.min(x, y) >= (out ? 34 : near) ? 0 : (x <= y ? -1 : 1);
+                  }
+
                   _grip = Offset(g(p.dx, r.left, r.right), g(p.dy, r.top, r.bottom));
                   if (widget.ratio != null && (_grip.dx == 0) != (_grip.dy == 0)) _grip = Offset(_grip.dx == 0 ? 1 : _grip.dx, _grip.dy == 0 ? 1 : _grip.dy);
                   setState(() => _on = true);
                 },
                 onPanUpdate: (d) {
-                  final dx = d.delta.dx / s.width, dy = d.delta.dy / s.height;
+                  final c = m.edit.crop, dx = d.delta.dx / s.width, dy = d.delta.dy / s.height;
                   var l = c.left, t = c.top, rr = c.right, bb = c.bottom;
                   const min = .08;
                   if (_grip == Offset.zero) {
@@ -447,10 +460,10 @@ class _CropFrameState extends State<CropFrame> {
                     m.live(m.edit.copy(crop: Rect.fromLTRB(l + x, t + y, rr + x, bb + y)));
                     return;
                   }
-                  if (_grip.dx < 0) l = (l + dx).clamp(0, rr - min);
-                  if (_grip.dx > 0) rr = (rr + dx).clamp(l + min, 1);
-                  if (_grip.dy < 0) t = (t + dy).clamp(0, bb - min);
-                  if (_grip.dy > 0) bb = (bb + dy).clamp(t + min, 1);
+                  if (_grip.dx < 0) l = (l + dx).clamp(0, math.max(0, rr - min));
+                  if (_grip.dx > 0) rr = (rr + dx).clamp(math.min(1, l + min), 1);
+                  if (_grip.dy < 0) t = (t + dy).clamp(0, math.max(0, bb - min));
+                  if (_grip.dy > 0) bb = (bb + dy).clamp(math.min(1, t + min), 1);
                   if (widget.ratio case final q?) {
                     // Keep the shape: width leads, height follows, then shrink if it would leave the frame.
                     final k = s.width / s.height / q; // height per unit of width, in unit space
@@ -519,6 +532,7 @@ class _CaptionStageState extends State<CaptionStage> {
   Caption? _from;
   int _index = -1; // The one under the finger; [selected] only follows with the next frame.
   Offset _start = Offset.zero;
+  Offset? _down; // Where the finger landed: a drag is only known some way further on.
 
   int _hit(Offset p, Size s) {
     final l = widget.m.edit.captions;
@@ -540,11 +554,14 @@ class _CaptionStageState extends State<CaptionStage> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, b) {
         final s = b.biggest, l = widget.m.edit.captions, i = widget.selected;
-        return GestureDetector(
+        return Listener(
+            onPointerDown: (d) => _down = _from == null ? d.localPosition : null,
+            child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => widget.onSelect(_hit(d.localPosition, s)),
             onScaleStart: (d) {
-              final h = _hit(d.localFocalPoint, s);
+              final h = _hit(d.pointerCount == 1 ? _down ?? d.localFocalPoint : d.localFocalPoint, s);
+              _down = null;
               if (h >= 0 && h != i) widget.onSelect(h);
               final k = h >= 0 ? h : i;
               _index = k;
@@ -566,7 +583,7 @@ class _CaptionStageState extends State<CaptionStage> {
               _from = null;
               widget.m.commit('Đặt chữ');
             },
-            child: CustomPaint(size: Size.infinite, painter: i >= 0 && i < l.length ? _Pick(l[i]) : null));
+            child: CustomPaint(size: Size.infinite, painter: i >= 0 && i < l.length ? _Pick(l[i]) : null)));
       });
 }
 

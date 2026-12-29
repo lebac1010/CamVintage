@@ -45,6 +45,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   int _which = 0;
   Shot _mode = Shot.photo;
   FlashMode _flash = FlashMode.off;
+  bool _leaving = false;
   int _timer = 0, _count = 0, _grid = 1, _dial = 0;
   double _zoom = 1, _minZoom = 1, _maxZoom = 1, _zoomFrom = 1, _ev = 0, _minEv = 0, _maxEv = 0, _wb = 0;
   Offset? _focus, _meter;
@@ -382,10 +383,16 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   /// Asked for when the camera opened, so the shot does not wait for satellites.
   Future<(double, double)?> _place() async => _prefs.geotag ? await (_spot ??= Phone.where()).timeout(const Duration(seconds: 2), onTimeout: () => null) : null;
 
+  /// The picture is safe first; the place follows when it is known.
+  static Photo _locate(Photo p, Library lib, Future<(double, double)?> place) {
+    place.then((at) => lib.locate(p.id, at)).ignore();
+    return p;
+  }
+
   Future<void> _shoot() async {
     if (_count > 0) return setState(() => _count = 0); // A second press calls the timer off.
     if (_c == null || _busy) return;
-    if (_mode == Shot.video) return _rolling ? _cut() : _roll();
+    if (_mode == Shot.video && _rolling) return _cut();
     if (_mode == Shot.loop) return;
     if (_timer > 0) {
       final run = ++_countdown;
@@ -398,11 +405,12 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       if (!mounted || run != _countdown || _count == 0) return;
       setState(() => _count = 0);
     }
+    if (_mode == Shot.video) return _roll();
     final c = _c, lib = context.library;
     if (c == null) return;
     setState(() => _busy = true);
     try {
-      final sealed = _prefs.sealed;
+      final sealed = _prefs.sealed, place = _place();
       await Lens.hold(c, _side);
       _snapping = true;
       // A camera in trouble may never answer. Then it is closed and opened again, rather than the button staying dead.
@@ -412,7 +420,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
         setState(() => _blink = true);
         Future.delayed(const Duration(milliseconds: 90), () => mounted ? setState(() => _blink = false) : null);
       }
-      final p = await lib.add(f.path, own: true, edit: _edit, sealed: sealed, place: await _place());
+      final p = _locate(await lib.add(f.path, own: true, edit: _edit, sealed: sealed), lib, place);
       File(f.path).delete().ignore();
       if (!mounted) return;
       setState(() => _last = sealed ? null : p);
@@ -462,7 +470,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   Future<void> _wrap() async {
     final c = _c;
     if (c == null || !_rolling) return;
-    final lib = context.library, loop = _mode == Shot.loop;
+    final lib = context.library, loop = _mode == Shot.loop, place = _place();
     setState(() => _busy = true);
     var broken = false;
     try {
@@ -482,7 +490,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       }
       Feel.clunk();
       if (mounted) setState(() => _since = null);
-      final p = await lib.add(f.path, own: true, edit: _edit, clip: loop ? Cut(end: 60, bounce: true, volume: 0) : null, place: await _place());
+      final p = await lib.add(f.path, own: true, edit: _edit, clip: loop ? Cut(end: 60, bounce: true, volume: 0) : null).then((p) => _locate(p, lib, place));
       File(f.path).delete().ignore();
       if (mounted) setState(() => _last = p);
     } catch (e) {
@@ -589,7 +597,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
                       child: Semantics(
                           label: tr('Điểm đo sáng, kéo để tách khỏi điểm nét'),
                           child: GestureDetector(
-                              onPanUpdate: (d) => setState(() => _meter = Offset((p.dx + d.delta.dx / s.width).clamp(0, 1), (p.dy + d.delta.dy / s.height).clamp(0, 1))),
+                              onPanUpdate: (d) => setState(() => _meter = Offset((_meter!.dx + d.delta.dx / s.width).clamp(0, 1), (_meter!.dy + d.delta.dy / s.height).clamp(0, 1))),
                               onPanEnd: (_) => _aim(_meter!, focus: false),
                               child: Container(
                                   width: 56,
@@ -615,9 +623,15 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     return booth(PopScope(
         canPop: _since == null && !_busy && !_starting,
         onPopInvokedWithResult: (done, _) async {
-          if (done || _busy) return;
+          if (done || _leaving) return;
+          _leaving = true;
           await _started();
           await _cut();
+          // A shot still being put away: the door opens as soon as it is.
+          while (_busy && mounted) {
+            await Future.delayed(const Duration(milliseconds: 60));
+          }
+          _leaving = false;
           if (context.mounted) closeRoom(context);
         },
         child: Builder(
@@ -633,7 +647,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
                     if (_since == null) ...[
                       RoundIcon(switch (_flash) { FlashMode.off => Icons.flash_off_rounded, FlashMode.auto => Icons.flash_auto_rounded, FlashMode.always => Icons.flash_on_rounded, FlashMode.torch => Icons.highlight_rounded },
                           'Đèn: ${switch (_flash) { FlashMode.off => 'tắt', FlashMode.auto => 'tự động', FlashMode.always => 'bật', FlashMode.torch => 'sáng liên tục' }}', _light, on: _flash != FlashMode.off),
-                      RoundIcon(switch (_timer) { 3 => Icons.timer_3_rounded, 10 => Icons.timer_10_rounded, _ => Icons.timer_off_outlined }, 'Hẹn giờ: ${_timer == 0 ? 'tắt' : '$_timer giây'}', () => setState(() => _timer = const {0: 3, 3: 10, 10: 0}[_timer]!), on: _timer > 0),
+                      if (_mode != Shot.loop) RoundIcon(switch (_timer) { 3 => Icons.timer_3_rounded, 10 => Icons.timer_10_rounded, _ => Icons.timer_off_outlined }, 'Hẹn giờ: ${_timer == 0 ? 'tắt' : '$_timer giây'}', () => setState(() => _timer = const {0: 3, 3: 10, 10: 0}[_timer]!), on: _timer > 0),
                       RoundIcon(switch (_grid) { 1 => Icons.grid_3x3_rounded, 2 => Icons.crop_square_rounded, _ => Icons.grid_off_rounded }, 'Đường lưới', () => setState(() => _grid = (_grid + 1) % 3)),
                       RoundIcon(Icons.exposure_rounded, 'Bù sáng, ISO, tốc độ, khóa nét', () => setState(() => _dials = !_dials), on: _dials),
                       RoundIcon(sealed ? Icons.lock_clock_rounded : Icons.lock_open_rounded, 'Cuộn niêm phong', () {
@@ -732,7 +746,9 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     await sheet(
         context,
         (c) => StatefulBuilder(builder: (c, set) {
-              final list = <Film?>[null, ...orderedFilms(lib.prefs)], f = _film;
+              final all = orderedFilms(lib.prefs), f = _film;
+              // The loaded film is on the rack even when its family was put out of sight.
+              final list = <Film?>[null, if (f != null && !all.any((x) => x.id == f.base)) Film.byId(f.base), ...all];
               void load(Film? x) {
                 lib.prefs.film = x?.id ?? '';
                 lib.touch();

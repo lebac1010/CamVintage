@@ -484,6 +484,7 @@ const ar = <String, String>{
   'Dòng thời gian, từ {} đến {} giây': 'الخط الزمني، من {} إلى {} ث',
   // lib/ui/screens/export.dart
   'Hiện cần quyền lưu ảnh vào máy': 'يحتاج Hiện إلى إذن لحفظ الصور في الهاتف',
+  '{} tấm không xuất được': 'تعذّر تصدير: {}',
   'Đã lưu {} tấm, {} tấm không xuất được': 'حُفظ: {}، تعذّر تصدير: {}',
   'Đã lưu vào thư viện ảnh': 'حُفظت في مكتبة الصور',
   'Đã lưu vào album Hiện': 'حُفظت في ألبوم Hiện',

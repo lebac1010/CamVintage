@@ -485,6 +485,7 @@ Stumm
 Zeitachse, von {} bis {} s
 # lib/ui/screens/export.dart
 Hiện braucht die Erlaubnis, Fotos auf dem Handy zu speichern
+{} nicht exportiert
 {} gespeichert, {} nicht exportiert
 In der Fotomediathek gesichert
 Im Album Hiện gespeichert

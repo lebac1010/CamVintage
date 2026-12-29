@@ -1,8 +1,10 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show DeviceGestureSettings;
 import 'package:flutter/material.dart' hide Text;
 
 import '../../data/library.dart';
+import '../../domain/board.dart';
 import '../../domain/edit.dart';
 import '../../engine/lab.dart';
 import '../../engine/reel.dart';
@@ -38,6 +40,14 @@ class _ViewerState extends State<Viewer> {
     super.dispose();
   }
 
+  /// The same board for the same picture: a heart must not stop the film that is running.
+  (String, Board)? _shown;
+  Board _reel(Photo p) {
+    final key = '${p.id}${p.rev}';
+    if (_shown?.$1 != key) _shown = (key, boardOf(p.media));
+    return _shown!.$2;
+  }
+
   Future<void> _more(Photo p) async {
     final lib = context.library;
     await sheet(context, (c) {
@@ -48,7 +58,7 @@ class _ViewerState extends State<Viewer> {
 
       return Column(mainAxisSize: MainAxisSize.min, children: [
         if (!p.isBoard) ...[
-          Act(Icons.content_copy_rounded, 'Chép màu', p.edit.isEmpty ? null : () => run(() {
+          Act(Icons.content_copy_rounded, 'Chép màu', p.edit.recipe.isEmpty ? null : () => run(() {
                 lib.clipboard = p.edit.recipe;
                 say(context, 'Đã chép màu');
               })),
@@ -135,7 +145,7 @@ class _ViewerState extends State<Viewer> {
                                   child: Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                                       child: p.moves
-                                          ? (i == _i ? ReelView(key: ValueKey('${p.id}${p.rev}'), board: p.board ?? boardOf(p.media), pathOf: lib.pathOf) : AspectRatio(aspectRatio: p.aspect, child: thumbOf(lib.thumb(p))))
+                                          ? (i == _i ? ReelView(key: ValueKey('${p.id}${p.rev}'), board: p.board ?? _reel(p), pathOf: lib.pathOf) : AspectRatio(aspectRatio: p.aspect, child: thumbOf(lib.thumb(p))))
                                           : Still(key: ValueKey('${p.id}${p.rev}'), p, onZoom: (z) => z != _zoomed ? setState(() => _zoomed = z) : null)));
                             })),
                     if (p != null)
@@ -165,12 +175,16 @@ class Still extends StatefulWidget {
 class _StillState extends State<Still> {
   final _view = TransformationController();
   ui.Image? _im, _raw;
-  bool _held = false, _failed = false;
+  bool _held = false, _failed = false, _near = false;
 
   @override
   void initState() {
     super.initState();
-    _view.addListener(() => widget.onZoom(_view.value.getMaxScaleOnAxis() > 1.02));
+    _view.addListener(() {
+      final near = _view.value.getMaxScaleOnAxis() > 1.02;
+      if (near != _near) setState(() => _near = near);
+      widget.onZoom(near);
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
@@ -222,10 +236,13 @@ class _StillState extends State<Still> {
                     ..translateByDouble(-d.localPosition.dx * 1.5, -d.localPosition.dy * 1.5, 0, 1)
                     ..scaleByDouble(2.5, 2.5, 1, 1)),
               onDoubleTap: () {},
-              child: InteractiveViewer(
-                  transformationController: _view,
-                  maxScale: 6,
-                  child: _held && _raw != null
-                      ? RawImage(image: _raw, fit: BoxFit.contain)
-                      : AspectRatio(aspectRatio: widget.p.aspect, child: _im == null ? thumbOf(context.library.thumb(widget.p)) : RawImage(image: _im, fit: BoxFit.contain)))));
+              // Until it is zoomed there is nothing to move: one finger, however quick, turns the page. Two still zoom.
+              child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(gestureSettings: _near ? null : const DeviceGestureSettings(touchSlop: 1e4)),
+                  child: InteractiveViewer(
+                      transformationController: _view,
+                      maxScale: 6,
+                      child: _held && _raw != null
+                          ? RawImage(image: _raw, fit: BoxFit.contain)
+                          : AspectRatio(aspectRatio: widget.p.aspect, child: _im == null ? thumbOf(context.library.thumb(widget.p)) : RawImage(image: _im, fit: BoxFit.contain))))));
 }
