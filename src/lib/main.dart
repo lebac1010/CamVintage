@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'data/lens.dart';
 import 'data/library.dart';
 import 'engine/lab.dart';
 import 'ui/arrivals.dart';
@@ -26,7 +27,9 @@ import 'ui/words.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // On iOS the app itself decides (AppDelegate): an opened iPhone Duo turns, other iPhones stay upright.
+  if (Platform.isAndroid) await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  if (Platform.isIOS) Lens.watchScreen();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Manrope'], await rootBundle.loadString('assets/fonts/OFL-Manrope.txt'));
     yield LicenseEntryWithLineBreaks(['Be Vietnam Pro'], await rootBundle.loadString('assets/fonts/OFL-BeVietnamPro.txt'));
@@ -177,7 +180,10 @@ class _Dock extends StatelessWidget {
                   const SizedBox(height: 5),
                   Snug(t, centered: true, style: T.label.copyWith(fontSize: 12, color: tab == i ? C.paper : const Color(0xB3F4EFE7))),
                 ]))));
+    // The clock an iPhone Duo keeps at the side is far above: the rail may use the whole width.
     return SafeArea(
+        left: false,
+        right: false,
         minimum: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         child: Container(
             height: 68,

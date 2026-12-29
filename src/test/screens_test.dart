@@ -8,6 +8,7 @@ import 'package:hien/ui/screens/publish.dart';
 import 'package:hien/ui/screens/camera.dart';
 import 'package:hien/ui/screens/export.dart';
 import 'package:hien/ui/screens/home.dart';
+import 'package:hien/ui/screens/shelf.dart';
 import 'package:hien/ui/theme.dart';
 import 'package:hien/ui/widgets/parts.dart';
 
@@ -83,7 +84,10 @@ void main() {
     await settle(t);
     final home = t.state<HomeState>(find.byType(Home));
     expect(TickerMode.valuesOf(home.context).enabled, isTrue);
-    await t.longPress(find.byWidgetPredicate((w) => w is Press && (w.label ?? '').startsWith('Ảnh')).first);
+    final first = find.byWidgetPredicate((w) => w is Press && (w.label ?? '').startsWith('Ảnh')).first;
+    await Scrollable.ensureVisible(t.element(first), alignment: .4);
+    await settle(t);
+    await t.longPress(first);
     await settle(t);
     expect(home.picking, isTrue);
     await tap(t, 'Lọc ảnh');
@@ -170,14 +174,14 @@ void main() {
     await t.tapAt(const Offset(200, 40));
     await settle(t);
 
-    await t.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
+    await Scrollable.ensureVisible(t.element(find.byKey(ValueKey(lib.photos[1].id), skipOffstage: false)), alignment: .4);
     await settle(t);
     await t.longPress(find.byKey(ValueKey(lib.photos[1].id)));
     await settle(t);
     await t.longPress(find.byKey(ValueKey(lib.photos[2].id)));
     await settle(t, 10);
     await snap(t, 'peek');
-    await t.tapAt(const Offset(200, 446));
+    await t.tapAt(t.getCenter(find.byType(AspectRatio).last));
     await settle(t);
     expect(find.text(tr('Đã khoanh 1 tấm')), findsOneWidget);
     await t.tap(find.text(tr('Bỏ khoanh')));
@@ -196,8 +200,11 @@ void main() {
 
     await t.tap(find.text(tr('Xem mẫu')));
     await settle(t);
-    await t.dragFrom(const Offset(200, 760), const Offset(0, -260));
-    await settle(t);
+    for (var i = 0; i < 2; i++) {
+      // Twice: the sample picture may arrive in between and push the button away.
+      await t.scrollUntilVisible(find.text(tr('Tráng một tấm bằng cuộn này')), 160, scrollable: find.descendant(of: find.byType(FilmPage), matching: find.byType(Scrollable)).first);
+      await settle(t);
+    }
     await t.tap(find.text(tr('Tráng một tấm bằng cuộn này')));
     await settle(t);
     await snap(t, 'film_pick');
@@ -227,6 +234,15 @@ void main() {
     final gap = t.getCenter(find.text(tr('Threads'))).dx - t.getCenter(find.text(tr('Instagram'))).dx;
     expect(Words.rtl ? -gap : gap, greaterThan(0));
     await t.enterText(find.byType(TextField), 'Chiều nay');
+    const keys = 275.0;
+    t.view.viewInsets = const FakeViewPadding(bottom: keys * 2);
+    await settle(t, 10);
+    await snap(t, 'publish_typing');
+    final above = t.view.physicalSize.height / 2 - keys;
+    expect(t.getBottomLeft(find.byType(TextField)).dy, lessThan(above), reason: 'the words stay above the keyboard');
+    expect(t.getCenter(find.text('#$brand')).dy, lessThan(above), reason: 'and so do the tags');
+    t.view.resetViewInsets();
+    await settle(t, 10);
     await tap(t, 'Thêm thẻ #$brand');
     await snap(t, 'publish');
     takes = false;

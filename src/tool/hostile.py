@@ -58,6 +58,7 @@ jobs = [
     dict(name='ok_4k.mp4', w=3840, h=2160, d=1), dict(name='ok_portrait.mp4', w=720, h=1280),
     dict(name='ok_hevc.mp4', w=1280, h=720, v='-c:v libx265 -pix_fmt yuv420p -tag:v hvc1 -x265-params log-level=error'),
     dict(name='ok_hevc10.mp4', w=1280, h=720, v='-c:v libx265 -pix_fmt yuv420p10le -tag:v hvc1 -x265-params log-level=error'),
+    dict(name='ok_hdr.mov', w=1280, h=720, v='-c:v libx265 -pix_fmt yuv420p10le -tag:v hvc1 -color_primaries bt2020 -color_trc arib-std-b67 -colorspace bt2020nc -x265-params log-level=error:colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc'), # What an iPhone films by itself.
     dict(name='ok_ten_av1.mp4', w=640, h=360, v='-c:v libaom-av1 -cpu-used 8 -pix_fmt yuv420p10le'),
     dict(name='ok_ten_vp9.webm', w=640, h=360, v='-c:v libvpx-vp9 -profile:v 2 -pix_fmt yuv420p10le -b:v 1M', ac='-c:a libopus'),
     dict(name='ok_vp9.webm', w=640, h=360, v='-c:v libvpx-vp9 -b:v 1M', ac='-c:a libopus'),

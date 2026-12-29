@@ -14,7 +14,7 @@ import 'package:hien/engine/lab.dart';
 import 'package:hien/engine/reel.dart';
 import 'package:flutter/services.dart' show DeviceOrientation;
 import 'package:hien/ui/player.dart';
-import 'package:hien/ui/widgets/parts.dart' show heldAs;
+import 'package:hien/ui/widgets/parts.dart' show heldAs, markAfter, onScreen;
 
 import 'fake_codecs.dart';
 import 'package:hien/ui/words.dart' show hashtag;
@@ -54,6 +54,49 @@ void main() {
       final a = Cut(end: 10, length: 10), trimmed = a.copy(start: 2, end: 8), now = trimmed.copy(reverse: true).pace(3, 4, 2), back = now.without(a, trimmed);
       expect((back.start, back.end, back.reverse, back.paces.length), (0.0, 10.0, true, 1));
       expect(now.without(trimmed, trimmed.copy(reverse: true)).reverse, isFalse);
+      final one = a.pace(1, 2, 4), two = one.pace(5, 6, .5), left = two.without(a, one);
+      expect([for (final p in left.paces) (p.from, p.speed)], [(5.0, .5)]);
+      expect(two.copy(volume: .3).without(a, a.copy(volume: .5)).volume, .3);
+    });
+    test('a mirror and a quarter turn show the same picture, turned', () {
+      const src = Size(300, 200);
+      final e = Edit(crop: const Rect.fromLTWH(.1, .2, .5, .6), values: const {Tool.straighten: .3, Tool.skewX: .4, Tool.skewY: -.2});
+      for (final x in [e, e.copy(flip: true), e.copy(turns: 1), e.copy(turns: 3, flip: true)]) {
+        final m = x.mirrored(), t = x.turned();
+        for (final p in const [Offset(0, 0), Offset(.3, .8), Offset(1, .4)]) {
+          final was = x.toSource(p, src);
+          expect((m.toSource(Offset(1 - p.dx, p.dy), src) - was).distance, lessThan(1e-9));
+          expect((t.toSource(Offset(1 - p.dy, p.dx), src) - was).distance, lessThan(1e-9));
+        }
+      }
+    });
+    test('taking one step out leaves what came after', () {
+      Caption cap(String t) => Caption(t);
+      Stroke st(double x) => Stroke([Offset(x, x)], .05, false);
+      const none = Edit.empty;
+      final one = none.copy(strokes: [st(.1)]), three = none.copy(strokes: [st(.1), st(.2), st(.3)]);
+      expect([for (final s in three.without(none, one).strokes) s.points.first.dx], [.2, .3]);
+      final a = none.copy(captions: [cap('a')]), b = none.copy(captions: [cap('a'), cap('b')]);
+      expect([for (final c in b.without(none, a).captions) c.text], ['b']);
+      expect([for (final c in none.copy(captions: [cap('a2'), cap('b')]).without(none, a, caption: 0).captions) c.text], ['b'], reason: 'changed since');
+      expect(none.copy(strokes: [st(.2)]).without(none, one).strokes.length, 1, reason: 'already gone, the other stays');
+      expect([for (final c in none.without(a, none).captions) c.text], ['a'], reason: 'taken away, and back');
+      expect(a.without(a, none).captions.length, 1, reason: 'back already');
+      expect(const Edit(film: 'neon').without(none, const Edit(film: 'xoai')).film, 'neon');
+      // Turned, then cut: without the turn the same part of the picture stays.
+      const src = Size(300, 200);
+      for (final (first, then) in <(Edit Function(Edit), Edit Function(Edit))>[
+        ((e) => e.turned(), (e) => e),
+        ((e) => e.mirrored(), (e) => e.turned()),
+        ((e) => e.turned(), (e) => e.mirrored()),
+        ((e) => e.turned(), (e) => e.turned()),
+      ]) {
+        final b = first(none), now = then(b).copy(crop: const Rect.fromLTWH(.1, .2, .5, .3)), out = now.without(none, b), only = then(none);
+        expect((out.turns, out.flip), (only.turns, only.flip));
+        Rect part(Edit e) => Rect.fromPoints(e.toSource(Offset.zero, src), e.toSource(const Offset(1, 1), src));
+        final x = part(now), y = part(out);
+        expect((x.topLeft - y.topLeft).distance + (x.bottomRight - y.bottomRight).distance, lessThan(1e-6));
+      }
     });
     test('reverse and bounce', () {
       final r = Cut(end: 4, length: 4, reverse: true);
@@ -451,6 +494,31 @@ void main() {
       expect(a.photos.length, 1);
       await a.save();
     });
+    test('a deleted picture does not come back once its board is gone', () async {
+      final a = await open();
+      final p = await a.add('test/fixtures/photo1.jpg');
+      final b = await a.addBoard(Board.collage([p.media]));
+      await a.remove([p.id]);
+      final c = await open();
+      await Future.delayed(const Duration(milliseconds: 300));
+      expect(c.photos.single.id, b.id);
+      expect(File(a.pathOf(p.file)).existsSync(), isTrue, reason: 'the board shows it');
+      await c.remove([b.id]);
+      final d = await open();
+      await Future.delayed(const Duration(milliseconds: 300));
+      expect(d.photos, isEmpty);
+      expect(File(a.pathOf(p.file)).existsSync(), isFalse);
+      await d.save();
+    });
+    test('deleting frees room on a full phone', () async {
+      final a = await open();
+      final p = await a.add('test/fixtures/photo1.jpg');
+      Directory('${a.root.path}/library.json.tmp').createSync(); // The index cannot be written.
+      await expectLater(a.remove([p.id]), throwsA(isA<FileSystemException>()));
+      expect(File(a.pathOf(p.file)).existsSync(), isFalse);
+      Directory('${a.root.path}/library.json.tmp').deleteSync();
+      await a.save();
+    });
     test('deleting keeps what lies on the unfinished board', () async {
       final a = await open();
       final p = await a.add('test/fixtures/photo1.jpg'), q = await a.add('test/fixtures/photo2.jpg');
@@ -514,7 +582,16 @@ void main() {
     test('place goes into a file only when asked', () async {
       final a = await open();
       final p = await a.add('test/fixtures/photo1.jpg', place: (10.77, 106.69));
-      Future<bool> has(bool place) async => latin1.decode((await a.export(p, side: 400, place: place))!.readAsBytesSync()).contains('\x88\x25');
+      // Only the notes in front of the picture count: anywhere in the picture itself these two bytes turn up by chance.
+      Future<bool> has(bool place) async {
+        final b = (await a.export(p, side: 400, place: place))!.readAsBytesSync();
+        var end = 2;
+        while (b[end + 1] != 0xDA) {
+          end += 2 + (b[end + 2] << 8 | b[end + 3]);
+        }
+        return latin1.decode(b.sublist(0, end)).contains('\x88\x25');
+      }
+
       expect(await has(true), isTrue);
       expect(await has(false), isFalse);
       await a.save();
@@ -528,6 +605,20 @@ void main() {
     expect(heldAs(.2, -9.7), DeviceOrientation.portraitDown);
     expect(heldAs(.3, 1), isNull);
     expect(heldAs(7, 7), isNull);
+  });
+
+  test('a turned screen keeps up as up, and marks on what they were put on', () {
+    // Held the way the screen stands, the pull is always towards its lower edge.
+    for (final (held, quarters) in [(const Offset(0, 9.8), 0), (const Offset(9.8, 0), 1), (const Offset(0, -9.8), 2), (const Offset(-9.8, 0), 3)]) {
+      final up = onScreen(held, quarters);
+      expect(up.dx, closeTo(0, 1e-9));
+      expect(up.dy, closeTo(9.8, 1e-9));
+    }
+    const p = Offset(.25, .1);
+    expect(markAfter(null, 1), isNull);
+    expect(markAfter(p, 0), p);
+    expect(markAfter(p, 1), const Offset(.1, .75));
+    expect((markAfter(markAfter(p, 1), 3)! - p).distance, lessThan(1e-9));
   });
   test('a new prompt every Thursday', () {
     expect(Prompt.weekOf(DateTime.utc(2026, 1, 1)), 0);

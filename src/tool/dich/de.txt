@@ -275,8 +275,8 @@ Ebene kopieren
 Ebene kopiert. Du kannst sie in einer anderen Szene einfügen.
 Ebene duplizieren
 Ebene löschen
-Szene hinzufügen
 Szene {}, {} s
+Szene hinzufügen
 Tippe auf die gewählte Szene, um ihre Länge zu ändern. Halte und zieh sie, um sie zu verschieben.
 Gesamtlautstärke
 Ton {}
@@ -486,7 +486,9 @@ Zeitachse, von {} bis {} s
 # lib/ui/screens/export.dart
 Hiện braucht die Erlaubnis, Fotos auf dem Handy zu speichern
 {} gespeichert, {} nicht exportiert
+In der Fotomediathek gesichert
 Im Album Hiện gespeichert
+{} [Bild|Bilder] in der Fotomediathek gesichert
 {} im Album Hiện gespeichert
 Auf dem Handy ist kein Platz mehr
 Konnte nicht auf dem Handy gespeichert werden
@@ -511,6 +513,7 @@ Montage
 Verbinde Fotos, Videos und Text
 Collage
 Mehrere Fotos in einem Bild
+Eine Datei ist nicht lesbar, daher wurde nichts importiert. Lass sie weg und wähle neu aus.
 Die Mediathek des Handys ließ sich nicht öffnen
 {} [Foto|Fotos] auf den Leuchttisch gelegt
 {} [Foto|Fotos] importiert. {}
@@ -572,6 +575,7 @@ Tag #{} hinzufügen
 Wird gedruckt, {} %
 Weitergeben an
 Auf {} posten
+Instagram öffnet Bilder aus der Fotomediathek, daher wird dort zuerst eine Kopie gesichert.
 Wähle, wo du postest
 Andere Apps
 Hiện druckt das Foto und öffnet die App deiner Wahl. Du postest mit dem Konto, das du dort schon hast. Der Standort geht nie mit.
@@ -608,6 +612,7 @@ Auf Gesichter scharf stellen
 Beim Fotografieren folgen Fokus und Licht der nächsten Person. Niemand wird erkannt, nichts wird gespeichert.
 Fotos erscheinen erst nach dem Entwickeln. {} Aufnahmen pro Rolle.
 Standort beim Fotografieren speichern
+Hiện darf den Standort nicht abrufen. Erlaube es in den Einstellungen des Telefons und versuche es erneut.
 Bleibt nur auf dem Handy.
 Standort beim Export mitgeben
 Lässt sich bei jedem Export ändern. Beiträge in sozialen Netzwerken enthalten nie den Standort.
@@ -629,7 +634,8 @@ Montagen und Collagen: Markiere ein paar Fotos und wähle dann Montage oder Coll
 Fotos hereinholen: Tippe auf das Plus auf dem Leuchttisch oder wähle in einer anderen App Teilen und dann Hiện. Halte das Hiện-Symbol auf dem Startbildschirm gedrückt, um direkt zur Kamera zu kommen.
 Schnellansicht: Halte beim Markieren ein beliebiges anderes Foto gedrückt.
 Posten: Öffne den Tab Posten, wähle Fotos, schreib ein paar Worte und tippe auf die gewünschte App. Instagram und Facebook nehmen keinen Text zu Fotos an, deshalb kopiert Hiện ihn für dich zum Einfügen.
-Der Export von Videos dauert eine Weile, weil jedes einzelne Bild entwickelt wird. Unter Android kannst du währenddessen ruhig andere Apps nutzen.
+Der Export von Videos dauert eine Weile, weil jedes einzelne Bild entwickelt wird.
+Unter Android kannst du währenddessen ruhig andere Apps nutzen.
 Deine Fotos gehören dir. Hiện beansprucht keine Rechte daran, egal ob du fotografierst, importierst oder postest.
 Wenn du ein Foto in eine andere App mitnimmst, gelten die Bedingungen dieser App.
 Die App wird so bereitgestellt, wie sie ist. Fotos liegen im privaten Ordner der App und gehen verloren, wenn die App entfernt wird. Exportiere die wichtigen deshalb auf das Handy.

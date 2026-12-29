@@ -275,8 +275,8 @@ Copiar capa
 Capa copiada. Puedes pegarla en otra escena.
 Duplicar capa
 Eliminar capa
-Añadir escena
 Escena {}, {} s
+Añadir escena
 Toca la escena seleccionada para cambiar su duración. Mantenla pulsada y arrastra para moverla.
 Volumen general
 Sonido {}
@@ -486,7 +486,9 @@ Línea de tiempo, de {} a {} segundos
 # lib/ui/screens/export.dart
 Hiện necesita permiso para guardar fotos en el teléfono
 Guardadas: {}, sin exportar: {}
+Guardada en tu fototeca
 Guardado en el álbum Hiện
+{} [foto guardada|fotos guardadas] en tu fototeca
 {} [foto guardada|fotos guardadas] en el álbum Hiện
 No queda espacio en el teléfono
 No se pudo guardar en el teléfono
@@ -511,6 +513,7 @@ Montaje
 Une fotos, video y texto
 Collage
 Varias fotos en un lienzo
+Hay un archivo que no se puede leer, así que no se importó nada. Quítalo y vuelve a elegir.
 No se pudo abrir la galería del teléfono
 {} [foto puesta|fotos puestas] en la mesa de luz
 {} [foto importada|fotos importadas]. {}
@@ -572,6 +575,7 @@ Añadir etiqueta {}
 Imprimiendo {}%
 Llevar a
 Publicar en {}
+Instagram abre las fotos desde tu fototeca, por eso primero se guarda una copia allí.
 Elige dónde publicar
 Otras apps
 Hiện imprime la foto y abre la app que elijas. Publicas con la cuenta que ya tienes ahí. La ubicación nunca se incluye.
@@ -608,6 +612,7 @@ Enfocar caras
 En las fotos, el enfoque y la luz siguen a la persona más cercana. No se identifica a nadie ni se guarda nada.
 Las fotos solo aparecen una vez reveladas. {} tomas por rollo.
 Registrar la ubicación al disparar
+Hiện no tiene permiso para conocer la ubicación. Actívalo en los Ajustes del teléfono e inténtalo de nuevo.
 Solo se guarda en el teléfono.
 Incluir la ubicación al exportar
 Puedes cambiarlo en cada exportación. Al publicar en redes sociales, la ubicación siempre se quita.
@@ -629,7 +634,8 @@ Montajes y collages: marca varias fotos y elige Montaje o Collage. Toca dos vece
 Traer fotos: toca el signo más en la mesa de luz, o elige Compartir en otra app y luego Hiện. Mantén pulsado el icono de Hiện en la pantalla de inicio para ir directo a la cámara.
 Vista rápida: mientras marcas fotos, mantén pulsada cualquier otra.
 Publicar: abre la pestaña Publicar, elige fotos, escribe unas palabras y toca la app que quieras. Instagram y Facebook no aceptan texto junto con las fotos, así que Hiện lo copia para que lo pegues.
-Los videos tardan en exportarse porque se revela cada fotograma. En Android puedes usar otras apps mientras tanto.
+Los videos tardan en exportarse porque se revela cada fotograma.
+En Android puedes usar otras apps mientras tanto.
 Tus fotos son tuyas. Hiện no adquiere ningún derecho sobre ellas, ya sea que las tomes, importes o publiques.
 Cuando llevas una foto a otra app, se aplican los términos de esa app.
 La app se ofrece tal cual. Las fotos están en la carpeta privada de la app y se pierden al desinstalarla, así que exporta las importantes al teléfono.

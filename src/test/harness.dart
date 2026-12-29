@@ -20,8 +20,12 @@ import 'kit.dart';
 /// The whole suite walks the app in any language: flutter test --dart-define=TONGUE=vi
 String tongue = const String.fromEnvironment('TONGUE', defaultValue: 'en');
 
-/// Narrow phones: flutter test --dart-define=WIDE=360
-const _wide = int.fromEnvironment('WIDE', defaultValue: 412);
+/// Other phones: flutter test --dart-define=WIDE=360, or several at once: tool/shapes.sh
+int wide = const int.fromEnvironment('WIDE', defaultValue: 412);
+int tall = const int.fromEnvironment('TALL', defaultValue: 892);
+
+/// What the phone keeps for itself along the right edge.
+int side = const int.fromEnvironment('SIDE');
 
 /// A phone has fonts for every script; the test machine has to be handed them.
 const _fonts = {'ru': 'segoeui', 'tr': 'segoeui', 'ar': 'segoeui', 'hi': 'Nirmala', 'th': 'LeelawUI', 'my': 'mmrtext', 'ja': 'YuGothM', 'ko': 'malgun', 'zh': 'msyh'};
@@ -31,6 +35,9 @@ Future<void> _phoneFonts() async {
   await (FontLoader('phone')..addFont(f.readAsBytes().then(ByteData.sublistView))).load();
   Words.fonts = Finish.fonts = const ['phone'];
 }
+
+/// Goes in front of the names of the pictures.
+String shape = '';
 
 late Directory dir;
 late Library lib;
@@ -45,7 +52,7 @@ Future<void> settle(WidgetTester t, [int rounds = 6]) async {
 
 /// Sentences that touch the edge of the screen. What scrolls sideways or sits on a picture may.
 List<String> tight(WidgetTester t) {
-  final wide = t.view.physicalSize.width / t.view.devicePixelRatio, out = <String>[];
+  final edge = t.view.physicalSize.width / t.view.devicePixelRatio - side, out = <String>[];
   for (final e in find.byType(RichText).hitTestable().evaluate()) {
     final p = e.renderObject! as RenderParagraph, s = p.text.toPlainText();
     var sideways = false;
@@ -56,8 +63,8 @@ List<String> tight(WidgetTester t) {
     if (sideways || !s.contains(' ')) continue;
     for (final b in p.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: s.length))) {
       final l = p.localToGlobal(Offset(b.left, b.top)).dx, r = p.localToGlobal(Offset(b.right, b.top)).dx;
-      if (l < 6 || r > wide - 6) {
-        out.add('"$s" ${l.round()}..${r.round()} of ${wide.round()}');
+      if (l < 6 || r > edge - 6) {
+        out.add('"$s" ${l.round()}..${r.round()} of ${edge.round()}');
         break;
       }
     }
@@ -70,16 +77,16 @@ Future<void> snap(WidgetTester t, String name) async {
   final b = _root.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await t.runAsync(() async {
     final im = await b.toImage(pixelRatio: 1.6);
-    await shot(im, tongue == 'en' ? 'ui_$name' : '${tongue}_$name');
+    await shot(im, '$shape${tongue == 'en' ? 'ui' : tongue}_$name');
     debugPrint('shot $name');
     im.dispose();
   });
 }
 
 Future<void> open(WidgetTester t, {int photos = 8, bool welcomed = true}) async {
-  t.view.physicalSize = const ui.Size(_wide * 2, 892 * 2);
+  t.view.physicalSize = ui.Size(wide * 2, tall * 2);
   t.view.devicePixelRatio = 2;
-  t.view.padding = const FakeViewPadding(top: 60, bottom: 40);
+  t.view.padding = FakeViewPadding(top: side > 0 ? 0 : 60, right: side * 2, bottom: 40);
   addTearDown(t.view.reset);
   await t.runAsync(() async {
     dir = await Directory.systemTemp.createTemp('hien_ui');

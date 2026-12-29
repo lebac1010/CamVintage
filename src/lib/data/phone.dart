@@ -112,6 +112,18 @@ abstract final class Phone {
     }
   }
 
+  /// Asks for the permission to know the place. False when it was refused, now or earlier.
+  static Future<bool> mayLocate() async {
+    try {
+      await _ch.invokeListMethod<double>('where');
+      return true;
+    } on PlatformException catch (e) {
+      return e.code != 'denied';
+    } on MissingPluginException {
+      return true;
+    }
+  }
+
   static Future<(double, double)?> where() async {
     try {
       final l = await _ch.invokeListMethod<double>('where');

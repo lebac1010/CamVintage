@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart' show DeviceOrientation;
 
 import '../../data/lens.dart';
 import '../../data/library.dart';
@@ -48,7 +49,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   double _zoom = 1, _minZoom = 1, _maxZoom = 1, _zoomFrom = 1, _ev = 0, _minEv = 0, _maxEv = 0, _wb = 0;
   Offset? _focus, _meter;
   bool _locked = false, _dials = false, _busy = false, _blink = false, _silent = false;
-  bool _snapping = false, _away = false;
+  bool _snapping = false, _away = false, _reopen = false;
   int _countdown = 0;
   Future<void>? _cutting, _closing;
   Future<(double, double)?>? _spot;
@@ -63,7 +64,10 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   Offset? _faceAt;
   DateTime _touched = DateTime(0);
   late final _shader = Lab.I.live.fragmentShader();
-  late final Ticker _ticker = createTicker((d) => _time.value = d.inMilliseconds / 1000);
+  late final Ticker _ticker = createTicker((d) {
+    _time.value = d.inMilliseconds / 1000;
+    if (Platform.isIOS) _turnWith();
+  });
   final _time = ValueNotifier(0.0);
 
   Prefs get _prefs => context.library.prefs;
@@ -75,6 +79,10 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     Lens.faces.addListener(_follow);
+    if (Platform.isIOS) {
+      _lay = _lie;
+      Lens.screen.addListener(_turned);
+    }
     _ticker.start();
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
@@ -169,6 +177,41 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     });
     await _watch();
   }
+
+  bool _turning = false;
+
+  /// Which way is up for the picture. The screen cannot tell: it stands still while its rotation is locked.
+  DeviceOrientation get _side => Tilt.I.side;
+
+  int _lay = 0;
+
+  /// The screen turned: the marks stay on what they were put on.
+  void _turned() {
+    if (!mounted) return;
+    final n = (_lie - _lay) % 4;
+    _lay = _lie;
+    setState(() {
+      _focus = markAfter(_focus, n);
+      _meter = markAfter(_meter, n);
+    });
+  }
+
+  /// Quarter turns of the screen itself.
+  int get _lie => turnsFor(Lens.screen.value ?? DeviceOrientation.portraitUp);
+
+  /// iOS turns the picture itself the way the phone is held, so [_upright] has to know which way that is.
+  /// A recording keeps the way it began.
+  void _turnWith() {
+    final c = _c;
+    if (c == null || _turning || _rolling || _starting || _busy || c.value.lockedCaptureOrientation == _side) return;
+    _turning = true;
+    Lens.hold(c, _side).whenComplete(() => _turning = false);
+  }
+
+  /// The finder on iOS: stands still on the screen while the picture inside it turns with the phone.
+  Widget _upright(CameraController c) => ValueListenableBuilder(
+      valueListenable: c,
+      builder: (_, v, _) => RotatedBox(quarterTurns: (turnsFor(v.recordingOrientation ?? v.lockedCaptureOrientation ?? v.deviceOrientation) - _lie) % 4, child: c.buildPreview()));
 
   /// Faces are looked for only while taking photos: a recording needs that stream for itself.
   Future<void> _watch() async {
@@ -302,15 +345,17 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
+    // iOS takes the encoder away from an app that is behind: the footage has to be closed while the app is still sliding away.
+    if (Platform.isIOS && s == AppLifecycleState.inactive && (_rolling || _starting)) _started().then((_) => _cut()).ignore();
     if (s == AppLifecycleState.paused || s == AppLifecycleState.hidden) {
       _away = true;
       _stop().then((_) {
         // Back already, while the footage was being put away.
         if (mounted && _c == null && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) _start();
       });
-    } else if (s == AppLifecycleState.resumed && _away) {
+    } else if (s == AppLifecycleState.resumed && (_away || _reopen)) {
       // A question about permissions also ends in "resumed", without having been away. Starting again then would ask again, forever.
-      _away = false;
+      _away = _reopen = false;
       if (_c == null) _start();
     }
   }
@@ -321,6 +366,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     _limit?.cancel();
     _opening++;
     Lens.faces.removeListener(_follow);
+    Lens.screen.removeListener(_turned);
     if (_c case final c?) _line = _line.then((_) => Lens.look(c.description.name, false)).then((_) => _close(c));
     _ticker.dispose();
     _time.dispose();
@@ -357,7 +403,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     setState(() => _busy = true);
     try {
       final sealed = _prefs.sealed;
-      await Lens.hold(c.cameraId, Tilt.I.side);
+      await Lens.hold(c, _side);
       _snapping = true;
       // A camera in trouble may never answer. Then it is closed and opened again, rather than the button staying dead.
       final f = await c.takePicture().timeout(const Duration(seconds: 12)).whenComplete(() => _snapping = false);
@@ -388,7 +434,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     _let = false;
     try {
       if (_flash == FlashMode.torch) await _c!.setFlashMode(FlashMode.torch);
-      await Lens.hold(_c!.cameraId, Tilt.I.side);
+      await Lens.hold(_c!, _side);
       await _c!.startVideoRecording();
       Feel.clunk();
       if (!mounted) return;
@@ -451,7 +497,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
         });
         if (broken) {
           _line = _line.then((_) => _close(c));
-          if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) _start().ignore();
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed ? _start().ignore() : _reopen = true;
         }
       }
     }
@@ -464,6 +510,13 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       if (focus) _focus = p;
       if (meter) _meter = p;
     });
+    if (Platform.isIOS) {
+      var q = p; // As it would be on an upright screen.
+      for (var i = 0; i < _lie; i++) {
+        q = Offset(1 - q.dy, q.dx);
+      }
+      return Lens.aim(c.description.name, q, focus: focus, meter: meter, locked: _locked);
+    }
     try {
       if (focus && c.value.focusPointSupported) await c.setFocusPoint(p);
       if (meter && c.value.exposurePointSupported) await c.setExposurePoint(p);
@@ -475,7 +528,8 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     Feel.clunk();
     try {
       await _c?.setFocusMode(_locked ? FocusMode.locked : FocusMode.auto);
-      await _c?.setExposureMode(_locked ? ExposureMode.locked : ExposureMode.auto);
+      // On iOS this would throw away what was set by hand, which does not move anyway.
+      if (!Platform.isIOS || _iso == null) await _c?.setExposureMode(_locked ? ExposureMode.locked : ExposureMode.auto);
     } on CameraException catch (_) {}
   }
 
@@ -492,7 +546,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
 
   Widget _finder(CameraController c) {
     final film = _film, on = ui.ImageFilter.isShaderFilterSupported;
-    Widget view = CameraPreview(c);
+    Widget view = Platform.isIOS ? _upright(c) : CameraPreview(c);
     if (on) {
       view = AnimatedBuilder(
           animation: _time,
@@ -510,7 +564,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       view = ColorFiltered(colorFilter: const ColorFilter.matrix([.3, .59, .11, 0, 0, .3, .59, .11, 0, 0, .3, .59, .11, 0, 0, 0, 0, 0, 1, 0]), child: view);
     }
     return AspectRatio(
-        aspectRatio: 1 / c.value.aspectRatio,
+        aspectRatio: _lie.isOdd ? c.value.aspectRatio : 1 / c.value.aspectRatio,
         child: LayoutBuilder(builder: (_, b) {
           final s = b.biggest;
           Offset unit(Offset p) => Offset((p.dx / s.width).clamp(0, 1), (p.dy / s.height).clamp(0, 1));
@@ -703,6 +757,9 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
             }));
   }
 }
+
+/// Quarter turns that stand a picture made upright for [side] upright on a screen that never turns.
+int turnsFor(DeviceOrientation side) => switch (side) { DeviceOrientation.portraitUp => 0, DeviceOrientation.landscapeLeft => 1, DeviceOrientation.portraitDown => 2, DeviceOrientation.landscapeRight => 3 };
 
 class _Shutter extends StatelessWidget {
   const _Shutter({required this.mode, required this.rolling, required this.busy, required this.onTap, this.onHold, this.onRelease});

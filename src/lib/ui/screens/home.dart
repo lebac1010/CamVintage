@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:image_picker/image_picker.dart';
 
 import '../../data/library.dart';
@@ -83,8 +84,11 @@ class HomeState extends State<Home> {
     var files = const <XFile>[];
     try {
       files = await ImagePicker().pickMultipleMedia();
-    } catch (_) {
-      if (mounted) say(context, 'Chưa mở được thư viện ảnh của máy');
+    } catch (e) {
+      debugPrint('picker: $e');
+      // On iOS one file it cannot read makes the picker give back none.
+      final one = Platform.isIOS && e is PlatformException && e.code != 'multiple_request';
+      if (mounted) say(context, one ? 'Có tệp không đọc được nên chưa nhập tấm nào. Bỏ tệp đó ra rồi chọn lại.' : 'Chưa mở được thư viện ảnh của máy');
     }
     _importing = false;
     await _take(files);
@@ -174,7 +178,7 @@ class HomeState extends State<Home> {
           final all = lib.photos, shown = all.where(_sieve.pass).toList();
           final seen = {for (final p in shown) p.id};
           _picked.retainWhere(seen.contains); // Nothing may happen to a picture that the filter hides.
-          final h = MediaQuery.sizeOf(context).height;
+          final h = MediaQuery.sizeOf(context).height, across = acrossOf(context);
           return PopScope(
               canPop: !picking,
               onPopInvokedWithResult: (did, _) => did || !TickerMode.valuesOf(context).enabled ? null : clearPicks(),
@@ -207,12 +211,12 @@ class HomeState extends State<Home> {
                                   style: const TextStyle(color: C.ink),
                                   child: Padding(
                                       padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 8, 8),
-                                      child: Row(children: [
+                                      child: Sides(Row(children: [
                                         Expanded(child: Snug(all.isEmpty ? 'Bàn soi' : 'Bàn soi, ${shown.length} tấm', style: T.title)),
                                         if (_importing) const Padding(padding: EdgeInsets.all(12), child: SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.4, color: C.ink))),
                                         _InkIcon(Icons.tune_rounded, 'Lọc ảnh', _filter, on: _sieve.any),
                                         _InkIcon(Icons.add_rounded, 'Tạo mới', _create),
-                                      ]))))),
+                                      ])))))),
                       if (shown.isEmpty)
                         SliverFillRemaining(
                             hasScrollBody: false,
@@ -220,22 +224,23 @@ class HomeState extends State<Home> {
                                 color: C.paper,
                                 child: Padding(
                                     padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 32, 120),
-                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                    child: Sides(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                       Text(all.isEmpty ? 'Chưa có tấm nào trên bàn. Chụp cuộn đầu tiên, hoặc nhập ảnh có sẵn trong máy.' : 'Không có tấm nào khớp bộ lọc.', style: T.body.copyWith(color: C.ink, fontSize: 17)),
                                       const SizedBox(height: 18),
                                       all.isEmpty
                                           ? FilledButton(style: FilledButton.styleFrom(backgroundColor: C.ink, foregroundColor: C.paper), onPressed: import, child: const Text('Nhập ảnh'))
                                           : FilledButton(style: FilledButton.styleFrom(backgroundColor: C.ink, foregroundColor: C.paper), onPressed: () => setState(() => _sieve = const Sieve()), child: const Text('Bỏ lọc')),
-                                    ]))))
+                                    ])))))
                       else
                         DecoratedSliver(
                             decoration: const BoxDecoration(color: C.paper),
                             sliver: SliverPadding(
                                 padding: const EdgeInsets.only(bottom: 150, top: 4),
                                 sliver: SliverList.builder(
-                                    itemCount: (shown.length / 3).ceil(),
+                                    itemCount: (shown.length / across).ceil(),
                                     itemBuilder: (_, i) => FilmStrip(
-                                        photos: shown.sublist(i * 3, math.min(shown.length, i * 3 + 3)),
+                                        across: across,
+                                        photos: shown.sublist(i * across, math.min(shown.length, (i + 1) * across)),
                                         row: i,
                                         picked: _picked,
                                         picking: picking,
@@ -293,12 +298,13 @@ class _Hero extends SliverPersistentHeaderDelegate {
                         light: 1 - t * .7,
                         child: SafeArea(
                             bottom: false,
-                            child: Stack(children: [
+                            // Some phones keep a strip along the side for themselves: only what is left is shared out.
+                            child: LayoutBuilder(builder: (context, room) => Stack(children: [
                               PositionedDirectional(
                                   end: -6,
                                   top: 26,
                                   bottom: 26,
-                                  width: MediaQuery.sizeOf(context).width * .6,
+                                  width: room.maxWidth * .6,
                                   child: Center(
                                       child: last == null
                                           ? Canister(film, yaw: -.2, pull: .75)
@@ -313,7 +319,7 @@ class _Hero extends SliverPersistentHeaderDelegate {
                               PositionedDirectional(
                                   start: 20,
                                   bottom: 26,
-                                  width: MediaQuery.sizeOf(context).width * .46,
+                                  width: room.maxWidth * .46,
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                     Text('Hiện', style: T.display.copyWith(fontSize: 64, height: 1, shadows: const [Shadow(color: Color(0xCC140506), blurRadius: 22)])),
                                     const SizedBox(height: 10),
@@ -325,26 +331,26 @@ class _Hero extends SliverPersistentHeaderDelegate {
                                       FilledButton(style: FilledButton.styleFrom(backgroundColor: C.paper, foregroundColor: C.ink), onPressed: onDevelop, child: const Text('Tráng cuộn')),
                                     ],
                                   ])),
-                            ])))))));
+                            ]))))))));
   }
 }
 
 /// Three frames of 135 film with its edge print.
 class FilmStrip extends StatelessWidget {
-  const FilmStrip({super.key, required this.photos, required this.row, required this.picked, required this.picking, required this.onTap, required this.onLong});
+  const FilmStrip({super.key, this.across = 3, required this.photos, required this.row, required this.picked, required this.picking, required this.onTap, required this.onLong});
   final List<Photo> photos;
-  final int row;
+  final int row, across;
   final Set<String> picked;
   final bool picking;
   final ValueChanged<Photo> onTap, onLong;
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, b) {
-        final w = b.maxWidth, cell = (w - 12 - 5 * 2) / 3, bar = math.max(18.0, cell * .17);
+        final w = b.maxWidth, cell = (w - 12 - 5 * (across - 1)) / across, bar = math.max(18.0, cell * .17);
         return Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: RepaintBoundary(
                 child: CustomPaint(
-                    painter: _Rebate(bar, row, photos.isEmpty ? '' : (photos.first.edit.stock?.name ?? 'Hiện')),
+                    painter: _Rebate(bar, row, across, photos.isEmpty ? '' : (photos.first.edit.stock?.name ?? 'Hiện')),
                     child: SizedBox(
                         height: cell + bar * 2,
                         child: Padding(
@@ -352,16 +358,16 @@ class FilmStrip extends StatelessWidget {
                             child: Row(textDirection: TextDirection.ltr, children: [
                               for (var i = 0; i < photos.length; i++) ...[
                                 if (i > 0) const SizedBox(width: 5),
-                                SizedBox.square(dimension: cell, child: _Frame(photos[i], key: ValueKey(photos[i].id), order: row * 3 + i, picked: picked.contains(photos[i].id), picking: picking, onTap: () => onTap(photos[i]), onLong: () => onLong(photos[i]))),
+                                SizedBox.square(dimension: cell, child: _Frame(photos[i], key: ValueKey(photos[i].id), order: row * across + i, picked: picked.contains(photos[i].id), picking: picking, onTap: () => onTap(photos[i]), onLong: () => onLong(photos[i]))),
                               ]
                             ]))))));
       });
 }
 
 class _Rebate extends CustomPainter {
-  _Rebate(this.bar, this.row, this.name);
+  _Rebate(this.bar, this.row, this.across, this.name);
   final double bar;
-  final int row;
+  final int row, across;
   final String name;
   @override
   void paint(Canvas c, Size s) {
@@ -374,14 +380,14 @@ class _Rebate extends CustomPainter {
       }
     }
     final st = TextStyle(fontFamily: 'Saira', fontFamilyFallback: Finish.fonts, fontWeight: FontWeight.w500, fontSize: bar * .34, height: 1, color: const Color(0xFFF2953A));
-    for (var i = 0; i < 3; i++) {
-      final tp = TextPainter(text: TextSpan(text: i == 0 ? '${row * 3 + 1}   ${Film.big(name)}' : '${row * 3 + i + 1}', style: st, locale: Finish.locale), textDirection: TextDirection.ltr)..layout();
-      tp.paint(c, Offset(10 + i * s.width / 3, bar * .61));
+    for (var i = 0; i < across; i++) {
+      final tp = TextPainter(text: TextSpan(text: i == 0 ? '${row * across + 1}   ${Film.big(name)}' : '${row * across + i + 1}', style: st, locale: Finish.locale), textDirection: TextDirection.ltr)..layout();
+      tp.paint(c, Offset(10 + i * s.width / across, bar * .61));
     }
   }
 
   @override
-  bool shouldRepaint(_Rebate o) => o.bar != bar || o.row != row || o.name != name;
+  bool shouldRepaint(_Rebate o) => o.bar != bar || o.row != row || o.across != across || o.name != name;
 }
 
 final _seen = <String>{};

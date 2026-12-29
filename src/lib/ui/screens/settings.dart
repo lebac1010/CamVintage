@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart' hide Text;
 
 import '../../data/library.dart';
@@ -101,7 +103,15 @@ class Settings extends StatelessWidget {
                   flip('Cuộn niêm phong', p.sealed, (v) => p.sealed = v, 'Ảnh chụp chỉ hiện ra sau khi tráng. Mỗi cuộn ${Library.rollLength} kiểu.'),
                   flip('Ghi vị trí khi chụp', p.geotag, (v) {
                     p.geotag = v;
-                    if (v) Phone.where().ignore(); // Asks for the permission now, not in the middle of a shot.
+                    // Asks for the permission now, not in the middle of a shot.
+                    if (v) {
+                      Phone.mayLocate().then((may) {
+                        if (may) return;
+                        p.geotag = false;
+                        lib.touch();
+                        if (context.mounted) say(context, 'Hiện chưa được phép biết vị trí. Bật quyền trong Cài đặt của máy rồi thử lại.');
+                      });
+                    }
                   }, 'Chỉ lưu trong máy.'),
                   flip('Kèm vị trí khi xuất ảnh', p.sharePlace, (v) => p.sharePlace = v, 'Đổi được ở từng lần xuất. Khi đăng lên mạng xã hội, vị trí luôn được bỏ đi.'),
                   Act(Icons.save_alt_rounded, 'Xuất tất cả ảnh', lib.photos.isEmpty ? null : () => exportSheet(context, lib.photos), note: '${lib.photos.length} tấm trên bàn soi'),
@@ -117,7 +127,7 @@ class Settings extends StatelessWidget {
                         lib.touch();
                       }),
                   head('Về Hiện'),
-                  Act(Icons.help_outline_rounded, 'Hướng dẫn', () => _read(context, 'Hướng dẫn', _help)),
+                  Act(Icons.help_outline_rounded, 'Hướng dẫn', () => _read(context, 'Hướng dẫn', '$_help\n\n$_slow ${Platform.isIOS ? _stay : _behind}')),
                   Act(Icons.star_outline_rounded, 'Đánh giá ứng dụng', () => rateApp(context)),
                   Act(Icons.rate_review_outlined, 'Viết góp ý', () => writeOpinion(context)),
                   Act(Icons.gavel_rounded, 'Điều khoản sử dụng', () => _read(context, 'Điều khoản sử dụng', _terms)),
@@ -132,7 +142,7 @@ class Settings extends StatelessWidget {
       Lift(Scaffold(
           appBar: Bar(t),
           // Long reading has room for letters as large as the phone asks for.
-          body: Builder(builder: (c) => SingleChildScrollView(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 60), child: Text(body, textScaler: MediaQueryData.fromView(View.of(c)).textScaler, style: T.body.copyWith(fontSize: 16, height: 1.65)))))));
+          body: Sides(Builder(builder: (c) => SingleChildScrollView(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 60), child: Text(body, textScaler: MediaQueryData.fromView(View.of(c)).textScaler, style: T.body.copyWith(fontSize: 16, height: 1.65))))))));
 }
 
 const _help = '''Chụp: chạm nút đỏ ở giữa, hoặc kéo mạnh bàn soi xuống. Chạm vào cảnh để lấy nét, kéo vòng mặt trời để đo sáng ở chỗ khác. Chạm cuộn phim cạnh nút chụp để đổi phim và cách tráng. Nút bù sáng mở thêm ISO và tốc độ, nếu máy cho chỉnh tay.
@@ -149,9 +159,8 @@ Mang ảnh từ nơi khác vào: bấm dấu cộng trên bàn soi, hoặc chọ
 
 Xem nhanh: khi đang khoanh ảnh, nhấn giữ một tấm khác.
 
-Đăng: mở tab Đăng, chọn ảnh, viết vài lời rồi chạm vào ứng dụng muốn đăng. Instagram và Facebook không nhận lời kèm ảnh, nên Hiện chép sẵn lời để bạn dán vào.
-
-Video xuất lâu là do máy phải tráng từng khung hình. Trên Android, bạn cứ dùng ứng dụng khác trong lúc chờ.''';
+Đăng: mở tab Đăng, chọn ảnh, viết vài lời rồi chạm vào ứng dụng muốn đăng. Instagram và Facebook không nhận lời kèm ảnh, nên Hiện chép sẵn lời để bạn dán vào.''';
+const _slow = 'Video xuất lâu là do máy phải tráng từng khung hình.', _behind = 'Trên Android, bạn cứ dùng ứng dụng khác trong lúc chờ.', _stay = 'Giữ ứng dụng mở cho tới khi xong.';
 
 const _terms = '''Ảnh là của bạn. Hiện không nhận quyền gì trên ảnh, dù bạn chụp, nhập hay đăng.
 

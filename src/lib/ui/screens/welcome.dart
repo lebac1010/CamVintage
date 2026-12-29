@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart' hide Text;
 
 import '../../domain/film.dart';
@@ -66,6 +68,7 @@ class _WelcomeState extends State<Welcome> {
 
   Widget _page(String title, String body, Widget art) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: art),
-        Padding(padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 40, 28), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: T.display.copyWith(fontSize: title.length < 6 ? 84 : 38, height: 1.05)), const SizedBox(height: 14), ConstrainedBox(constraints: const BoxConstraints(minHeight: 104), child: Text(body, style: T.body.copyWith(fontSize: 17)))])),
+        // In a low window the words scroll rather than run out of it.
+        Flexible(flex: 0, child: LayoutBuilder(builder: (c, _) => ConstrainedBox(constraints: BoxConstraints(maxHeight: math.max(120, MediaQuery.sizeOf(c).height * .55)), child: SingleChildScrollView(padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 40, 28), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: T.display.copyWith(fontSize: title.length < 6 ? 84 : 38, height: 1.05)), const SizedBox(height: 14), ConstrainedBox(constraints: const BoxConstraints(minHeight: 104), child: Text(body, style: T.body.copyWith(fontSize: 17)))]))))),
       ]);
 }

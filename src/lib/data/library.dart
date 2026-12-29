@@ -5,7 +5,6 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart' show PlatformException;
 
 import 'phone.dart';
 import '../domain/board.dart';
@@ -166,6 +165,9 @@ class Library extends ChangeNotifier {
   final prefs = Prefs();
   Edit? clipboard;
   int _seq = 0;
+
+  /// Files of pictures thrown away while a board still showed them. Without this list [_strays] would bring them back.
+  Set<String> _gone = {};
   Future<void> _tail = Future.value();
 
   List<Photo> get photos => [for (final p in _photos) if (!p.latent) p];
@@ -205,6 +207,7 @@ class Library extends ChangeNotifier {
         _photos = each(j['photos'], Photo.from);
         recipes = each(j['recipes'], Recipe.from);
         prefs.read(j['prefs'] as Map);
+        _gone = {...((j['gone'] as List?) ?? const []).whereType<String>()};
         if (f.path == _index.path && !lost) unawaited(_sweep(text));
         break;
       } catch (e) {
@@ -216,20 +219,32 @@ class Library extends ChangeNotifier {
     }
     notifyListeners();
     if (lost) prefs.welcomed = true;
-    unawaited(_rescue(await _strays()) // Looked for before anything new can arrive.
+    unawaited(_rescue(await _strays(sure: !lost)) // Looked for before anything new can arrive.
         .whenComplete(_mend));
   }
 
-  static final _original = RegExp(r'^photo_(\d+_\d+)\.(?!part$)');
+  static final _original = RegExp(r'^photo_(\d+_\d+)\.(?!(?:.*\.)?part$)');
 
   /// Originals in the folder that no entry, board or draft names: the index was damaged, or the app was ended
   /// between storing a shot and writing it down.
-  Future<List<String>> _strays() async {
+  /// What was thrown away is not brought back; when the index can be trusted ([sure]) and nothing shows it any more, it goes for good.
+  Future<List<String>> _strays({required bool sure}) async {
     try {
       final known = {
         for (final p in _photos) ...[p.file, ...?p.board?.media.map((m) => m.file)],
         ...?(await laidBoard())?.$1.media.map((m) => m.file),
       };
+      if (sure) {
+        for (final n in _gone.difference(known)) {
+          try {
+            if (await File(pathOf(n)).exists()) await File(pathOf(n)).delete();
+            _gone.remove(n);
+          } catch (e) {
+            debugPrint('gone $n: $e');
+          }
+        }
+      }
+      known.addAll(_gone);
       return [
         await for (final f in root.list())
           if (f is File && _original.hasMatch(f.uri.pathSegments.last) && !known.contains(f.uri.pathSegments.last)) f.uri.pathSegments.last,
@@ -292,7 +307,7 @@ class Library extends ChangeNotifier {
 
   /// Writes to a temp file, keeps the last good copy, then swaps. Calls are queued.
   Future<void> save() {
-    final data = jsonEncode({'v': 1, 'photos': [for (final p in _photos) p.toJson()], 'recipes': [for (final r in recipes) r.toJson()], 'prefs': prefs.toJson()});
+    final data = jsonEncode({'v': 1, 'photos': [for (final p in _photos) p.toJson()], 'recipes': [for (final r in recipes) r.toJson()], 'prefs': prefs.toJson(), if (_gone.isNotEmpty) 'gone': [..._gone]});
     return _tail = _tail.catchError((_) {}).then((_) async {
       final tmp = File('${_index.path}.tmp');
       await tmp.writeAsString(data, flush: true);
@@ -359,9 +374,11 @@ class Library extends ChangeNotifier {
     final p = Photo(id: id, file: file, taken: at ?? DateTime.now(), shot: shot ?? await Phone.taken(pathOf(file)), edit: edit, roll: sealed ? 'roll' : null, kind: video ? Kind.video : Kind.photo, clip: video ? clip : null, place: place, source: aspect);
     try {
       return await _thumbnail(p);
-    } on FileSystemException {
-      if (!own) rethrow;
-      return p; // No room even for the thumbnail: [_mend] draws it another day.
+    } catch (e) {
+      // No room even for the thumbnail, or the decoder was taken away because the app was being left: [_mend] draws it another day.
+      if (!own || !(video || e is FileSystemException)) rethrow;
+      debugPrint('thumb $id: $e');
+      return p;
     }
   }
 
@@ -388,7 +405,7 @@ class Library extends ChangeNotifier {
       _photos.removeWhere((x) => x.id == id);
       notifyListeners();
       // Our own shot, and nothing wrong with it: it stays in the folder, and the next start puts it on the table.
-      if (!own || e is Unsupported || e is PlatformException) File(pathOf(file)).delete().ignore();
+      if (!own || e is Unsupported) File(pathOf(file)).delete().ignore();
       if (p != null) thumb(p).delete().ignore();
       if (e is Unsupported || e is FileSystemException) rethrow;
       throw const Unsupported('Không đọc được tệp này.');
@@ -523,8 +540,15 @@ class Library extends ChangeNotifier {
   Future<void> remove(Iterable<String> ids) async {
     final gone = [for (final id in ids) ?byId(id)];
     _photos.removeWhere((p) => gone.any((g) => g.id == p.id));
+    _gone.addAll([for (final p in gone) if (p.file.isNotEmpty) p.file]);
     notifyListeners();
-    await save();
+    var written = true;
+    try {
+      await save();
+    } on FileSystemException catch (e) {
+      debugPrint('index: $e');
+      written = false; // A full phone: what is thrown away now makes the room to write it down after all.
+    }
     // Boards point at originals; never pull a picture out from under one.
     final table = (await laidBoard())?.$1.media ?? const <Media>[];
     final held = {
@@ -542,9 +566,11 @@ class Library extends ChangeNotifier {
         if (!own.hasMatch(n) || held.contains(n)) continue;
         try {
           await File(pathOf(n)).delete();
+          _gone.remove(n);
         } catch (_) {}
       }
     }
+    if (!written) await save();
   }
 
   void develop(String id) {

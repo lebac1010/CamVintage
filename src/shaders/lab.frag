@@ -124,6 +124,7 @@ void main() {
   // Detail
   if (uB3.w > 0.001) {
     vec2 px = 1.0 / uFrame * max(1.0, max(uFrame.x, uFrame.y) / 2400.0);
+    if (mod(uMisc.x, 2.0) > 0.5) px = px.yx; // The frame is measured after the turn, the source before it.
     vec3 n = texture(uImg, uv + vec2(px.x, 0.0)).rgb + texture(uImg, uv - vec2(px.x, 0.0)).rgb
            + texture(uImg, uv + vec2(0.0, px.y)).rgb + texture(uImg, uv - vec2(0.0, px.y)).rgb;
     c += (c - n * 0.25) * uB3.w * 2.2;

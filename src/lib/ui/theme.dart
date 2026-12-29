@@ -158,9 +158,11 @@ void closeRoom(BuildContext c, [Object? result]) {
   r.isCurrent ? Navigator.of(c).pop(result) : Navigator.of(c).removeRoute(r, result);
 }
 
-Future<X?> sheet<X>(BuildContext c, Widget Function(BuildContext) b, {bool tall = false}) => showModalBottomSheet<X>(
+Future<X?> sheet<X>(BuildContext c, Widget Function(BuildContext) b, {bool tall = false, bool drag = true}) => showModalBottomSheet<X>(
     context: c,
     isScrollControlled: true,
+    enableDrag: drag,
+    showDragHandle: drag ? null : false,
     useSafeArea: true,
     builder: (c) => Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(c).bottom),

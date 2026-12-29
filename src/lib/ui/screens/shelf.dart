@@ -195,6 +195,9 @@ class _FilmPageState extends State<FilmPage> {
                 child: ListenableBuilder(
                     listenable: lib,
                     builder: (context, _) {
+                      final window = MediaQuery.sizeOf(context), across = acrossOf(context);
+                      // Edge to edge, yet never so tall on a wide screen that the buttons below are lost.
+                      final sample = math.max(3 / 2, window.width / (window.height * .6));
                       final loved = lib.prefs.lovedFilms.contains(f.id);
                       final mine = [for (final p in lib.photos) if (p.edit.stock?.base == f.id) p];
                       return CustomScrollView(slivers: [
@@ -216,7 +219,7 @@ class _FilmPageState extends State<FilmPage> {
                                 onHorizontalDragUpdate: (d) => setState(() => _spin += d.delta.dx * .012),
                                 child: Semantics(label: tr('Cuộn phim ${f.name}, vuốt để xoay'), child: SizedBox(height: 340, child: Canister(f, yaw: _spin - .2, pull: .8))))),
                         SliverToBoxAdapter(
-                            child: Padding(
+                            child: Sides(Padding(
                                 padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 22),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   Text(f.name, style: T.display),
@@ -224,15 +227,15 @@ class _FilmPageState extends State<FilmPage> {
                                   Text('${f.note} ISO ${f.iso}, hợp với ${f.family.label.toLowerCase()}.', style: T.body.copyWith(fontSize: 17)),
                                   const SizedBox(height: 18),
                                   const Text('Cách tráng', style: T.strong),
-                                ]))),
-                        SliverToBoxAdapter(child: Chips<Soak>(items: Soak.values, value: _soak, padding: const EdgeInsets.symmetric(horizontal: 20), label: (s) => s.label, onTap: (s) => setState(() => _soak = s))),
+                                ])))),
+                        SliverToBoxAdapter(child: Sides(Chips<Soak>(items: Soak.values, value: _soak, padding: const EdgeInsets.symmetric(horizontal: 20), label: (s) => s.label, onTap: (s) => setState(() => _soak = s)))),
                         if (_plate case final p?)
                           SliverToBoxAdapter(
                               child: Semantics(
                                   label: tr('Ảnh mẫu ${dipped.title}'),
-                                  child: AspectRatio(aspectRatio: 3 / 2, child: ProofView(p, Edit(film: dipped.id, crop: _middle(p.size, 3 / 2)))))),
+                                  child: AspectRatio(aspectRatio: sample, child: ProofView(p, Edit(film: dipped.id, crop: _middle(p.size, sample)))))),
                         SliverToBoxAdapter(
-                            child: Padding(
+                            child: Sides(Padding(
                                 padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 22),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   Text('${dipped.soak.note} ISO ${dipped.iso}.', style: T.body),
@@ -252,12 +255,12 @@ class _FilmPageState extends State<FilmPage> {
                                         if (p != null && p.isNotEmpty && context.mounted) await Navigator.push(context, Lift(EditorRoom(p.first.id, film: dipped.id)));
                                       },
                                       child: const Text('Tráng một tấm bằng cuộn này')),
-                                ]))),
+                                ])))),
                         if (mine.isNotEmpty) ...[
                           const SliverToBoxAdapter(child: Padding(padding: EdgeInsetsDirectional.fromSTEB(20, 8, 20, 10), child: Text('Ảnh bạn tráng bằng cuộn này', style: T.strong))),
                           SliverPadding(
                               padding: const EdgeInsets.symmetric(horizontal: 20),
-                              sliver: SliverGrid.count(crossAxisCount: 3, mainAxisSpacing: 4, crossAxisSpacing: 4, children: [for (final p in mine.take(9)) thumbOf(lib.thumb(p))])),
+                              sliver: SliverGrid.count(crossAxisCount: across, mainAxisSpacing: 4, crossAxisSpacing: 4, children: [for (final p in mine.take(across * 3)) thumbOf(lib.thumb(p))])),
                         ],
                         const SliverToBoxAdapter(child: SizedBox(height: 60)),
                       ]);
@@ -283,7 +286,7 @@ class Organise extends StatelessWidget {
               child: const Text('Đặt lại')),
           const SizedBox(width: 8),
         ]),
-        body: ListenableBuilder(
+        body: Sides(ListenableBuilder(
             listenable: lib,
             builder: (context, _) {
               final list = orderedFilms(lib.prefs), tools = orderedTools(lib.prefs);
@@ -343,7 +346,7 @@ class Organise extends StatelessWidget {
                                 trailing: ReorderableDragStartListener(index: i, child: Icon(Icons.drag_handle_rounded, color: context.soft)))))),
                 const SliverToBoxAdapter(child: SizedBox(height: 40)),
               ]);
-            }));
+            })));
   }
 }
 
@@ -406,7 +409,7 @@ class RecipeBook extends StatelessWidget {
     final lib = context.library;
     return Scaffold(
         appBar: const Bar('Sổ công thức'),
-        body: ListenableBuilder(
+        body: Sides(ListenableBuilder(
             listenable: lib,
             builder: (context, _) => lib.recipes.isEmpty
                 ? const Padding(padding: EdgeInsets.all(20), child: Text('Sổ đang trống. Lưu công thức từ màn tráng màu.', style: T.body))
@@ -420,7 +423,7 @@ class RecipeBook extends StatelessWidget {
                             trailing: RoundIcon(Icons.delete_outline_rounded, 'Xóa ${r.name}', () async {
                               if (await sure(context, 'Xóa ${r.name}?', 'Ảnh đã dùng công thức này không thay đổi.', 'Xóa')) lib.removeRecipe(r);
                             })),
-                    ])));
+                    ]))));
   }
 }
 
@@ -430,7 +433,7 @@ Future<Recipe?> pickRecipe(BuildContext c) {
     say(c, 'Sổ công thức đang trống. Lưu công thức từ màn tráng màu trước.');
     return Future.value();
   }
-  return sheet<Recipe>(c, (c) => ListView(shrinkWrap: true, children: [for (final r in lib.recipes) RecipeRow(r, onTap: () => closeRoom(c, r))]));
+  return sheet<Recipe>(c, (c) => Column(mainAxisSize: MainAxisSize.min, children: [for (final r in lib.recipes) RecipeRow(r, onTap: () => closeRoom(c, r))]));
 }
 
 /// Every film on one sheet of paper, printed from the actual picture.

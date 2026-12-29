@@ -25,11 +25,26 @@ class Cut {
   Cut without(Cut before, Cut after) {
     final a = before.toJson(), b = after.toJson(), now = Map<String, Object?>.of(toJson());
     final trimmed = '${a['s']} ${a['e']}' != '${b['s']} ${b['e']}'; // Both ends belong together, or they might cross.
+    final kept = '${now['s']} ${now['e']}' == '${b['s']} ${b['e']}';
     for (final k in {...a.keys, ...b.keys}) {
-      if (k == 's' || k == 'e' ? !trimmed : '${a[k]}' == '${b[k]}') continue;
+      // What a later step decided anew stays decided.
+      if (k == 's' || k == 'e' ? !trimmed || !kept : '${a[k]}' == '${b[k]}' || '${now[k]}' != '${b[k]}') continue;
       a[k] == null ? now.remove(k) : now[k] = a[k];
     }
-    return Cut.from(now);
+    final out = Cut.from(now);
+    String text(List<Pace> l) => '${[for (final p in l) p.toJson()]}';
+    if (text(before.paces) == text(after.paces) || text(paces) == text(after.paces)) return out;
+    // Other stretches were given their own pace since: only this step's go back to what they were.
+    bool among(Pace p, List<Pace> l) => l.any((x) => x.from == p.from && x.to == p.to && x.speed == p.speed);
+    var back = out;
+    for (final p in after.paces) {
+      if (among(p, before.paces) || !among(p, paces)) continue;
+      back = back.pace(p.from, p.to, 1);
+      for (final q in before.paces) {
+        back = back.pace(math.max(p.from, q.from), math.min(p.to, q.to), q.speed);
+      }
+    }
+    return back;
   }
 
   /// Lays [speed] over a stretch, trimming whatever it covers.

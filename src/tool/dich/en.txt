@@ -275,8 +275,8 @@ Copy layer
 Layer copied. You can paste it in another scene.
 Duplicate layer
 Delete layer
-Add scene
 Scene {}, {} seconds
+Add scene
 Tap the selected scene to change its length. Hold and drag to move it.
 Overall volume
 Sound {}
@@ -486,7 +486,9 @@ Timeline, from {} to {} seconds
 # lib/ui/screens/export.dart
 Hiện needs permission to save photos to the phone
 {} saved, {} couldn't be exported
+Saved to your photo library
 Saved to the Hiện album
+Saved {} [picture|pictures] to your photo library
 {} saved to the Hiện album
 The phone is out of space
 Couldn't save to the phone
@@ -511,6 +513,7 @@ Montage
 Join photos, video and text
 Collage
 Several photos in one frame
+One file can't be read, so nothing was imported. Leave it out and pick again.
 The phone's photo library couldn't be opened
 {} [photo|photos] placed on the light table
 {} [photo|photos] imported. {}
@@ -572,6 +575,7 @@ Add tag {}
 Printing {}%
 Take it to
 Post to {}
+Instagram opens pictures from your photo library, so a copy is saved there first.
 Choose where to post
 Other apps
 Hiện prints the photo and opens the app you pick. You post with the account you already have there. The location never goes along.
@@ -608,6 +612,7 @@ Focus on faces
 Focus and light follow the nearest person in photos. Nobody is identified, nothing is stored.
 Photos only appear once developed. {} frames per roll.
 Record location when shooting
+Hiện isn't allowed to know the location. Turn it on in your phone's Settings, then try again.
 Kept on the phone only.
 Include location when exporting
 Can be changed for each export. Posts to social networks never carry the location.
@@ -629,7 +634,8 @@ Montages and collages: mark a few photos, then choose Montage or Collage. Tap a 
 Bring photos in: tap the plus on the light table, or choose Share in another app and pick Hiện. Hold the Hiện icon on the home screen to go straight to the camera.
 Quick look: while marking photos, hold any other photo.
 Post: open the Post tab, choose photos, write a few words and tap the app you want. Instagram and Facebook don't accept words with photos, so Hiện copies them for you to paste.
-Videos take a while to export because every frame is developed. On Android, feel free to use other apps meanwhile.
+Videos take a while to export because every frame is developed.
+On Android, feel free to use other apps meanwhile.
 Your photos are yours. Hiện takes no rights to them, whether you shoot, import or post.
 When you take a photo to another app, that app's terms apply.
 The app is provided as is. Photos live in the app's private folder and are lost when the app is removed, so export the important ones to the phone.

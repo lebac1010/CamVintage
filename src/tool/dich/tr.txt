@@ -275,8 +275,8 @@ Katmanı kopyala
 Katman kopyalandı. Başka bir sahneye yapıştırabilirsiniz.
 Katmanı çoğalt
 Katmanı sil
-Sahne ekle
 Sahne {}, {} saniye
+Sahne ekle
 Süresini değiştirmek için seçili sahneye dokunun. Yerini değiştirmek için basılı tutup sürükleyin.
 Genel ses
 Ses {}
@@ -486,7 +486,9 @@ Zaman çizelgesi, başlangıç {}, bitiş {} saniye
 # lib/ui/screens/export.dart
 Hiện, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor
 {} kaydedildi, {} dışa aktarılamadı
+Fotoğraf arşivine kaydedildi
 Hiện albümüne kaydedildi
+{} fotoğraf arşive kaydedildi
 {} fotoğraf Hiện albümüne kaydedildi
 Telefonda yer kalmadı
 Telefona kaydedilemedi
@@ -511,6 +513,7 @@ Montaj
 Fotoğraf, video ve yazıyı birleştirin
 Kolaj
 Tek tuvalde birkaç fotoğraf
+Bir dosya okunamadı, bu yüzden hiçbir şey içe aktarılmadı. Onu çıkarıp yeniden seç.
 Telefonun galerisi açılamadı
 {} fotoğraf ışık masasına kondu
 {} fotoğraf içe aktarıldı. {}
@@ -572,6 +575,7 @@ Etiket ekle: {}
 Basılıyor: %{}
 Şuraya götür
 Yayınla: {}
+Instagram fotoğrafları arşivden açar, bu yüzden önce oraya bir kopya kaydedilir.
 Nerede yayınlanacağını seçin
 Diğer uygulamalar
 Hiện fotoğrafı basar ve seçtiğiniz uygulamayı açar. Orada zaten var olan hesabınızla yayınlarsınız. Konum asla birlikte gitmez.
@@ -608,6 +612,7 @@ Yüzlere odaklan
 Fotoğraf çekerken odak ve ışık en yakındaki kişiyi izler. Kimse tanımlanmaz, hiçbir şey saklanmaz.
 Fotoğraflar ancak banyodan sonra görünür. Her makarada {} poz var.
 Çekerken konumu kaydet
+Hiện’in konumu bilmesine izin verilmedi. Telefonun Ayarlar bölümünden izin verip yeniden dene.
 Yalnızca telefonda saklanır.
 Dışa aktarırken konumu ekle
 Her dışa aktarmada değiştirilebilir. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
@@ -629,7 +634,8 @@ Montaj ve kolaj: birkaç fotoğraf işaretleyin, sonra Montaj veya Kolaj seçin.
 Fotoğraf getirme: ışık masasındaki artı işaretine dokunun ya da başka bir uygulamada Paylaş deyip Hiện uygulamasını seçin. Doğrudan kameraya geçmek için ana ekrandaki Hiện simgesini basılı tutun.
 Hızlı bakış: fotoğraf işaretlerken başka bir fotoğrafı basılı tutun.
 Yayınlama: Yayınla sekmesini açın, fotoğrafları seçin, birkaç söz yazın ve istediğiniz uygulamaya dokunun. Instagram ve Facebook fotoğrafla birlikte yazı kabul etmez, bu yüzden Hiện yapıştırmanız için yazıyı kopyalar.
-Videoların dışa aktarılması uzun sürer çünkü her kare banyo edilir. Android telefonlarda bu sırada başka uygulamaları kullanabilirsiniz.
+Videoların dışa aktarılması uzun sürer çünkü her kare banyo edilir.
+Android telefonlarda bu sırada başka uygulamaları kullanabilirsiniz.
 Fotoğraflarınız sizindir. İster çekin, ister içe aktarın, ister yayınlayın, Hiện onlar üzerinde hiçbir hak almaz.
 Bir fotoğrafı başka bir uygulamaya götürdüğünüzde o uygulamanın koşulları geçerli olur.
 Uygulama olduğu gibi sunulur. Fotoğraflar uygulamanın özel klasöründe durur ve uygulama kaldırılınca silinir, bu yüzden önemli olanları telefona aktarın.

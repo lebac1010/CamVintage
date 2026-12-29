@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart' show DeviceOrientation;
 import 'package:sensors_plus/sensors_plus.dart';
 
+import '../../data/lens.dart';
 import '../../domain/film.dart';
 import '../../engine/lab.dart';
 import '../theme.dart';
@@ -19,6 +20,7 @@ class Tilt extends ValueNotifier<Offset> {
   static final I = Tilt._();
   StreamSubscription<AccelerometerEvent>? _sub;
   Offset? _rest;
+  int _lay = 0;
 
   /// How the phone is held, though the screen itself never turns. Lying flat, it keeps the last answer.
   DeviceOrientation side = DeviceOrientation.portraitUp;
@@ -28,7 +30,10 @@ class Tilt extends ValueNotifier<Offset> {
     try {
       _sub = accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval).listen((e) {
         side = heldAs(e.x, e.y) ?? side;
-        final raw = Offset(-e.x / 9.8, e.y / 9.8);
+        final lie = Lens.screen.value?.index ?? 0;
+        if (lie != _lay) _rest = null; // The screen turned: this is the new way of holding it.
+        _lay = lie;
+        final up = onScreen(Offset(e.x, e.y), lie), raw = Offset(-up.dx / 9.8, up.dy / 9.8);
         _rest = _rest == null ? raw : Offset.lerp(_rest, raw, .004);
         final d = raw - _rest!;
         final next = Offset.lerp(value, Offset(d.dx.clamp(-.6, .6), d.dy.clamp(-.6, .6)), .12)!;
@@ -44,6 +49,22 @@ class Tilt extends ValueNotifier<Offset> {
     _sub = null;
     _rest = null;
   }
+}
+
+/// What the sensor feels in the axes of the phone, told in those of a screen that lies [quarters] to the left.
+Offset onScreen(Offset v, int quarters) {
+  for (var i = 0; i < quarters; i++) {
+    v = Offset(-v.dy, v.dx);
+  }
+  return v;
+}
+
+/// Where a mark on the finder, in fractions of it, goes when the screen turns [quarters] further.
+Offset? markAfter(Offset? p, int quarters) {
+  for (var i = 0; p != null && i < quarters; i++) {
+    p = Offset(p.dy, 1 - p.dx);
+  }
+  return p;
 }
 
 DeviceOrientation? heldAs(double x, double y) {
@@ -258,6 +279,7 @@ class _FilmRackState extends State<FilmRack> {
   late PageController _c;
   int _at(String? id) => math.max(0, widget.films.indexWhere((f) => f?.id == id));
   int _target = -1;
+  bool _quiet = false;
 
   @override
   void initState() {
@@ -271,7 +293,10 @@ class _FilmRackState extends State<FilmRack> {
     final i = _at(widget.selected);
     if (_c.hasClients && _target != i && (_c.page! - i).abs() > .6 && !_c.position.isScrollingNotifier.value) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_c.hasClients) _c.jumpToPage(i);
+        if (!_c.hasClients) return;
+        _quiet = true; // Nobody chose this one by hand.
+        _c.jumpToPage(i);
+        _quiet = false;
       });
     }
     _target = -1;
@@ -291,12 +316,14 @@ class _FilmRackState extends State<FilmRack> {
           controller: _c,
           itemCount: widget.films.length,
           onPageChanged: (i) {
+            if (_quiet) return;
             Feel.tick();
             _target = i;
             widget.onSelect(widget.films[i]);
           },
           itemBuilder: (context, i) {
             final f = widget.films[i];
+            void tap(double a) => a < .5 ? widget.onTapSelected?.call() : _c.animateToPage(i, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
             return AnimatedBuilder(
                 animation: _c,
                 builder: (context, _) {
@@ -310,8 +337,9 @@ class _FilmRackState extends State<FilmRack> {
                       selected: a < .5,
                       label: tr(f == null ? 'Không phim' : 'Phim ${f.name}, ISO ${f.iso}. ${f.note}'),
                       excludeSemantics: true,
+                      onTap: () => tap(a),
                       child: GestureDetector(
-                          onTap: () => a < .5 ? widget.onTapSelected?.call() : _c.animateToPage(i, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic),
+                          onTap: () => tap(a),
                           child: Transform(
                               alignment: Alignment.center,
                               transform: Matrix4.identity()
@@ -618,6 +646,17 @@ void quickLook(BuildContext c, double aspect, Widget child) {
               child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: GestureDetector(onTap: () => closeRoom(c), behavior: HitTestBehavior.opaque, child: AspectRatio(aspectRatio: aspect, child: IgnorePointer(child: child)))))));
+}
+
+/// Pictures in a row: three on a phone, more on an opened one or a tablet.
+int acrossOf(BuildContext c) => switch (MediaQuery.sizeOf(c).width) { < 600 => 3, < 800 => 4, _ => 5 };
+
+/// Keeps what scrolls out from under the clock and battery of phones that show them at the side.
+class Sides extends StatelessWidget {
+  const Sides(this.child, {super.key});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => SafeArea(top: false, bottom: false, child: child);
 }
 
 class Bar extends StatelessWidget implements PreferredSizeWidget {

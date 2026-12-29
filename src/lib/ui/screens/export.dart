@@ -14,7 +14,7 @@ import '../theme.dart';
 import '../widgets/parts.dart';
 import '../words.dart';
 
-Future<void> exportSheet(BuildContext c, List<Photo> photos) => sheet(c, (_) => _Export(photos, c));
+Future<void> exportSheet(BuildContext c, List<Photo> photos) => sheet(c, drag: false, (_) => Padding(padding: const EdgeInsets.only(top: 22), child: _Export(photos, c))); // A sheet pulled down by accident would end a long export.
 
 class _Export extends StatefulWidget {
   const _Export(this.photos, this.host);
@@ -58,7 +58,9 @@ class _ExportState extends State<_Export> {
     Object? trouble;
     await WakelockPlus.enable().catchError((_) {});
     try {
-      if (!share && !await Gal.hasAccess(toAlbum: true) && !await Gal.requestAccess(toAlbum: true)) throw const Unsupported('Hiện cần quyền lưu ảnh vào máy');
+      // On iOS an album would need the whole photo library, and could not be made with only a part of it shared.
+      final album = Platform.isIOS ? null : 'Hiện';
+      if (!share && !await Gal.hasAccess(toAlbum: album != null) && !await Gal.requestAccess(toAlbum: album != null)) throw const Unsupported('Hiện cần quyền lưu ảnh vào máy');
       Future<void> all() async {
         for (_at = 0; _at < widget.photos.length; _at++) {
           final p = widget.photos[_at];
@@ -73,7 +75,7 @@ class _ExportState extends State<_Export> {
               files.add(XFile(f.path, mimeType: p.moves ? 'video/mp4' : 'image/jpeg'));
             } else {
               try {
-                p.moves ? await Gal.putVideo(f.path, album: 'Hiện') : await Gal.putImage(f.path, album: 'Hiện');
+                p.moves ? await Gal.putVideo(f.path, album: album) : await Gal.putImage(f.path, album: album);
               } finally {
                 await f.delete().catchError((_) => f);
               }
@@ -103,7 +105,7 @@ class _ExportState extends State<_Export> {
         lent = true;
         await SharePlus.instance.share(ShareParams(files: files, sharePositionOrigin: spot));
       } else if (host.mounted) {
-        say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? 'Đã lưu vào album Hiện' : 'Đã lưu $ok tấm vào album Hiện'));
+        say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? (Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album Hiện') : (Platform.isIOS ? 'Đã lưu $ok tấm vào thư viện ảnh' : 'Đã lưu $ok tấm vào album Hiện')));
         countExport(host);
       }
     } on GalException catch (e) {

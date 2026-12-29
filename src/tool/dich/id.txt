@@ -275,8 +275,8 @@ Salin lapisan
 Lapisan disalin. Bisa ditempel di adegan lain.
 Duplikat lapisan
 Hapus lapisan
-Tambah adegan
 Adegan {}, {} detik
+Tambah adegan
 Ketuk adegan terpilih untuk mengubah durasinya. Tahan dan seret untuk memindahkannya.
 Volume keseluruhan
 Suara {}
@@ -486,7 +486,9 @@ Lini masa, dari {} sampai {} detik
 # lib/ui/screens/export.dart
 Hiện perlu izin untuk menyimpan foto ke ponsel
 {} disimpan, {} gagal diekspor
+Tersimpan di galeri foto
 Disimpan ke album Hiện
+{} foto tersimpan di galeri foto
 {} foto disimpan ke album Hiện
 Ruang ponsel sudah habis
 Tidak bisa disimpan ke ponsel
@@ -511,6 +513,7 @@ Montase
 Gabungkan foto, video, dan teks
 Kolase
 Beberapa foto dalam satu bingkai
+Ada file yang tidak terbaca, jadi tidak ada yang diimpor. Keluarkan file itu lalu pilih lagi.
 Galeri foto ponsel tidak bisa dibuka
 {} foto ditaruh di meja cahaya
 {} foto diimpor. {}
@@ -572,6 +575,7 @@ Tambah tagar #{}
 Mencetak {}%
 Bawa ke
 Unggah ke {}
+Instagram membuka foto dari galeri, jadi satu salinan disimpan di sana lebih dulu.
 Pilih tempat mengunggah
 Aplikasi lain
 Hiện mencetak foto, lalu membuka aplikasi pilihanmu. Kamu mengunggah dengan akun yang sudah ada di sana. Lokasi tidak ikut terkirim.
@@ -608,6 +612,7 @@ Fokus pada wajah
 Fokus dan cahaya mengikuti orang terdekat saat memotret. Tidak ada yang dikenali, tidak ada yang disimpan.
 Foto baru terlihat setelah dicuci. {} jepretan per rol.
 Catat lokasi saat memotret
+Hiện belum diizinkan mengetahui lokasi. Aktifkan izinnya di Pengaturan ponsel, lalu coba lagi.
 Hanya disimpan di ponsel.
 Sertakan lokasi saat ekspor
 Bisa diubah di setiap ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
@@ -629,7 +634,8 @@ Montase dan kolase: tandai beberapa foto, lalu pilih Montase atau Kolase. Ketuk 
 Membawa foto masuk: ketuk tanda plus di meja cahaya, atau pilih Bagikan di aplikasi lain, lalu pilih Hiện. Tahan ikon Hiện di layar utama untuk langsung membuka kamera.
 Lihat cepat: saat menandai foto, tahan foto yang lain.
 Mengunggah: buka tab Unggah, pilih foto, tulis beberapa kata, lalu ketuk aplikasi yang kamu mau. Instagram dan Facebook tidak menerima teks bersama foto, jadi Hiện menyalinkannya untuk kamu tempel.
-Ekspor video butuh waktu karena setiap bingkai harus dicuci. Di Android, silakan pakai aplikasi lain sambil menunggu.
+Ekspor video butuh waktu karena setiap bingkai harus dicuci.
+Di Android, silakan pakai aplikasi lain sambil menunggu.
 Fotomu milikmu. Hiện tidak mengambil hak apa pun atas foto itu, baik kamu memotret, mengimpor, maupun mengunggahnya.
 Saat kamu membawa foto ke aplikasi lain, ketentuan aplikasi itu yang berlaku.
 Aplikasi ini disediakan apa adanya. Foto berada di folder pribadi aplikasi dan hilang saat aplikasi dihapus, jadi eksporlah foto yang penting ke ponsel.

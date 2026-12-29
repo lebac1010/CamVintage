@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 
 import '../data/phone.dart';
 import '../domain/board.dart';
@@ -202,6 +203,7 @@ class Projector {
     final want = {for (final x in [s, ?keep, ?next]) for (final l in x.layers) if (l.media != null) l.id};
     for (final id in _strips.keys.where((k) => !want.contains(k)).toList()) {
       unawaited(_strips.remove(id)!.close());
+      _shaders.remove(id)?.dispose(); // It holds on to the picture it drew last.
     }
     await Future.wait([
       for (final l in s.layers)
@@ -392,10 +394,15 @@ abstract final class Mixer {
     final got = <(Cut, double, double, double, String)>[];
     for (var i = 0; i < cues.length; i++) {
       final q = cues[i], f = '${dir.path}/cue_$i.pcm';
-      try {
-        if (await Codecs.I.pcm(q.path, f, q.clip.start, q.clip.end) > 0) got.add((q.clip, q.at, q.until, q.volume, f));
-      } on PlatformException catch (e) {
-        debugPrint('sound of ${q.path}: ${e.message}'); // A kind of sound this phone cannot read: the picture still comes out.
+      for (var go = 0; go < 2; go++) {
+        try {
+          if (Platform.isIOS) await Phone.front();
+          if (await Codecs.I.pcm(q.path, f, q.clip.start, q.clip.end) > 0) got.add((q.clip, q.at, q.until, q.volume, f));
+          break;
+        } on PlatformException catch (e) {
+          // Taken away for a moment, or a kind of sound this phone cannot read: then the picture still comes out.
+          debugPrint('sound of ${q.path}: ${e.message}');
+        }
       }
     }
     if (got.isEmpty) return null;
@@ -458,21 +465,36 @@ class Cutter {
 
   /// Renders [b] to an mp4. Returns null when cancelled.
   /// Android may take a codec away half way, for a call or a game; a film that was already being written is begun once more.
+  /// iOS takes everything away from an app that is left, however often that happens: there each return begins it again.
   Future<File?> run(Board b, String Function(String) pathOf, File out, {int side = 1280, int fps = 30, void Function(double)? onProgress}) async {
-    var begun = false;
+    var begun = false, again = false;
     Future<File?> once() => _run(b, pathOf, out, side: side, fps: fps, onProgress: (v) {
           begun = true;
           onProgress?.call(v);
         });
+    final life = Platform.isIOS ? AppLifecycleListener(onHide: () => _leaves++) : null;
     try {
-      return await once();
-    } on PlatformException catch (e) {
-      if (!begun) rethrow;
-      if (_stop) return null;
-      debugPrint('film begun again: ${e.message}');
-      return await once();
+      while (true) {
+        if (Platform.isIOS) await Phone.front();
+        final leaves = _leaves;
+        try {
+          return await once();
+        } catch (e) {
+          if (_stop) return null;
+          if (_leaves == leaves) {
+            if (e is! PlatformException || !begun || again) rethrow;
+            again = true;
+          }
+          debugPrint('film begun again: $e');
+        }
+      }
+    } finally {
+      life?.dispose();
     }
   }
+
+  /// How often the app was left while it worked. Counted on iOS only.
+  int _leaves = 0;
 
   Future<File?> _run(Board b, String Function(String) pathOf, File out, {required int side, required int fps, required void Function(double) onProgress}) async {
     final dir = await Directory.systemTemp.createTemp('hien_cut');
@@ -509,7 +531,7 @@ class Cutter {
       for (var i = 0; i <= last; i++) {
         if (_stop) return null;
         if (Platform.isIOS) await Phone.front(); // iOS takes the graphics chip away from apps behind.
-        final t = i / fps, k = b.at(t).$1;
+        final t = i / fps, k = b.at(t).$1, leaves = _leaves;
         await ahead;
         final r = ui.PictureRecorder();
         pj.paint(Canvas(r), size, b.scenes[k], time: t, ratio: b.ratio);
@@ -520,6 +542,12 @@ class Cutter {
         p.dispose();
         final px = await im.toByteData(format: ui.ImageByteFormat.rawRgba);
         im.dispose();
+        if (_leaves != leaves) {
+          // Left while this frame was being drawn: it may have come out empty.
+          await ahead.catchError((_) {});
+          ahead = load(i--);
+          continue;
+        }
         await sent;
         sent = Codecs.I.push(enc!, px!.buffer.asUint8List())..ignore(); // Awaited, errors and all, one frame later.
         onProgress((i + 1) / (last + 1));

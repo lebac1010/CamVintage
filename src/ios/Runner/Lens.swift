@@ -5,7 +5,7 @@ import Flutter
 final class Lens {
   func handle(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) {
     let a = call.arguments as? [String: Any] ?? [:]
-    guard ["range", "manual", "faces"].contains(call.method) else { return result(FlutterMethodNotImplemented) }
+    guard ["range", "manual", "faces", "aim"].contains(call.method) else { return result(FlutterMethodNotImplemented) }
     guard let id = a["id"] as? String, let d = AVCaptureDevice(uniqueID: id) else { return result(nil) }
     switch call.method {
     case "range":
@@ -14,6 +14,28 @@ final class Lens {
       result([Int(f.minISO.rounded(.up)), Int(f.maxISO), ns(f.minExposureDuration), ns(f.maxExposureDuration)])
     case "manual":
       set(d) { self.expose(d, a["iso"] as? Int, a["ns"] as? Int) }
+      result(nil)
+    case "aim":
+      guard let x = a["x"] as? Double, let y = a["y"] as? Double else { return result(nil) }
+      let locked = a["locked"] as? Bool ?? false
+      // Given for a phone held upright; the sensor lies turned against that, most by a quarter, and the front one looks in a mirror.
+      var turn: CGFloat = 90
+      if #available(iOS 27.0, *) { turn = AVCaptureDevice.RotationCoordinator(device: d, previewLayer: nil).videoRotationAngleRelative(toDeviceOrientation: .portrait) }
+      var p = CGPoint(x: d.position == .front ? 1 - x : x, y: y)
+      for _ in 0..<(Int(turn.rounded()) / 90) { p = CGPoint(x: p.y, y: 1 - p.x) }
+      set(d) {
+        if a["focus"] as? Bool ?? false, d.isFocusPointOfInterestSupported {
+          d.focusPointOfInterest = p
+          let mode: AVCaptureDevice.FocusMode = locked ? .autoFocus : .continuousAutoFocus
+          if d.isFocusModeSupported(mode) { d.focusMode = mode }
+        }
+        if a["meter"] as? Bool ?? false, d.isExposurePointOfInterestSupported {
+          d.exposurePointOfInterest = p
+          let mode: AVCaptureDevice.ExposureMode = locked ? .autoExpose : .continuousAutoExposure
+          // Set by hand, the exposure stays as it is.
+          if d.exposureMode != .custom, d.isExposureModeSupported(mode) { d.exposureMode = mode }
+        }
+      }
       result(nil)
     default:
       // The phone finds and follows faces by itself; it only needs to be told whether it may.

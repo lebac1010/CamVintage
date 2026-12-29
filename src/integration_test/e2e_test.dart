@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:camera/camera.dart' show availableCameras;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +27,8 @@ import 'package:hien/ui/words.dart' show Words, tr;
 import 'package:integration_test/integration_test.dart';
 
 /// Runs on a phone or emulator for real. Files come from `adb push`; see tool/e2e.sh.
-const box = '/data/user/0/app.hienlab.hien/files/e2e';
+/// On an iPhone simulator the folder is one on the Mac; see tool/e2e_ios.sh.
+const box = String.fromEnvironment('BOX', defaultValue: '/data/user/0/app.hienlab.hien/files/e2e');
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
@@ -79,6 +81,8 @@ void main() {
   void step(String s) => debugPrint('E2E-STEP $s');
 
   testWidgets('the whole app, on a real device', (t) async {
+    // iOS may switch accessibility on half way, and the framework's own handle would count as left behind by the test.
+    t.platformDispatcher.semanticsEnabledTestValue = false;
     app.main();
     await until(t, () => find.byType(app.Hub).evaluate().isNotEmpty, 'the app');
     lib = hub(t).library;
@@ -132,6 +136,7 @@ void main() {
       await home(t);
     }
 
+    if (Platform.isAndroid) {
     step('faces');
     const lens = MethodChannel('hien/lens');
     Future<List<double>> faces(String f) async => ((await lens.invokeMethod<List<Object?>>('spot', {'file': '$box/$f'})) ?? const []).cast<double>();
@@ -145,7 +150,12 @@ void main() {
       expect(face[1], inInclusiveRange(.2, .75));
     }
     expect(await faces('photo3.jpg'), isEmpty, reason: 'a castle has no face');
+    }
 
+    // A simulator of an iPhone has no camera at all.
+    final eyes = (await availableCameras()).isNotEmpty;
+    Photo? shotVideo;
+    if (eyes) {
     step('camera');
     await tap(t, 'Mở máy ảnh');
     await until(t, () => find.bySemanticsLabel(tr('Chụp')).evaluate().isNotEmpty, 'the camera', 20);
@@ -171,7 +181,7 @@ void main() {
       expect(t.widget<Ring>(find.byType(Ring)).value, isNot(0), reason: '$d must stay where the finger left it');
     }
     await shot(t, '06b_dials');
-    final shotVideo = lib.photos.first;
+    shotVideo = lib.photos.first;
     expect(shotVideo.seconds, greaterThan(1.5));
     // The emulator's front lens allows manual exposure, its back lens does not.
     await tap(t, 'Đổi máy trước, sau');
@@ -202,6 +212,13 @@ void main() {
     await until(t, () => lib.photos.length == takes + 1, 'the kept take', 30);
     await home(t);
     await shot(t, '07_home_after_camera');
+    } else {
+      step('no camera');
+      await tap(t, 'Mở máy ảnh');
+      await until(t, () => find.text(tr('Thử lại')).evaluate().isNotEmpty, 'the apology', 20);
+      await shot(t, '04_camera_none');
+      await home(t);
+    }
 
     step('photo editor');
     final photo = lib.photos.firstWhere((p) => p.edit.film == 'xoai');
@@ -233,7 +250,7 @@ void main() {
     await tap(t, 'Xuất hoặc chia sẻ');
     await shot(t, '11c_export');
     await tap(t, find.text(tr('Lưu vào máy')));
-    await until(t, () => find.text(tr('Đã lưu vào album Hiện')).evaluate().isNotEmpty, 'the saved copy', 40);
+    await until(t, () => find.text(tr(Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album Hiện')).evaluate().isNotEmpty, 'the saved copy', 40);
     await shot(t, '11d_saved');
     await home(t);
 
@@ -302,15 +319,16 @@ void main() {
     await tap(t, 'Đăng');
     await shot(t, '16_post_tab');
     final week = Prompt.weekOf(DateTime.now());
-    await go(t, PublishRoom([lib.byId(photo.id)!, shotVideo], week: week));
+    await go(t, PublishRoom([lib.byId(photo.id)!, ?shotVideo], week: week));
     await t.enterText(find.byType(TextField).first, 'Tấm đầu tiên từ máy thật');
+    await shot(t, '16b_typing');
     await tap(t, 'Thêm thẻ #hien');
     FocusManager.instance.primaryFocus?.unfocus();
     await wait(t, 900);
     await shot(t, '17_publish');
     expect(await Phone.send('app.khong.co', ['$box/photo1.jpg'], 'image/jpeg', ''), isFalse);
     await home(t);
-    lib.sent([photo.id, shotVideo.id], week: week);
+    lib.sent([photo.id, ?shotVideo?.id], week: week);
     await shot(t, '18_sent');
     await tap(t, 'Kệ phim');
     await shot(t, '19_shelf');

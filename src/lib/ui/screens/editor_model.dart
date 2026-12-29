@@ -137,6 +137,7 @@ class EditorModel extends ChangeNotifier {
       _remask();
     }
     if (clipChanged) {
+      pause(); // The sound has to be mixed anew.
       sound.spoil();
       t = t.clamp(0, clip!.duration);
       _show();
@@ -169,8 +170,42 @@ class EditorModel extends ChangeNotifier {
   /// Removes one step from the middle and keeps what came after it.
   void drop(int i) {
     if (i < 1 || i > _at) return;
+    final (e, c) = _dropped(i);
+    commit('Bỏ bước: ${_steps[i].label.replaceFirst('~', '')}', e, c);
+  }
+
+  (Edit, Cut?) _dropped(int i) {
     final a = _steps[i - 1], b = _steps[i];
-    commit('Bỏ bước: ${b.label.replaceFirst('~', '')}', edit.without(a.edit, b.edit), identical(a.clip, b.clip) ? null : clip!.without(a.clip!, b.clip!));
+    return (edit.without(a.edit, b.edit, caption: _follow(i)), identical(a.clip, b.clip) ? null : clip!.without(a.clip!, b.clip!));
+  }
+
+  /// Where the words added by step [i] stand now, or -1.
+  int _follow(int i) {
+    var l = _steps[i].edit.captions;
+    if (l.length != _steps[i - 1].edit.captions.length + 1) return -1;
+    var at = l.length - 1;
+    String text(Caption c) => jsonEncode(c.toJson());
+    for (final s in _steps.getRange(i + 1, _at + 1)) {
+      final next = s.edit.captions, same = text(l[at]);
+      if (at >= next.length || text(next[at]) != same) {
+        final moved = next.indexWhere((c) => text(c) == same);
+        if (moved >= 0) {
+          at = moved;
+        } else if (next.length != l.length) {
+          return -1; // Taken away since.
+        }
+      }
+      l = next;
+    }
+    return at;
+  }
+
+  /// A retouch cannot be taken out from under a later one that was painted on top of it.
+  /// Nor is there anything to take out of a step that later ones have undone.
+  bool droppable(int i) {
+    if (_steps[i].edit.healed != _steps[i - 1].edit.healed && _steps[i].edit.healed != edit.healed) return false;
+    final (e, c) = _dropped(i);
+    return jsonEncode(e.toJson()) != jsonEncode(edit.toJson()) || (c != null && jsonEncode(c.toJson()) != jsonEncode(clip!.toJson()));
   }
 
   void hold(bool on) {

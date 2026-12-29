@@ -219,7 +219,7 @@ class Edit {
       if (strength != d.strength) 'str': strength,
       if (character != 0) 'chr': character,
       if (warmth != 0) 'wrm': warmth,
-      if (values.isNotEmpty) 'val': {for (final e in values.entries) e.key.name: e.value},
+      if (values.isNotEmpty) 'val': {for (final t in Tool.values) t.name: ?values[t]},
       if (shadowHue != d.shadowHue) 'shh': shadowHue,
       if (highlightHue != d.highlightHue) 'hih': highlightHue,
       if (hsl.isNotEmpty) 'hsl': {for (final e in hsl.entries) '${e.key}': e.value},
@@ -287,12 +287,42 @@ class Edit {
     return Offset((u + .5).clamp(.001, .999), (t + .5).clamp(.001, .999));
   }
 
+  /// A quarter turn clockwise of what is seen: the mirror and the leaning come after the turn, so they change with it.
+  Edit turned() => copy(turns: (turns + (flip ? 3 : 1)) % 4, crop: Rect.fromLTWH(1 - crop.bottom, crop.left, crop.height, crop.width)).set(Tool.skewX, 0.0 - v(Tool.skewY)).set(Tool.skewY, v(Tool.skewX));
+
+  /// What is seen, in a mirror.
+  Edit mirrored() => copy(flip: !flip, crop: Rect.fromLTWH(1 - crop.right, crop.top, crop.width, crop.height)).set(Tool.straighten, 0.0 - v(Tool.straighten)).set(Tool.skewX, 0.0 - v(Tool.skewX));
+
   static const straightenMax = math.pi / 7.2; // 25 degrees
 }
 
 extension Undoing on Edit {
-  /// Takes back what one past step changed, leaving everything done since.
-  Edit without(Edit before, Edit after) {
+  Edit _lay((bool, int) way) {
+    var e = way.$1 ? mirrored() : this;
+    for (var i = 0; i < way.$2; i++) {
+      e = e.turned();
+    }
+    return e;
+  }
+
+  /// The mirroring and quarter turns that lead from the way this lies to the way [to] does.
+  (bool, int) _way(Edit to) {
+    for (final m in const [false, true]) {
+      for (var k = 0; k < 4; k++) {
+        final e = _lay((m, k));
+        if (e.flip == to.flip && e.turns % 4 == to.turns % 4) return (m, k);
+      }
+    }
+    return (false, 0);
+  }
+
+  /// Takes back what one past step changed, leaving everything done since. [caption] is where the words that the step
+  /// added stand by now, when they were changed after it.
+  Edit without(Edit before, Edit after, {int caption = -1}) {
+    if ((before.flip != after.flip || before.turns != after.turns) && '${before._lay(before._way(after)).toJson()}' == '${after.toJson()}') {
+      // The step only turned or mirrored. What came later is laid over the picture as it was before.
+      return _lay(_way(before._lay(after._way(this))));
+    }
     final a = before.toJson(), b = after.toJson(), now = Map<String, Object?>.of(toJson());
     bool same(Object? x, Object? y) => '$x' == '$y';
     for (final k in {...a.keys, ...b.keys}) {
@@ -300,14 +330,39 @@ extension Undoing on Edit {
       if (k == 'val' || k == 'hsl') {
         final x = (a[k] as Map?) ?? const {}, y = (b[k] as Map?) ?? const {}, z = Map<String, Object?>.from((now[k] as Map?) ?? const {});
         for (final t in {...x.keys, ...y.keys}) {
-          if (same(x[t], y[t])) continue;
+          if (same(x[t], y[t]) || !same(z[t], y[t])) continue;
           x[t] == null ? z.remove(t) : z[t as String] = x[t];
         }
         now[k] = z;
-      } else {
+      } else if (k == 'cap' || k == 'brush') {
+        now[k] = _apart((a[k] as List?) ?? const [], (b[k] as List?) ?? const [], (now[k] as List?) ?? const [], k == 'cap' ? caption : -1);
+      } else if (same(now[k], b[k])) { // Otherwise a later step decided about it.
         a[k] == null ? now.remove(k) : now[k] = a[k];
       }
     }
     return Edit.from(now);
+  }
+
+  /// [now] without what a step did that turned [a] into [b]; strokes and captions of other steps stay.
+  static List<Object?> _apart(List<Object?> a, List<Object?> b, List<Object?> now, int since) {
+    List<Object?> less(List<Object?> x, List<Object?> y) {
+      final left = [for (final v in y) '$v'];
+      return [for (final v in x) if (!left.remove('$v')) v];
+    }
+
+    final came = less(b, a), went = less(a, b), out = [...now];
+    if (came.isEmpty) {
+      // It only took away. Whatever has come back since stays single.
+      final lack = [for (final v in less(a, now)) '$v'];
+      return [for (final v in went) if (lack.remove('$v')) v, ...out];
+    }
+    for (final (i, c) in came.indexed) {
+      var at = out.indexWhere((x) => '$x' == '$c');
+      if (at < 0 && went.isEmpty) at = since;
+      if (at < 0 || at >= out.length) continue;
+      out.removeAt(at);
+      if (i < went.length) out.insert(at, went[i]);
+    }
+    return out;
   }
 }

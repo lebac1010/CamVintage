@@ -19,6 +19,12 @@ import UIKit
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
+  /// Large screens, like that of an opened iPhone Duo, turn with the phone and are filled whichever way they are held.
+  /// On the others the app is built to stand upright.
+  override func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+    Screen.turns(window?.windowScene) ? .all : .portrait
+  }
+
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "HienNative") else { return }
@@ -31,9 +37,32 @@ import UIKit
     FlutterMethodChannel(name: "hien/reel", binaryMessenger: messenger).setMethodCallHandler(reel.handle)
     let channel = FlutterMethodChannel(name: "hien/phone", binaryMessenger: messenger)
     channel.setMethodCallHandler(phone.handle)
+    let screen = FlutterMethodChannel(name: "hien/screen", binaryMessenger: messenger)
+    screen.setMethodCallHandler { _, result in result(Screen.side) }
+    Screen.told = { screen.invokeMethod("side", arguments: Screen.side) }
     Arrivals.shared.told = { channel.invokeMethod("arrived", arguments: nil) }
     self.reel = reel
     self.phone = phone
+  }
+}
+
+enum Screen {
+  static var told: (() -> Void)?
+
+  static func turns(_ s: UIWindowScene?) -> Bool {
+    guard let b = s?.screen.bounds else { return false }
+    return min(b.width, b.height) >= 600
+  }
+
+  /// Which way the picture on the screen stands, counted like Flutter's DeviceOrientation. Nothing where it never turns.
+  static var side: Int? {
+    guard let s = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first, turns(s) else { return nil }
+    switch s.interfaceOrientation {
+    case .landscapeRight: return 1  // The phone itself is turned to the left then.
+    case .portraitUpsideDown: return 2
+    case .landscapeLeft: return 3
+    default: return 0
+    }
   }
 }
 
@@ -45,7 +74,7 @@ struct Trouble: LocalizedError {
 
 /// Frames and sound in, frames and sound out. All picture work happens in Dart.
 final class Reel {
-  private let pool = DispatchQueue(label: "hien.reel", qos: .userInitiated, attributes: .concurrent)
+  private let pool = DispatchQueue(label: "hien.reel", qos: .userInitiated, attributes: .concurrent, autoreleaseFrequency: .workItem)
   private let lock = NSLock()
   private var decoders: [Int: Decoder] = [:]
   private var encoders: [Int: Encoder] = [:]
@@ -505,7 +534,15 @@ final class Phone: NSObject, CLLocationManagerDelegate {
 
   private func icon() -> Data? {
     let c = UIImage.SymbolConfiguration(pointSize: 64, weight: .regular)
-    return UIImage(systemName: "camera.circle.fill", withConfiguration: c)?.withTintColor(.white, renderingMode: .alwaysOriginal).pngData()
+    guard let mark = UIImage(systemName: "camera", withConfiguration: c)?.withTintColor(.white, renderingMode: .alwaysOriginal) else { return nil }
+    // On a tile of its own, so it shows on light and dark pages.
+    let r = CGRect(x: 0, y: 0, width: 108, height: 108), k = min(1, 68 / max(mark.size.width, mark.size.height))
+    let size = CGSize(width: mark.size.width * k, height: mark.size.height * k)
+    return UIGraphicsImageRenderer(size: r.size).pngData { _ in
+      UIColor(red: 0.84, green: 0.16, blue: 0.46, alpha: 1).setFill()
+      UIBezierPath(roundedRect: r, cornerRadius: 26).fill()
+      mark.draw(in: CGRect(x: r.midX - size.width / 2, y: r.midY - size.height / 2, width: size.width, height: size.height))
+    }
   }
 
   /// Instagram opens a picture from the photo library, so the print goes there first.
@@ -550,22 +587,26 @@ final class Phone: NSObject, CLLocationManagerDelegate {
 /// Why the app was opened: an icon shortcut, or a picture from another app.
 final class Arrivals {
   static let shared = Arrivals()
-  private var waiting: [String: Any]?
+  private var waiting = [[String: Any]]()
   var told: (() -> Void)?
 
+  /// One reason at a time; when there are more, Dart is told to come back.
   func take() -> [String: Any]? {
-    defer { waiting = nil }
-    return waiting
+    guard !waiting.isEmpty else { return nil }
+    let first = waiting.removeFirst()
+    if !waiting.isEmpty { DispatchQueue.main.async { self.told?() } }
+    return first
   }
 
   func put(_ m: [String: Any]) {
     // Two shares before anyone looked: the second joins the first.
-    if var w = waiting, let old = w["files"] as? [String], let new = m["files"] as? [String] {
-      w["files"] = old + new
-      w["sent"] = (w["sent"] as? Int ?? old.count) + (m["sent"] as? Int ?? new.count)
-      waiting = w
+    if let new = m["files"] as? [String], let i = waiting.firstIndex(where: { $0["files"] != nil }), let old = waiting[i]["files"] as? [String] {
+      waiting[i]["files"] = old + new
+      waiting[i]["sent"] = (waiting[i]["sent"] as? Int ?? old.count) + (m["sent"] as? Int ?? new.count)
     } else {
-      waiting = m
+      // Of several places to go, only the last one asked for counts.
+      if m["files"] == nil { waiting.removeAll { $0["files"] == nil } }
+      waiting.append(m)
     }
     told?()
   }
@@ -576,9 +617,14 @@ final class Arrivals {
   /// so an app that is closed halfway finds them again next time.
   func collect() {
     guard let box = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.app.hienlab.hien")?.appendingPathComponent("arrivals"),
-      let left = try? FileManager.default.contentsOfDirectory(at: box, includingPropertiesForKeys: nil).filter({ $0.pathExtension != "part" && !given.contains($0.path) }), !left.isEmpty
+      let all = try? FileManager.default.contentsOfDirectory(at: box, includingPropertiesForKeys: [.creationDateKey])
     else { return }
-    let files = left.map(\.path)
+    // Half copies of a share that was cut off would stay for ever.
+    for f in all where f.pathExtension == "part" {
+      if let made = try? f.resourceValues(forKeys: [.creationDateKey]).creationDate, made < Date(timeIntervalSinceNow: -86400) { try? FileManager.default.removeItem(at: f) }
+    }
+    let files = all.filter { $0.pathExtension != "part" && !given.contains($0.path) }.map(\.path)
+    guard !files.isEmpty else { return }
     given.formUnion(files)
     put(["what": "files", "files": files, "sent": files.count])
   }

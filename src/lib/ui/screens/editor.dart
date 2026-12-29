@@ -32,10 +32,12 @@ enum BrushMode { dodge, burn, remove }
 
 class EditorRoom extends StatefulWidget implements Booth {
   /// With [film], the picture opens already in that developer.
-  const EditorRoom(String this.id, {super.key, this.film}) : media = null;
+  const EditorRoom(String this.id, {super.key, this.film}) : media = null, onStep = null;
 
   /// Edits a layer; pops with the new [Media].
-  const EditorRoom.layer(Media this.media, {super.key}) : id = null, film = null;
+  /// [onStep] hears of every change, in case the phone ends the app before that.
+  const EditorRoom.layer(Media this.media, {super.key, this.onStep}) : id = null, film = null;
+  final ValueChanged<Media>? onStep;
   final String? id, film;
   final Media? media;
   @override
@@ -54,12 +56,16 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
   List<Offset>? _stroke;
   int caption = -1;
   double? ratio;
+
+  /// The chosen shape of the cut, also when the bench is left and found again.
+  (String, double?)? shape;
   bool _saving = false, _later = false;
-  int _fingers = 0;
+  int _down = 0; // Fingers anywhere on the stage, also beside a narrow picture.
 
   @override
   void initState() {
     super.initState();
+    if (widget.onStep case final f?) m.addListener(() => f(widget.media!.copy(edit: m.edit, clip: m.clip)));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final draft = await m.hasDraft();
       if (!mounted) return;
@@ -87,6 +93,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
 
   Future<void> _leave() async {
     if (m.healing || _saving) return;
+    m.pause();
     if (m.dirty && !await sure(context, 'Bỏ thay đổi?', 'Những gì vừa chỉnh sẽ mất.', 'Bỏ')) return;
     if (!_later || !m.fresh) await m.dropDraft(last: true);
     if (mounted) closeRoom(context);
@@ -127,17 +134,18 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: Text('Các bước đã làm', style: T.title)),
                 Flexible(
-                    child: ListView(shrinkWrap: true, reverse: true, children: [
-                  for (var i = 0; i < m.steps.length; i++)
-                    ListTile(
+                    child: ListView.builder(
+                        shrinkWrap: true,
+                        reverse: true,
+                        itemCount: m.steps.length,
+                        itemBuilder: (_, i) => ListTile(
                         selected: i == m.at,
                         selectedColor: c.room.primary,
                         enabled: true,
                         leading: Text('$i', style: T.dial.copyWith(fontSize: 18)),
                         title: Text(m.steps[i].label.replaceFirst('~', ''), style: T.strong.copyWith(color: i > m.at ? c.soft : null)),
                         onTap: () => m.jump(i),
-                        trailing: i > 0 && i <= m.at ? RoundIcon(Icons.close_rounded, 'Bỏ riêng bước này', () => m.drop(i)) : null),
-                ])),
+                        trailing: i > 0 && i <= m.at && m.droppable(i) ? RoundIcon(Icons.close_rounded, 'Bỏ riêng bước này', () => m.drop(i)) : null))),
                 Padding(
                     padding: const EdgeInsets.all(12),
                     child: Row(children: [
@@ -205,8 +213,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                       rect: inner,
                       child: Listener(
                           onPointerDown: (d) {
-                            _fingers++;
-                            setState(() => _stroke = _fingers == 1 ? [e.toSource(_unit(d.localPosition, inner.size), pl.size)] : null);
+                            setState(() => _stroke = _down == 0 ? [e.toSource(_unit(d.localPosition, inner.size), pl.size)] : null);
                           },
                           onPointerMove: (d) {
                             if (_stroke == null) return;
@@ -214,10 +221,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                             if ((p - _stroke!.last).distance > .004) setState(() => _stroke = [..._stroke!, p]);
                           },
                           onPointerUp: (_) => _lift(),
-                          onPointerCancel: (_) {
-                            _fingers = math.max(0, _fingers - 1);
-                            setState(() => _stroke = null);
-                          },
+                          onPointerCancel: (_) => setState(() => _stroke = null),
                           child: CustomPaint(size: Size.infinite, painter: _stroke == null ? null : _StrokePainter(_stroke!, e, pl.size, brushSize, brush, view.value.getMaxScaleOnAxis())))),
                 if (bench == Bench.words && !m.compare)
                   Positioned.fromRect(rect: inner, child: CaptionStage(m, caption, (i) => setState(() => caption = i))),
@@ -228,7 +232,6 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
   static Offset _unit(Offset p, Size s) => Offset((p.dx / s.width).clamp(0, 1), (p.dy / s.height).clamp(0, 1));
 
   Future<void> _lift() async {
-    _fingers = math.max(0, _fingers - 1);
     final s = _stroke;
     if (s == null) return;
     setState(() => _stroke = null);
@@ -277,7 +280,14 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                         Expanded(
                             child: Stack(children: [
                           Positioned.fill(
-                              child: GestureDetector(
+                              child: Listener(
+                                  // Hears a finger after the picture has: there [_down] still counts the ones before it.
+                                  onPointerDown: (_) {
+                                    if (++_down > 1 && _stroke != null) setState(() => _stroke = null);
+                                  },
+                                  onPointerUp: (_) => _down = math.max(0, _down - 1),
+                                  onPointerCancel: (_) => _down = math.max(0, _down - 1),
+                                  child: GestureDetector(
                                   onLongPressStart: _touching ? null : (_) => m.hold(true),
                                   onLongPressEnd: _touching ? null : (_) => m.hold(false),
                                   onLongPressCancel: () => m.compare ? m.hold(false) : null,
@@ -287,7 +297,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                                       maxScale: 8,
                                       panEnabled: !_touching,
                                       scaleEnabled: bench != Bench.crop && bench != Bench.words,
-                                      child: Padding(padding: EdgeInsets.all(bench == Bench.crop ? 22 : 10), child: _stage())))),
+                                      child: Padding(padding: EdgeInsets.all(bench == Bench.crop ? 22 : 10), child: _stage()))))),
                           if (m.healing)
                             const Positioned.fill(
                                 child: ColoredBox(color: Color(0x88000000), child: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [CircularProgressIndicator(), SizedBox(height: 16), Text('Đang vá lại nền', style: T.strong)])))),
@@ -503,6 +513,7 @@ class CaptionStage extends StatefulWidget {
 
 class _CaptionStageState extends State<CaptionStage> {
   Caption? _from;
+  int _index = -1; // The one under the finger; [selected] only follows with the next frame.
   Offset _start = Offset.zero;
 
   int _hit(Offset p, Size s) {
@@ -518,7 +529,7 @@ class _CaptionStageState extends State<CaptionStage> {
 
   void _put(Caption c) {
     final l = [...widget.m.edit.captions];
-    l[widget.selected] = c;
+    l[_index] = c;
     widget.m.live(widget.m.edit.copy(captions: l));
   }
 
@@ -532,12 +543,13 @@ class _CaptionStageState extends State<CaptionStage> {
               final h = _hit(d.localFocalPoint, s);
               if (h >= 0 && h != i) widget.onSelect(h);
               final k = h >= 0 ? h : i;
+              _index = k;
               _from = k >= 0 && k < l.length ? l[k] : null;
               _start = d.localFocalPoint;
             },
             onScaleUpdate: (d) {
               final f = _from;
-              if (f == null || i < 0 || i >= l.length) return;
+              if (f == null || _index >= widget.m.edit.captions.length) return;
               final g = d.localFocalPoint - _start;
               var p = Offset((f.pos.dx + g.dx / s.width).clamp(0, 1), (f.pos.dy + g.dy / s.height).clamp(0, 1));
               if ((p.dx - .5).abs() < .015) p = Offset(.5, p.dy);

@@ -275,8 +275,8 @@ Copier le calque
 Calque copié. Tu peux le coller dans une autre scène.
 Dupliquer le calque
 Supprimer calque
-Ajouter une scène
 Scène {}, {} s
+Ajouter une scène
 Touche la scène sélectionnée pour changer sa durée. Maintiens et fais glisser pour la déplacer.
 Volume général
 Son {}
@@ -486,7 +486,9 @@ Chronologie, de {} à {} s
 # lib/ui/screens/export.dart
 Hiện a besoin d'une autorisation pour enregistrer des photos sur le téléphone
 Enregistrées : {}, non exportées : {}
+Enregistrée dans votre photothèque
 Enregistré dans l'album Hiện
+{} [photo enregistrée|photos enregistrées] dans votre photothèque
 {} dans l'album Hiện
 Le téléphone n'a plus d'espace
 Échec de l'enregistrement sur le téléphone
@@ -511,6 +513,7 @@ Montage
 Assemble photos, vidéos et texte
 Collage
 Plusieurs photos dans une image
+Un fichier est illisible, rien n’a donc été importé. Retirez-le et choisissez à nouveau.
 Impossible d'ouvrir la photothèque du téléphone
 {} [photo posée|photos posées] sur la table lumineuse
 {} [photo importée|photos importées]. {}
@@ -572,6 +575,7 @@ Ajouter le tag #{}
 Tirage {} %
 Emporter vers
 Publier sur {}
+Instagram ouvre les photos depuis votre photothèque ; une copie y est donc d’abord enregistrée.
 Choisis où publier
 Autres applis
 Hiện tire la photo et ouvre l'appli de ton choix. Tu publies avec le compte que tu y as déjà. Le lieu n'est jamais transmis.
@@ -608,6 +612,7 @@ Mise au point sur les visages
 En photo, le point et la lumière suivent la personne la plus proche. Personne n'est identifié, rien n'est conservé.
 Les photos n'apparaissent qu'une fois développées. {} poses par pellicule.
 Noter le lieu à la prise de vue
+Hiện n’est pas autorisé à connaître la position. Activez l’autorisation dans les réglages du téléphone, puis réessayez.
 Reste uniquement sur le téléphone.
 Inclure le lieu à l'export
 Modifiable à chaque export. Les publications sur les réseaux sociaux ne contiennent jamais le lieu.
@@ -629,7 +634,8 @@ Montages et collages : coche quelques photos, puis choisis Montage ou Collage. 
 Importer des photos : touche le plus sur la table lumineuse, ou choisis Partager dans une autre appli, puis Hiện. Maintiens l'icône Hiện sur l'écran d'accueil pour aller droit à l'appareil photo.
 Aperçu rapide : pendant que tu coches des photos, maintiens n'importe quelle autre photo.
 Publier : ouvre l'onglet Publier, choisis des photos, écris quelques mots et touche l'appli voulue. Instagram et Facebook n'acceptent pas de texte avec les photos, alors Hiện le copie pour que tu le colles.
-L'export d'une vidéo prend du temps, car chaque image est développée. Sur Android, tu peux utiliser d'autres applis en attendant.
+L'export d'une vidéo prend du temps, car chaque image est développée.
+Sur Android, tu peux utiliser d'autres applis en attendant.
 Tes photos sont à toi. Hiện ne prend aucun droit dessus, que tu photographies, importes ou publies.
 Quand tu emportes une photo dans une autre appli, les conditions de cette appli s'appliquent.
 L'appli est fournie telle quelle. Les photos se trouvent dans le dossier privé de l'appli et sont perdues si elle est désinstallée, alors exporte les plus importantes sur le téléphone.

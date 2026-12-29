@@ -80,13 +80,16 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>UIRequiresFullScreen</key>
-	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Hiện uses the camera so you can take photos and videos.</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -97,6 +100,8 @@
 	<string>Hiện saves developed photos to your library.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Hiện writes the place into photos when you turn this on.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
 	<key>NSMotionUsageDescription</key>
 	<string>Hiện uses the tilt of the phone so light on the cassettes follows your hand.</string>
 	<key>UIApplicationShortcutItems</key>

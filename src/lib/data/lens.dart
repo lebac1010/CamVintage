@@ -1,3 +1,4 @@
+import 'package:camera/camera.dart' show CameraController;
 import 'package:camera_android_camerax/camera_android_camerax.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:flutter/foundation.dart';
@@ -9,6 +10,22 @@ abstract final class Lens {
 
   /// Faces in the viewfinder, in fractions of the picture.
   static final faces = ValueNotifier<List<Rect>>(const []);
+
+  static const _screen = MethodChannel('hien/screen');
+
+  /// Which way the app stands on a large iOS screen that turns with the phone; null where it always stands upright.
+  static final screen = ValueNotifier<DeviceOrientation?>(null);
+  static Future<void> watchScreen() async {
+    void put(Object? i) => screen.value = i is int ? DeviceOrientation.values[i] : null;
+    _screen.setMethodCallHandler((c) async => put(c.arguments));
+    try {
+      put(await _screen.invokeMethod<int>('side'));
+    } on MissingPluginException {
+      put(null);
+    } on PlatformException {
+      put(null);
+    }
+  }
 
   static Future<T?> _ask<T>(String what, Map<String, Object?> with_) async {
     try {
@@ -32,15 +49,24 @@ abstract final class Lens {
   /// Without values the camera meters by itself again.
   static Future<void> manual(String id, {int? iso, int? ns}) => _ask('manual', {'id': id, 'iso': iso, 'ns': ns});
 
-  /// Tells Android which way up the phone is held, since the app's screen never turns. iOS sees it by itself.
-  static Future<void> hold(int camera, DeviceOrientation side) async {
-    if (CameraPlatform.instance is! AndroidCameraCameraX) return;
+  /// Tells the camera which way up the phone is held, since the app's screen never turns. iOS would find out by itself,
+  /// but not while the person has the rotation of the screen locked.
+  static Future<void> hold(CameraController c, DeviceOrientation side) async {
     try {
-      await CameraPlatform.instance.lockCaptureOrientation(camera, side);
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        if (c.value.lockedCaptureOrientation != side) await c.lockCaptureOrientation(side);
+      } else if (CameraPlatform.instance is AndroidCameraCameraX) {
+        await CameraPlatform.instance.lockCaptureOrientation(c.cameraId, side);
+      }
     } catch (e) {
       debugPrint('lens hold: $e');
     }
   }
+
+  /// Focus and metering on iOS at [at], in fractions of the finder. The plugin's own way goes wrong as soon as the phone
+  /// is not held upright, and mirrors the front camera.
+  static Future<void> aim(String id, Offset at, {required bool focus, required bool meter, required bool locked}) =>
+      _ask('aim', {'id': id, 'x': at.dx, 'y': at.dy, 'focus': focus, 'meter': meter, 'locked': locked});
 
   /// Where Android is writing the recording. When the ending goes wrong, what was filmed until then is still there.
   // ignore: invalid_use_of_visible_for_testing_member

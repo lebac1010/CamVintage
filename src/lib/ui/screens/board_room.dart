@@ -47,9 +47,23 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
   /// The phone may end the app while it is away: the table waits on disk until the door is closed properly.
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
+    if (s != AppLifecycleState.resumed) _halt();
     if (s != AppLifecycleState.paused) return;
+    // A layer being coloured in its own room belongs to the board as well.
+    final now = _inside == null ? b : b.withScene(_scene, _s.copy(layers: [for (final x in _s.layers) x.id == _inside!.id ? _inside! : x]));
+    if (_id == null || !_saved || _inside != null) context.library.layBoard(now, _id);
+  }
+
+  Layer? _inside;
+
+  /// Stops the film and stays with the scene it stopped at, so fingers land on what is seen.
+  void _halt() {
+    if (!head.playing) return;
     head.pause();
-    if (_id == null || !_saved) context.library.layBoard(b, _id);
+    setState(() {
+      _scene = head.at.$1;
+      _sel = -1;
+    });
   }
 
   @override
@@ -117,7 +131,9 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
     _addLayers([for (final p in picks) Layer(id++, LayerKind.media, media: p.media, w: .6, h: .6 / p.aspect, pos: Offset(.5 + (id % 3 - 1) * .06, .5 + (id % 3 - 1) * .06))]);
   }
 
-  Future<void> _add() => sheet(context, (c) {
+  Future<void> _add() {
+    _halt();
+    return sheet(context, (c) {
         void run(VoidCallback f) {
           closeRoom(c);
           f();
@@ -135,8 +151,11 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
           const SizedBox(height: 10),
         ]);
       });
+  }
 
-  Future<void> _layout() => sheet(
+  Future<void> _layout() {
+    _halt();
+    return sheet(
       context,
       (c) => StatefulBuilder(
           builder: (c, set) => SingleChildScrollView(
@@ -160,7 +179,10 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
                             onTap: () {
                               // Pictures flow into the new boxes; shapes and words stay put.
                               final m = [for (final l in _s.layers) if (l.kind == LayerKind.media) l], o = [for (final l in _s.layers) if (l.kind != LayerKind.media) l];
-                              if (m.isEmpty) return say(context, 'Thêm ảnh trước, rồi chọn mẫu');
+                              if (m.isEmpty) {
+                                closeRoom(c); // The words would lie behind the sheet.
+                                return say(context, 'Thêm ảnh trước, rồi chọn mẫu');
+                              }
                               final p = Board.pour(t, [for (final l in m) l.media!], b.ratio, 0);
                               _commit(b.withScene(_scene, _s.copy(layers: [for (var i = 0; i < m.length; i++) m[i].copy(pos: p[i].pos, w: p[i].w, h: p[i].h, angle: 0), ...o])));
                               closeRoom(c);
@@ -194,6 +216,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
                       child: const Text('Dùng màu này cho mọi cảnh')),
                 const SizedBox(height: 14),
               ]))));
+  }
 
   Future<void> _sceneMenu(int i) => sheet(
       context,
@@ -235,7 +258,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
 
   Future<Photo?> _store() async {
     final lib = context.library;
-    head.pause();
+    _halt();
     setState(() => _saving = true);
     final made = b; // Undo still answers while this is written.
     try {
@@ -274,14 +297,18 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
         return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) {
-              if (head.playing) return head.pause();
+              if (head.playing) return _halt();
               final hit = _s.layers.reversed.where((l) => l.hit(d.localPosition, s)).firstOrNull;
               setState(() => _sel = hit?.id ?? -1);
               if (hit != null) Feel.tick();
             },
+            onDoubleTapDown: (d) {
+              _halt();
+              setState(() => _sel = _s.layers.reversed.where((l) => l.hit(d.localPosition, s)).firstOrNull?.id ?? -1);
+            },
             onDoubleTap: () => _layer?.media == null ? null : _editMedia(_layer!),
             onScaleStart: (d) {
-              head.pause();
+              _halt();
               final now = _layer;
               if (now == null || !now.hit(d.localFocalPoint, s)) {
                 final hit = _s.layers.reversed.where((l) => l.hit(d.localFocalPoint, s)).firstOrNull;
@@ -324,7 +351,12 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
 
   Future<void> _editMedia(Layer l) async {
     head.pause();
-    final m = await Navigator.push<Media>(context, Lift(EditorRoom.layer(l.media!)));
+    final lib = context.library;
+    var open = true; // The room goes on for a moment while it slides away.
+    final m = await Navigator.push<Media>(context, Lift(EditorRoom.layer(l.media!, onStep: (m) => open ? _inside = l.copy(media: m) : null)));
+    open = false;
+    _inside = null;
+    if (_id != null && _saved) lib.layBoard(null).ignore(); // Laid down while the layer was open, and no longer needed.
     if (m != null && mounted) _put(l.copy(media: m));
   }
 
@@ -468,8 +500,9 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
                         listenable: head,
                         builder: (_, _) => Row(children: [
                               RoundIcon(head.playing ? Icons.pause_rounded : Icons.play_arrow_rounded, head.playing ? 'Dừng' : 'Phát', () {
+                                if (head.playing) return _halt();
                                 setState(() => _sel = -1);
-                                head.toggle();
+                                head.play();
                               }),
                               const SizedBox(width: 6),
                               Text('${dec(head.t)} / ${dec(b.seconds)}', style: T.dial.copyWith(fontSize: 18)),
@@ -541,6 +574,7 @@ Future<List<Photo>?> pickPhotos(BuildContext c, {int max = 1, bool movie = false
     say(c, 'Bàn soi chưa có ảnh phù hợp');
     return Future.value();
   }
+  var full = false; // One more was asked for than fits.
   return sheet<List<Photo>>(
       c,
       tall: true,
@@ -549,13 +583,13 @@ Future<List<Photo>?> pickPhotos(BuildContext c, {int max = 1, bool movie = false
                 Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 12, 8),
                     child: Row(children: [
-                      Expanded(child: Text(max == 1 ? 'Chọn một tấm' : 'Chọn tối đa $max tấm', style: T.title)),
+                      Expanded(child: Text(max == 1 ? 'Chọn một tấm' : (full ? 'Mỗi lần tối đa $max tấm' : 'Chọn tối đa $max tấm'), style: T.title.copyWith(color: full ? C.red : null))),
                       if (max > 1) FilledButton(onPressed: picked.isEmpty ? null : () => closeRoom(c, picked), child: Text('Thêm ${picked.length}')),
                     ])),
                 Expanded(
                     child: GridView.builder(
                         padding: const EdgeInsets.all(4),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 4, crossAxisSpacing: 4),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: acrossOf(c), mainAxisSpacing: 4, crossAxisSpacing: 4),
                         itemCount: all.length,
                         itemBuilder: (_, i) {
                           final p = all[i], n = picked.indexOf(p);
@@ -564,7 +598,11 @@ Future<List<Photo>?> pickPhotos(BuildContext c, {int max = 1, bool movie = false
                               selected: n >= 0,
                               onTap: () {
                                 if (max == 1) return closeRoom(c, [p]);
-                                if (n < 0 && picked.length >= max) return say(c, 'Mỗi lần tối đa $max tấm');
+                                if (n < 0 && picked.length >= max) {
+                                  Feel.tap();
+                                  return set(() => full = true);
+                                }
+                                full = false;
                                 set(() => n < 0 ? picked.add(p) : picked.removeAt(n));
                               },
                               child: Stack(fit: StackFit.expand, children: [

@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
+import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -124,6 +126,8 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
     var ok = false;
     if (to != null) {
       if (text.isNotEmpty) say(context, 'Đã chép lời. Dán vào ${to.name} nếu ô chữ còn trống.');
+      // Instagram on iOS takes the picture from the photo library.
+      if (Platform.isIOS && !await Gal.hasAccess() && !await Gal.requestAccess()) return mounted ? say(context, 'Hiện cần quyền lưu ảnh vào máy') : null;
       ok = await Phone.send(to.package, files, _mime, text);
       if (!ok && mounted) return say(context, '${to.name} không nhận ${files.length > 1 ? 'cả loạt này' : 'tệp này'}. Thử Ứng dụng khác.');
     } else {
@@ -143,11 +147,14 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final lib = context.library, busy = _progress != null, nets = _nets;
+    // With the keyboard up on a low window the pictures make room for the words.
+    final keys = MediaQuery.viewInsetsOf(context).bottom, tight = keys > 0 && MediaQuery.sizeOf(context).height - keys < 620;
     return Scaffold(
         appBar: Bar(widget.week == null ? 'Đăng' : 'Đề: ${Prompt.of(widget.week!).title}'),
-        body: ListView(padding: const EdgeInsets.only(bottom: 40), children: [
-          SizedBox(
-              height: 300,
+        body: Sides(ListView(padding: const EdgeInsets.only(bottom: 40), children: [
+          AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              height: tight ? 110 : 300,
               child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -197,6 +204,7 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
                                 Text(n.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.label),
                               ]))),
                   ])),
+              if (Platform.isIOS) Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Text('Instagram mở ảnh từ thư viện của máy, nên một bản được lưu vào đó trước.', style: T.label.copyWith(color: context.soft, height: 1.5, fontWeight: FontWeight.w400))),
               const SizedBox(height: 10),
             ],
             Padding(
@@ -208,7 +216,7 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
                 padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
                 child: Text('Hiện in ảnh rồi mở ứng dụng bạn chọn. Bạn đăng bằng tài khoản sẵn có ở đó. Vị trí chụp không đi kèm.', style: T.label.copyWith(color: context.soft, height: 1.5, fontWeight: FontWeight.w400))),
           ],
-        ]));
+        ])));
   }
 }
 
@@ -275,7 +283,7 @@ class Outside extends StatelessWidget {
                 SliverPadding(
                     padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 130),
                     sliver: SliverGrid.builder(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 4, crossAxisSpacing: 4),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: acrossOf(context), mainAxisSpacing: 4, crossAxisSpacing: 4),
                         itemCount: sent.length,
                         itemBuilder: (_, i) => Press(
                             label: '${sent[i].kind.label} đã gửi ${i + 1}',
@@ -293,7 +301,7 @@ class _Prompts extends StatelessWidget {
     final now = Prompt.weekOf(DateTime.now()), done = context.library.prefs.answers;
     return Scaffold(
         appBar: const Bar('Các đề trước'),
-        body: ListView(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 40), children: [
+        body: Sides(ListView(padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 40), children: [
           for (var w = now - 1; w >= 0 && w > now - prompts.length; w--)
             Padding(
                 padding: const EdgeInsets.only(bottom: 22),
@@ -303,6 +311,6 @@ class _Prompts extends StatelessWidget {
                   Text(Prompt.of(w).brief, style: T.body),
                   if (done.contains(w)) Padding(padding: const EdgeInsets.only(top: 4), child: Text('Bạn đã làm', style: T.strong.copyWith(color: context.room.primary))),
                 ])),
-        ]));
+        ])));
   }
 }

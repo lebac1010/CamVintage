@@ -72,7 +72,13 @@ class _FilmPanelState extends State<FilmPanel> {
                 label: (g) => switch (g) { 'all' => 'Tất cả', 'fit' => 'Hợp ảnh này', 'loved' => 'Yêu thích', 'recent' => 'Vừa dùng', _ => (g as Family).label },
                 onTap: (g) => setState(() => _group = g))),
         RoundIcon(Icons.grid_on_rounded, 'Bảng in thử mọi phim', () async {
-          final id = m.plate == null ? null : await contactSheet(context, m.plate!, e);
+          if (m.plate == null) return;
+          m.pause();
+          // A copy of its own: a frame still on its way would throw the shown one away.
+          final own = Plate(m.plate!.image.clone(), m.plate!.blur.clone());
+          final id = await contactSheet(context, own, e);
+          Future.delayed(const Duration(seconds: 1), own.dispose); // The sheet is still sliding away.
+          if (!mounted) return;
           if (id != null) {
             setState(() => _group = 'all');
             _pick(Film.byId(id));
@@ -168,7 +174,7 @@ class _LightPanelState extends State<LightPanel> {
   Object _tool = Tool.exposure; // a Tool, 'meter' or 'hsl'
   int _band = 0, _channel = 0;
   double _meter = 1;
-  Edit? _base;
+  Edit? _base, _measured;
   EditorModel get m => widget.r.m;
 
   static const _metered = [Tool.exposure, Tool.contrast, Tool.highlights, Tool.shadows];
@@ -182,11 +188,11 @@ class _LightPanelState extends State<LightPanel> {
 
   void _measure(double k) {
     final full = m.reading!.meter(_base!);
-    var e = _base!;
+    var e = m.edit;
     for (final t in _metered) {
       e = e.set(t, _base!.v(t) + (full.v(t) - _base!.v(t)) * k);
     }
-    m.live(e);
+    m.live(_measured = e);
   }
 
   @override
@@ -203,7 +209,8 @@ class _LightPanelState extends State<LightPanel> {
                 min: 0,
                 zero: 1,
                 onChanged: (v) {
-                  _base ??= _start;
+                  // Undone, pasted over or cleared meanwhile: measure from what is there now.
+                  if (_base == null || !identical(m.edit, _measured)) _base = _start;
                   _meter = v;
                   _measure(v);
                 },
@@ -306,7 +313,7 @@ class _CropPanelState extends State<CropPanel> {
   static const _ratios = <(String, double?)>[
     ('Tự do', null), ('Gốc', 0), ('1:1', 1), ('2:3', 2 / 3), ('3:2', 3 / 2), ('3:4', 3 / 4), ('4:3', 4 / 3), ('4:5', 4 / 5), ('5:4', 5 / 4), ('9:16', 9 / 16), ('16:9', 16 / 9), //
   ];
-  (String, double?) _r = _ratios.first;
+  (String, double?) get _r => widget.r.shape ?? _ratios.first;
   Tool _dial = Tool.straighten;
   EditorModel get m => widget.r.m;
 
@@ -317,7 +324,7 @@ class _CropPanelState extends State<CropPanel> {
   }
 
   void _choose((String, double?) x) {
-    setState(() => _r = x);
+    setState(() => widget.r.shape = x);
     if (m.plate == null) return;
     final f = m.edit.framed(m.plate!.size), q = x.$2 == 0 ? f.aspectRatio : x.$2;
     widget.r.refresh(() => widget.r.ratio = q);
@@ -330,13 +337,11 @@ class _CropPanelState extends State<CropPanel> {
         Row(children: [
           const SizedBox(width: 12),
           RoundIcon(Icons.rotate_90_degrees_cw_outlined, 'Xoay 90 độ', () {
-            final c = m.edit.crop;
-            m.commit('Xoay', m.edit.copy(turns: (m.edit.turns + 1) % 4, crop: Rect.fromLTWH(1 - c.bottom, c.left, c.height, c.width)));
+            m.commit('Xoay', m.edit.turned());
             if (_r.$2 != null) _choose(_r);
           }),
           RoundIcon(Icons.flip_rounded, 'Lật gương', () {
-            final c = m.edit.crop;
-            m.commit('Lật gương', m.edit.copy(flip: !m.edit.flip, crop: Rect.fromLTWH(1 - c.right, c.top, c.width, c.height)));
+            m.commit('Lật gương', m.edit.mirrored());
           }, on: m.edit.flip),
           Expanded(child: Chips<Tool>(items: const [Tool.straighten, Tool.skewX, Tool.skewY], value: _dial, label: (t) => t.label, onTap: (t) => setState(() => _dial = t))),
         ]),

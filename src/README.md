@@ -72,10 +72,18 @@ tool/crawl.sh ar                                # presses every button of every 
 python tool/hostile.py build/hostile            # makes broken, odd and huge files for the next line
 flutter build apk --debug --target-platform android-x64 -t integration_test/edge_test.dart && cp build/app/outputs/flutter-apk/app-debug.apk build/e2e/app-edge.apk
 tool/edge.sh emulator-5554                      # those files, hurried taps and odd cuts on a device
+tool/shapes.sh                                  # every screen at the sizes of iPhone SE, Pro Max and Duo (folded, open, open on its side)
+tool/e2e_ios.sh <simulator id> clip.mp4         # the whole app on an iOS simulator, on a Mac; builds by itself
+tool/edge_ios.sh <simulator id>                 # the files from tool/hostile.py on an iOS simulator
+tool/leave_ios.sh <simulator id> clip12.mp4     # leaves the app twice during an export, then hands it a shared picture; clip of 10 s or more
 flutter build apk --release -t integration_test/bench.dart   # export speed; read the log for BENCH
 ```
 
 `../.github/workflows/ios.yml` compiles the iPhone app on a Mac at GitHub and runs `integration_test/smoke_test.dart` on a simulator.
+
+iOS simulators have no camera, so the camera parts are skipped there; try them on a phone. If the app seems stuck in `leave_ios.sh`, look for a system question left open on the simulator.
+
+`camera_avfoundation` is held at 0.11.0+1 in `pubspec.yaml`; the reason is written there.
 
 On Windows, set `FLUTTER_ROOT` so that test screenshots include icons.
 

@@ -26,6 +26,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+dependency_overrides:
+  # From 0.11.0+2 on, the plugin turns pictures by one fixed table of angles for every camera. Front cameras need others
+  # (and iPhone 17 others again), so selfies come out turned. This version leaves the angle to iOS.
+  # Before raising it: take a selfie upright and on both sides, on an iPhone 17 and an older one.
+  camera_avfoundation: 0.11.0+1
 flutter:
   uses-material-design: true
   shaders:

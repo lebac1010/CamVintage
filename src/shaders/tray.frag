@@ -1,6 +1,6 @@
 #version 460 core
 #include <flutter/runtime_effect.glsl>
-precision mediump float;
+precision highp float;
 // Safelight over liquid. Backdrop for the darkroom.
 uniform vec2 uSize;
 uniform vec4 uState;   // time, tiltX, tiltY, light 0..1

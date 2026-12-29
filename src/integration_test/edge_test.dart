@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:camera/camera.dart' show availableCameras;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hien/data/library.dart';
@@ -23,8 +24,8 @@ import 'package:hien/ui/words.dart' show tr;
 import 'package:integration_test/integration_test.dart';
 
 /// Everything that can go wrong on a real phone: awkward files, hurried fingers, work called off half way.
-/// Files come from tool/hostile.py; tool/edge.sh puts them on the phone. A failed check is noted and the rest goes on.
-const box = '/data/user/0/app.hienlab.hien/files/e2e/edge';
+/// Files come from tool/hostile.py; tool/edge.sh and tool/edge_ios.sh put them on the phone. A failed check is noted and the rest goes on.
+const box = String.fromEnvironment('BOX', defaultValue: '/data/user/0/app.hienlab.hien/files/e2e/edge');
 const part = String.fromEnvironment('PART', defaultValue: 'all');
 /// Only the files whose name holds one of these.
 const only = String.fromEnvironment('ONLY');
@@ -154,7 +155,9 @@ void main() {
           // Not every phone can read ten-bit films; then the film has to be turned away cleanly.
           // Android itself reads HEIC and Apple's own .mov only since version 9.
           final old = Platform.operatingSystemVersion.contains(RegExp(r'\b[78]\.'));
-          if (!n.contains('hevc10') && !n.contains('ten_') && !(old && (n.endsWith('HEIC') || n.endsWith('.mov')))) rethrow;
+          // iOS has never read these boxes, and AV1 only where the chip does.
+          final foreign = Platform.isIOS && (n.endsWith('.webm') || n.endsWith('.mkv') || n.contains('av1'));
+          if (!foreign && !n.contains('hevc10') && !n.contains('ten_') && !(old && (n.endsWith('HEIC') || n.endsWith('.mov')))) rethrow;
           debugPrint('EDGE note $n: this phone cannot read it (${Platform.operatingSystemVersion})');
           return;
         }
@@ -323,6 +326,7 @@ void main() {
     await wait(t, 900);
     int cameras() => find.byType(CameraRoom, skipOffstage: false).evaluate().length;
 
+    if ((await availableCameras()).isNotEmpty) {
     await check(t, 'two quick taps open one camera', () async {
       await until(t, () => said('Mở máy ảnh').evaluate().isNotEmpty, 'the shutter');
       await t.tap(said('Mở máy ảnh').first);
@@ -383,6 +387,9 @@ void main() {
       }
     });
     await home(t);
+    } else {
+      debugPrint('EDGE note no camera on this phone');
+    }
 
     await check(t, 'editor opened and left twelve times', () async {
       final ids = [film.id, for (final p in lib.photos.where((p) => p.kind == Kind.photo).take(3)) p.id];
@@ -471,6 +478,8 @@ void main() {
   }
 
   testWidgets('what can go wrong', (t) async {
+    // iOS may switch accessibility on half way, and the framework's own handle would count as left behind by the test.
+    t.platformDispatcher.semanticsEnabledTestValue = false;
     app.main();
     await until(t, () => find.byType(app.Hub).evaluate().isNotEmpty, 'the app');
     lib = hub(t).library;
