@@ -1,10 +1,10 @@
-Hiện usa la fotocamera per farti scattare foto e girare video.
-Hiện registra l'audio mentre giri un video.
-Hiện legge le foto che scegli per metterle sul tavolo luminoso.
-Hiện salva le foto sviluppate nella tua libreria.
-Hiện scrive il luogo nelle foto quando attivi questa opzione.
-Hiện usa l'inclinazione del telefono perché la luce sui rullini segua la tua mano.
+RetroReel usa la fotocamera per farti scattare foto e girare video.
+RetroReel registra l'audio mentre giri un video.
+RetroReel legge le foto che scegli per metterle sul tavolo luminoso.
+RetroReel salva le foto sviluppate nella tua libreria.
+RetroReel scrive il luogo nelle foto quando attivi questa opzione.
+RetroReel usa l'inclinazione del telefono perché la luce sui rullini segua la tua mano.
 Fotocamera
 Importa foto
 Pubblica foto
-Sviluppa con Hiện
+Sviluppa con RetroReel

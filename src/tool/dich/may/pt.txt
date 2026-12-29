@@ -1,10 +1,10 @@
-O Hiện usa a câmera para você tirar fotos e gravar vídeos.
-O Hiện grava o som enquanto você filma.
-O Hiện lê as fotos que você escolhe para colocá-las na mesa de luz.
-O Hiện salva as fotos reveladas na sua galeria.
-O Hiện registra o local nas fotos quando você ativa esta opção.
-O Hiện usa a inclinação do celular para que a luz nos cartuchos acompanhe sua mão.
+O RetroReel usa a câmera para você tirar fotos e gravar vídeos.
+O RetroReel grava o som enquanto você filma.
+O RetroReel lê as fotos que você escolhe para colocá-las na mesa de luz.
+O RetroReel salva as fotos reveladas na sua galeria.
+O RetroReel registra o local nas fotos quando você ativa esta opção.
+O RetroReel usa a inclinação do celular para que a luz nos cartuchos acompanhe sua mão.
 Câmera
 Importar fotos
 Postar fotos
-Revelar com o Hiện
+Revelar com o RetroReel

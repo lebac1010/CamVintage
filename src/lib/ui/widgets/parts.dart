@@ -206,7 +206,7 @@ abstract final class Labels {
       tp.paint(c, Offset(-tp.width / 2, (two ? 122 : 128) - tp.height / 2));
       final low = f.family == Family.sun ? onA : (f.family == Family.mono || f.family == Family.night ? onA : onB);
       Finish.text('${f.iso}', 92, f.family == Family.night ? onA : low).paint(c, const Offset(-160, 296));
-      Finish.text('HIỆN 135-36', 30, low, font: 1).paint(c, const Offset(-30, 350));
+      Finish.text('REEL 135-36', 30, low, font: 1).paint(c, const Offset(-30, 350));
       c.restore();
     }
     // Contact blocks on the back seam.

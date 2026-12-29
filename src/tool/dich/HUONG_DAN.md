@@ -1,6 +1,6 @@
-# Translating Hiện
+# Translating RetroReel
 
-Hiện is a film-camera and photo/video editing app for phones. It looks and speaks like a small darkroom: films, rolls, a light table, developing trays. Voice: warm, plain, brief, never salesy.
+RetroReel is a film-camera and photo/video editing app for phones. It looks and speaks like a small darkroom: films, rolls, a light table, developing trays. Voice: warm, plain, brief, never salesy.
 
 ## Files
 - `build/chu.txt`: the source sentences (Vietnamese), grouped under `# lib/...` headers.
@@ -10,7 +10,7 @@ Hiện is a film-camera and photo/video editing app for phones. It looks and spe
 - You also write `tool/dich/may/<lang>.txt`, exactly 10 lines, translating `tool/dich/may/en.txt`.
 
 ## Rules
-1. A line that is `-` in en.txt stays `-`. The names Hiện, Instagram, Facebook, ISO, RAW, JPG, HEIC, VHS stay as they are.
+1. A line that is `-` in en.txt stays `-`. The names RetroReel, Instagram, Facebook, ISO, RAW, JPG, HEIC, VHS stay as they are.
 2. `{}` is a value. Keep the same number. To change the order write `{1}`, `{2}` for ALL of them in that line.
 3. `[one|many]` picks by whether the first value is 1. Use it only if the language has exactly that difference. Where there are more forms (Russian, Arabic) or none, write so the number needs no agreement ("Фото: {}"). No other use of `[`, `]`, `|`.
 4. The film names (Vỉa Hè, Hàng Mã, ... in lib/domain/film.dart, each followed by its note) are translated like product names: 1 or 2 short words, at most about 14 characters, ALL DIFFERENT from each other. No film name may equal another film name.

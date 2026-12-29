@@ -58,8 +58,8 @@ class _ExportState extends State<_Export> {
     await WakelockPlus.enable().catchError((_) {});
     try {
       // On iOS an album would need the whole photo library, and could not be made with only a part of it shared.
-      final album = Platform.isIOS ? null : 'Hiện';
-      if (!share && !await Gal.hasAccess(toAlbum: album != null) && !await Gal.requestAccess(toAlbum: album != null)) throw const Unsupported('Hiện cần quyền lưu ảnh vào máy');
+      final album = Platform.isIOS ? null : 'RetroReel';
+      if (!share && !await Gal.hasAccess(toAlbum: album != null) && !await Gal.requestAccess(toAlbum: album != null)) throw const Unsupported('RetroReel cần quyền lưu ảnh vào máy');
       Future<void> all() async {
         for (_at = 0; _at < widget.photos.length; _at++) {
           final p = widget.photos[_at];
@@ -105,7 +105,7 @@ class _ExportState extends State<_Export> {
         await SharePlus.instance.share(ShareParams(files: files, sharePositionOrigin: spot));
         if (ok < widget.photos.length && host.mounted) say(host, '${widget.photos.length - ok} tấm không xuất được');
       } else if (host.mounted) {
-        say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? (Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album Hiện') : (Platform.isIOS ? 'Đã lưu $ok tấm vào thư viện ảnh' : 'Đã lưu $ok tấm vào album Hiện')));
+        say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? (Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album RetroReel') : (Platform.isIOS ? 'Đã lưu $ok tấm vào thư viện ảnh' : 'Đã lưu $ok tấm vào album RetroReel')));
         countExport(host);
       }
     } on GalException catch (e) {
@@ -146,7 +146,7 @@ class _ExportState extends State<_Export> {
                 const SizedBox(height: 14),
                 LinearProgressIndicator(value: _moves ? _progress : (n > 1 ? _at / n : null), minHeight: 5),
                 const SizedBox(height: 14),
-                Text('${n > 1 ? 'Tấm ${(_at + 1).clamp(1, n)} trên $n. ' : ''}${_moves ? (Platform.isAndroid ? 'Bạn cứ dùng ứng dụng khác, Hiện làm tiếp phía sau.' : 'Giữ ứng dụng mở cho tới khi xong.') : ''}', style: T.body),
+                Text('${n > 1 ? 'Tấm ${(_at + 1).clamp(1, n)} trên $n. ' : ''}${_moves ? (Platform.isAndroid ? 'Bạn cứ dùng ứng dụng khác, RetroReel làm tiếp phía sau.' : 'Giữ ứng dụng mở cho tới khi xong.') : ''}', style: T.body),
                 Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(

@@ -1,10 +1,10 @@
-Hiện nutzt die Kamera, damit du Fotos und Videos aufnehmen kannst.
-Hiện nimmt Ton auf, während du ein Video drehst.
-Hiện liest die Fotos, die du auswählst, um sie auf den Leuchttisch zu legen.
-Hiện speichert entwickelte Fotos in deiner Mediathek.
-Hiện schreibt den Ort in die Fotos, wenn du das einschaltest.
-Hiện nutzt die Neigung des Handys, damit das Licht auf den Filmpatronen deiner Hand folgt.
+RetroReel nutzt die Kamera, damit du Fotos und Videos aufnehmen kannst.
+RetroReel nimmt Ton auf, während du ein Video drehst.
+RetroReel liest die Fotos, die du auswählst, um sie auf den Leuchttisch zu legen.
+RetroReel speichert entwickelte Fotos in deiner Mediathek.
+RetroReel schreibt den Ort in die Fotos, wenn du das einschaltest.
+RetroReel nutzt die Neigung des Handys, damit das Licht auf den Filmpatronen deiner Hand folgt.
 Kamera
 Fotos importieren
 Fotos posten
-Mit Hiện entwickeln
+Mit RetroReel entwickeln

@@ -55,11 +55,11 @@ abstract final class Words {
   static final _viet = RegExp('[ăĂđĐơƠưƯẠ-ỹ]');
 
   static String of(String s) {
-    if (tongue == 'vi' || s.isEmpty || s.startsWith('#') || s == 'Hiện' || tongues.containsValue(s)) return s;
+    if (tongue == 'vi' || s.isEmpty || s.startsWith('#') || s == 'RetroReel' || tongues.containsValue(s)) return s;
     if (_seen[s] case final t?) return t;
     if (_seen.length > 800) _seen.clear();
     var t = _find(s);
-    if (t == null && _viet.hasMatch(s.replaceAll('Hiện', ''))) {
+    if (t == null && _viet.hasMatch(s.replaceAll('RetroReel', ''))) {
       missing.add(s);
     }
     return _seen[s] = t ?? s;

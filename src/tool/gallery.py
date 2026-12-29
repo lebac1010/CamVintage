@@ -19,7 +19,7 @@ H = round(W * 2007 / 2853)
 rows = -(-len(good) // COLS)
 im = Image.new('RGB', (COLS * (W + PAD) + PAD, 190 + rows * (H + TEXT + PAD) + PAD), '#140606')
 d = ImageDraw.Draw(im)
-d.text((PAD, 30), f'Hiện trên iOS: {len(good)} màn hình, {len(good)} đạt, {len(bad)} hỏng', font=font(64, True), fill='#F4EFE7')
+d.text((PAD, 30), f'RetroReel trên iOS: {len(good)} màn hình, {len(good)} đạt, {len(bad)} hỏng', font=font(64, True), fill='#F4EFE7')
 d.text((PAD, 118), sub, font=font(30), fill='#C9BDB0')
 def wrap(t, f, w):
     lines, now = [], ''

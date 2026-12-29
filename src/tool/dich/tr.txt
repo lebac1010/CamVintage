@@ -216,10 +216,6 @@ Eller
 Bir iş yapan eller.
 Düşündüğünüzden de çok yaklaşın
 Siyah beyaz film dokuyu öne çıkarır
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 Video kapatıldı
 # lib/main.dart
@@ -238,7 +234,7 @@ Bu video oynatılamıyor
 Uygulama mağazası açılamadı
 Neyi beğenmediniz?
 Gönder
-Hiện için geri bildirim: {}
+RetroReel için geri bildirim: {}
 # lib/ui/screens/board_room.dart
 Fotoğraf veya video
 Yazı
@@ -301,7 +297,7 @@ Tek seferde en fazla {}
 # lib/ui/screens/camera.dart
 Döngü
 Video sessiz olacak: mikrofon izni yok
-Hiện uygulamasının kamera izni yok. Telefonun Ayarlar bölümünden açıp yeniden deneyin.
+RetroReel uygulamasının kamera izni yok. Telefonun Ayarlar bölümünden açıp yeniden deneyin.
 Bu telefonun kamerası açılamadı.
 Pozlama
 Sıcaklık
@@ -484,19 +480,19 @@ Geriye
 Sessiz
 Zaman çizelgesi, başlangıç {}, bitiş {} saniye
 # lib/ui/screens/export.dart
-Hiện, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor
+RetroReel, fotoğrafları telefona kaydetmek için izne ihtiyaç duyuyor
 {} dışa aktarılamadı
 {} kaydedildi, {} dışa aktarılamadı
 Fotoğraf arşivine kaydedildi
-Hiện albümüne kaydedildi
+RetroReel albümüne kaydedildi
 {} fotoğraf arşive kaydedildi
-{} fotoğraf Hiện albümüne kaydedildi
+{} fotoğraf RetroReel albümüne kaydedildi
 Telefonda yer kalmadı
 Telefona kaydedilemedi
 Dışa aktarılamadı. Daha küçük bir boyut deneyin.
 Basılıyor
 Kare {}, toplam {}. 
-Başka uygulamaları kullanabilirsiniz, Hiện arka planda çalışmayı sürdürür.
+Başka uygulamaları kullanabilirsiniz, RetroReel arka planda çalışmayı sürdürür.
 Bitene kadar uygulamayı açık tutun.
 İptal
 {} fotoğrafı dışa aktar
@@ -554,7 +550,7 @@ Kullanılan tarif: {}
 Çoğalt
 Sil
 {} fotoğraf silinsin mi?
-Orijinaller ve Hiện içindeki tüm düzenlemeler silinecek. Telefona kaydedilen kopyalar etkilenmez.
+Orijinaller ve RetroReel içindeki tüm düzenlemeler silinecek. Telefona kaydedilen kopyalar etkilenmez.
 Önce fotoğraf veya video işaretleyin
 Kolaj yalnızca hareketsiz fotoğraf alır
 İlk 5 taneyle devam edilsin mi?
@@ -579,7 +575,7 @@ Yayınla: {}
 Instagram fotoğrafları arşivden açar, bu yüzden önce oraya bir kopya kaydedilir.
 Nerede yayınlanacağını seçin
 Diğer uygulamalar
-Hiện fotoğrafı basar ve seçtiğiniz uygulamayı açar. Orada zaten var olan hesabınızla yayınlarsınız. Konum asla birlikte gitmez.
+RetroReel fotoğrafı basar ve seçtiğiniz uygulamayı açar. Orada zaten var olan hesabınızla yayınlarsınız. Konum asla birlikte gitmez.
 Yayınlanacak fotoğraf veya videoları seçin
 Bu haftanın teması, {} gün kaldı
 Çekime çık
@@ -613,14 +609,14 @@ Yüzlere odaklan
 Fotoğraf çekerken odak ve ışık en yakındaki kişiyi izler. Kimse tanımlanmaz, hiçbir şey saklanmaz.
 Fotoğraflar ancak banyodan sonra görünür. Her makarada {} poz var.
 Çekerken konumu kaydet
-Hiện’in konumu bilmesine izin verilmedi. Telefonun Ayarlar bölümünden izin verip yeniden dene.
+RetroReel’in konumu bilmesine izin verilmedi. Telefonun Ayarlar bölümünden izin verip yeniden dene.
 Yalnızca telefonda saklanır.
 Dışa aktarırken konumu ekle
 Her dışa aktarmada değiştirilebilir. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
 Tüm fotoğrafları dışa aktar
 Işık masasında {} fotoğraf
 Dil
-Hiện hakkında
+RetroReel hakkında
 Kılavuz
 Uygulamayı puanla
 Görüş yaz
@@ -632,18 +628,18 @@ Mühürlü makara: kameradaki kilit düğmesini etkinleştirin. Fotoğraflar siz
 Banyo: bir fotoğrafı açıp Banyo et düğmesine dokunun. Film değiştirmek için yana kaydırın, daha derin renk için kaseti yukarı çekin. Deney şişesi düğmesi banyoyu değiştirir. Orijinali görmek için fotoğrafı basılı tutun. Saat düğmesi yapılan tüm adımları gösterir, her adım tek başına kaldırılabilir.
 Stili başka fotoğraflara kopyalama: ışık masasında bir fotoğrafı basılı tutun, Stil kopyala seçeneğine dokunun, diğer fotoğrafları işaretleyin ve Stil yapıştır seçeneğine dokunun. Sık kullandığınız stilleri tarif olarak kaydedin.
 Montaj ve kolaj: birkaç fotoğraf işaretleyin, sonra Montaj veya Kolaj seçin. Yalnızca bir katmanı banyo etmek için o katmana iki kez dokunun.
-Fotoğraf getirme: ışık masasındaki artı işaretine dokunun ya da başka bir uygulamada Paylaş deyip Hiện uygulamasını seçin. Doğrudan kameraya geçmek için ana ekrandaki Hiện simgesini basılı tutun.
+Fotoğraf getirme: ışık masasındaki artı işaretine dokunun ya da başka bir uygulamada Paylaş deyip RetroReel uygulamasını seçin. Doğrudan kameraya geçmek için ana ekrandaki RetroReel simgesini basılı tutun.
 Hızlı bakış: fotoğraf işaretlerken başka bir fotoğrafı basılı tutun.
-Yayınlama: Yayınla sekmesini açın, fotoğrafları seçin, birkaç söz yazın ve istediğiniz uygulamaya dokunun. Instagram ve Facebook fotoğrafla birlikte yazı kabul etmez, bu yüzden Hiện yapıştırmanız için yazıyı kopyalar.
+Yayınlama: Yayınla sekmesini açın, fotoğrafları seçin, birkaç söz yazın ve istediğiniz uygulamaya dokunun. Instagram ve Facebook fotoğrafla birlikte yazı kabul etmez, bu yüzden RetroReel yapıştırmanız için yazıyı kopyalar.
 Videoların dışa aktarılması uzun sürer çünkü her kare banyo edilir.
 Android telefonlarda bu sırada başka uygulamaları kullanabilirsiniz.
-Fotoğraflarınız sizindir. İster çekin, ister içe aktarın, ister yayınlayın, Hiện onlar üzerinde hiçbir hak almaz.
+Fotoğraflarınız sizindir. İster çekin, ister içe aktarın, ister yayınlayın, RetroReel onlar üzerinde hiçbir hak almaz.
 Bir fotoğrafı başka bir uygulamaya götürdüğünüzde o uygulamanın koşulları geçerli olur.
 Uygulama olduğu gibi sunulur. Fotoğraflar uygulamanın özel klasöründe durur ve uygulama kaldırılınca silinir, bu yüzden önemli olanları telefona aktarın.
-Hiện uygulamasında hesap yoktur, sunucu yoktur ve ağ erişimi istenmez. Fotoğraflar, videolar ve tüm düzenlemeler telefonunuzda, uygulamanın özel klasöründe kalır.
+RetroReel uygulamasında hesap yoktur, sunucu yoktur ve ağ erişimi istenmez. Fotoğraflar, videolar ve tüm düzenlemeler telefonunuzda, uygulamanın özel klasöründe kalır.
 Işık ölçümü, odak için yüz bulma, film önerileri ve nesne kaldırma telefonda çalışır, yüzlerle ilgili hiçbir şey saklanmaz. İzleme yoktur, reklam yoktur.
 Konum yalnızca Ayarlar bölümünde açarsanız kaydedilir ve yalnızca dışa aktarırken eklemeyi seçerseniz telefondan çıkar. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
-Bir sosyal ağ seçtiğinizde Hiện basılmış fotoğrafı telefonunuzdaki o uygulamaya verir. O andan sonra fotoğraftan o uygulama sorumludur.
+Bir sosyal ağ seçtiğinizde RetroReel basılmış fotoğrafı telefonunuzdaki o uygulamaya verir. O andan sonra fotoğraftan o uygulama sorumludur.
 # lib/ui/screens/shelf.dart
 Film rafını düzenle
 Henüz favori film yok. Birini açıp kalbe dokunun.
@@ -688,7 +684,7 @@ Tümünü kaldır
 Işık masasına bir kopya eklendi
 Bilgi
 Bu fotoğraf silinsin mi?
-Orijinal ve Hiện içindeki düzenlemeler silinecek.
+Orijinal ve RetroReel içindeki düzenlemeler silinecek.
 Çekildi
 Eklendi
 Süre
@@ -708,12 +704,11 @@ Cebinize sığan bir karanlık oda. Küvete dokunun ve görün.
 İlk makaranızı seçin
 {}. {} Değiştirmek için yana kaydırın, filmi uzatıp rengi derinleştirmek için yukarı çekin.
 Fotoğraflarınız sizde kalır
-Her şey telefonda kalır; hesap yok, reklam yok. Hiện kamera iznini yalnızca kamerayı açtığınızda, galeri iznini yalnızca fotoğraf içe aktarırken veya kaydederken ister.
+Her şey telefonda kalır; hesap yok, reklam yok. RetroReel kamera iznini yalnızca kamerayı açtığınızda, galeri iznini yalnızca fotoğraf içe aktarırken veya kaydederken ister.
 Kırmızı ışığı yak
 İleri
 # lib/ui/theme.dart
 Vazgeç
 # lib/ui/widgets/parts.dart
--
 Film {}, ISO {}. {}
 Hızlı bakışı kapat

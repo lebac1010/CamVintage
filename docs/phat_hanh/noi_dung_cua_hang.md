@@ -2,17 +2,17 @@
 
 ## English (default)
 
-**Name (30):** Hiện: Film Camera & Editor
+**Name (30):** RetroReel: Vintage Film Camera
 
 **Short description, Google Play (80):** Shoot, develop and edit photos and videos with real film character. No account.
 
-**Subtitle, App Store (30):** Film looks for photo & video
+**Subtitle, App Store (30):** 90s 35mm Cam & Photo Editor
 
-**Keywords, App Store (100):** film,camera,vintage,analog,grain,retro,editor,video,collage,montage,preset,darkroom,date stamp,light
+**Keywords, App Store (100):** disposable,analog,filter,instant,roll,grain,light,leak,old,vhs,8mm,video,aesthetic,collage,retro
 
 **Full description:**
 
-Hiện is a darkroom that fits in your pocket. Load a roll, take the picture, and watch it come up in the tray.
+RetroReel is a vintage film camera and a darkroom that fits in your pocket. Load a roll, take the picture, and watch it come up in the tray.
 
 SHOOT
 • Preview each film live in the viewfinder
@@ -41,7 +41,7 @@ Available in 17 languages.
 
 ## Tiếng Việt
 
-**Tên (30):** Hiện: Máy ảnh phim
+**Tên (30):** RetroReel: Máy ảnh film
 
 **Mô tả ngắn (80):** Chụp, tráng và chỉnh ảnh, video theo chất phim. Không cần tài khoản.
 
@@ -49,7 +49,7 @@ Available in 17 languages.
 
 **Mô tả đầy đủ:**
 
-Hiện là một phòng tối bỏ vừa túi áo. Lắp cuộn phim, bấm máy, rồi xem ảnh hiện dần trong khay thuốc.
+RetroReel là một phòng tối bỏ vừa túi áo. Lắp cuộn phim, bấm máy, rồi xem ảnh hiện dần trong khay thuốc.
 
 CHỤP
 • Xem trước màu của từng cuộn phim ngay trong khung ngắm
@@ -73,3 +73,14 @@ RIÊNG TƯ
 • Không tài khoản, không quảng cáo, không theo dõi
 • Mọi thứ nằm trong máy bạn
 • Đăng bằng các ứng dụng mạng xã hội bạn đang dùng
+
+## Vì sao đặt như vậy (App Store Mỹ, tra ngày 29/12/2026)
+
+- Tên đi theo kiểu ghép hai từ quen của nhóm: OldRoll (5.624 đánh giá), RetroShot (4.845, mới ra 9/2024), RetroCam (13.880). Gắn thẳng tên Dazz Cam chỉ được 14 đến 1.698 đánh giá, và nay phạm Guideline 4.1(c).
+- "Vintage Film Camera" nguyên cụm nằm ở tên. Kết quả đầu của "vintage camera", "film camera" gồm Dazz Cam (121.295), 1998 Cam (40.568), Huji Cam (12.028).
+- Phụ đề thêm "90s", "35mm", "cam", "photo", "editor". Không lặp từ nào giữa tên, phụ đề và ô từ khóa. "retro" có trong ô từ khóa vì Apple có thể không tách "RetroReel" thành hai từ.
+- Cụm ít đối thủ hơn (số đánh giá trung vị của 10 app đầu): film grain 216, 35mm film 612, light leaks 923. Cụm khó: film camera 40.568.
+- Không có app Ảnh và Video nào tên RetroReel ở Mỹ, Anh, Nhật, Việt Nam, Đức, Brazil, Ấn Độ; có game Retro Reel. Gần nhất cùng nhóm là OldReel. Chưa tra cơ quan nhãn hiệu.
+- Không đưa Dazz, Huji, Polaroid, Kodak, Fuji vào tên, phụ đề, từ khóa hay icon: Guideline 2.3.7 và 4.1(c) cấm.
+- Icon (`python3 tool/icon.py out.png`): nền đen, cuộn phim tròn 5 màu. Theo lối của Dazz Cam, app đứng cao nhất nhóm ở 7 trong 12 nước đã tra (bảng miễn phí Ảnh và Video), nhưng hình là cuộn phim riêng, khớp tên Reel. Không dùng ống kính với dải màu: khoảng 6 app Timestamp Camera trong bảng xếp hạng đang dùng, người xem sẽ tưởng là app đóng dấu ngày.
+- Sau khi phát hành, thử thêm icon khác bằng Product Page Optimization của App Store Connect trước khi đổi.

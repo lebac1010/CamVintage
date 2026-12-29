@@ -7,15 +7,18 @@ import '../data/phone.dart';
 import 'scope.dart';
 import 'theme.dart';
 
+const contact = 'cheepapps@gmail.com', privacyPage = 'https://cheepapps-software.web.app/retroreel/privacy.html';
+
 /// Both ways out are open to everyone: stores do not allow sending only the happy ones to them.
 Future<void> rateApp(BuildContext c) async {
-  if (!await Phone.store() && c.mounted) say(c, 'Chưa mở được cửa hàng ứng dụng');
+  if (!await Phone.store(page: true) && c.mounted) say(c, 'Chưa mở được cửa hàng ứng dụng');
 }
 
 Future<void> writeOpinion(BuildContext c) async {
   final t = await askText(c, 'Điều gì chưa ổn?', max: 900, lines: 6, yes: 'Gửi');
   if (t == null || t.isEmpty || !c.mounted) return;
-  await SharePlus.instance.share(ShareParams(text: 'Góp ý cho Hiện: $t', sharePositionOrigin: shareSpot(c)));
+  if (await Phone.mail(contact, 'RetroReel ${await Phone.version() ?? ''}'.trim(), t) || !c.mounted) return;
+  await SharePlus.instance.share(ShareParams(text: 'Góp ý cho RetroReel: $t', sharePositionOrigin: shareSpot(c)));
 }
 
 /// Asked once, after the fifth picture leaves the darkroom.

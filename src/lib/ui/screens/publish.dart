@@ -68,7 +68,7 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  static String get _brand => Words.tongue == 'vi' ? 'hiện' : 'hien';
+  static const _brand = 'retroreel';
   List<String> get _tags => [
         if (widget.week != null) hashtag('$_brand${tr(Prompt.of(widget.week!).title)}'),
         for (final id in {for (final p in widget.photos) ?p.edit.stock?.base}) hashtag(tr('phim ${Film.byId(id)!.name}')),
@@ -127,7 +127,7 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
     if (to != null) {
       if (text.isNotEmpty) say(context, 'Đã chép lời. Dán vào ${to.name} nếu ô chữ còn trống.');
       // Instagram on iOS takes the picture from the photo library.
-      if (Platform.isIOS && !await Gal.hasAccess() && !await Gal.requestAccess()) return mounted ? say(context, 'Hiện cần quyền lưu ảnh vào máy') : null;
+      if (Platform.isIOS && !await Gal.hasAccess() && !await Gal.requestAccess()) return mounted ? say(context, 'RetroReel cần quyền lưu ảnh vào máy') : null;
       ok = await Phone.send(to.package, files, _mime, text);
       if (!ok && mounted) return say(context, '${to.name} không nhận ${files.length > 1 ? 'cả loạt này' : 'tệp này'}. Thử Ứng dụng khác.');
     } else {
@@ -214,7 +214,7 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
                     : OutlinedButton.icon(onPressed: () => _go(null), icon: const Icon(Icons.ios_share_rounded), label: const Text('Ứng dụng khác'))),
             Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 0),
-                child: Text('Hiện in ảnh rồi mở ứng dụng bạn chọn. Bạn đăng bằng tài khoản sẵn có ở đó. Vị trí chụp không đi kèm.', style: T.label.copyWith(color: context.soft, height: 1.5, fontWeight: FontWeight.w400))),
+                child: Text('RetroReel in ảnh rồi mở ứng dụng bạn chọn. Bạn đăng bằng tài khoản sẵn có ở đó. Vị trí chụp không đi kèm.', style: T.label.copyWith(color: context.soft, height: 1.5, fontWeight: FontWeight.w400))),
           ],
         ])));
   }

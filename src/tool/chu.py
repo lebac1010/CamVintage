@@ -32,7 +32,7 @@ def strings(t):
 
 VI = re.compile(r'[À-ỹđĐ]')
 PLAIN = {'Video', 'Xong', 'Cam', 'Trung', 'Phim', 'In', 'Phai', 'Than', 'Sai', 'ISO', 'Lam'}
-MORE = {'Karaoke', 'phim {}', 'Quay', 'Xoay', 'Khung {}', 'Song song', 'Khung treo', 'Phim 8 mm', 'Phim 16 mm', 'Phim 120', 'Phim {}', 'Phim {}, ISO {}. {}', 'Album Hiện', '{} giây'}
+MORE = {'Karaoke', 'phim {}', 'Quay', 'Xoay', 'Khung {}', 'Song song', 'Khung treo', 'Phim 8 mm', 'Phim 16 mm', 'Phim 120', 'Phim {}', 'Phim {}, ISO {}. {}', 'Album RetroReel', '{} giây'}
 def every():
     seen = {}
     for f in sorted(glob.glob('lib/**/*.dart', recursive=True)):

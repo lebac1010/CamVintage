@@ -1,9 +1,9 @@
-"NSCameraUsageDescription" = "Hiện utilise l'appareil photo pour que tu puisses prendre des photos et des vidéos.";
-"NSMicrophoneUsageDescription" = "Hiện enregistre le son pendant que tu filmes.";
-"NSPhotoLibraryUsageDescription" = "Hiện lit les photos que tu choisis pour les poser sur la table lumineuse.";
-"NSPhotoLibraryAddUsageDescription" = "Hiện enregistre les photos développées dans ta photothèque.";
-"NSLocationWhenInUseUsageDescription" = "Hiện inscrit le lieu dans les photos quand tu actives cette option.";
-"NSMotionUsageDescription" = "Hiện utilise l'inclinaison du téléphone pour que la lumière sur les cartouches suive ta main.";
+"NSCameraUsageDescription" = "RetroReel utilise l'appareil photo pour que tu puisses prendre des photos et des vidéos.";
+"NSMicrophoneUsageDescription" = "RetroReel enregistre le son pendant que tu filmes.";
+"NSPhotoLibraryUsageDescription" = "RetroReel lit les photos que tu choisis pour les poser sur la table lumineuse.";
+"NSPhotoLibraryAddUsageDescription" = "RetroReel enregistre les photos développées dans ta photothèque.";
+"NSLocationWhenInUseUsageDescription" = "RetroReel inscrit le lieu dans les photos quand tu actives cette option.";
+"NSMotionUsageDescription" = "RetroReel utilise l'inclinaison du téléphone pour que la lumière sur les cartouches suive ta main.";
 "GO_CAMERA" = "Appareil photo";
 "GO_IMPORT" = "Importer photos";
 "GO_POST" = "Publier des photos";

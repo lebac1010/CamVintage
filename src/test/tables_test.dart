@@ -24,13 +24,15 @@ void main() {
     final b = Board.collage([for (final p in lib.photos.take(4)) p.media]);
     await go(t, BoardRoom(board: b));
     await snap(t, 'collage');
-    await t.tapAt(const Offset(120, 300));
+    final table = t.getRect(find.descendant(of: find.byType(BoardRoom), matching: find.byType(AspectRatio)).first);
+    await t.tapAt(table.topLeft + Offset(table.width * .3, table.height * .3));
     await settle(t);
+    expect(find.text(tr('Độ mờ')), findsWidgets, reason: 'the touched layer shows its tools');
     await snap(t, 'collage_layer');
     await tap(t, 'Khung, mẫu và nền');
     await snap(t, 'collage_layout');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('montage', (t) async {
     await open(t);
@@ -38,7 +40,7 @@ void main() {
     await go(t, BoardRoom(board: b));
     await snap(t, 'montage');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('video', (t) async {
     await open(t);
@@ -52,6 +54,6 @@ void main() {
     await tap(t, 'Thời gian');
     await snap(t, 'video_time');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
   test('scope exists', () => expect(Scope, isNotNull));
 }

@@ -237,7 +237,7 @@ void main() {
           for (final f in Frame.values.skip(1)) (f.name, none, Edit(frame: f)),
           ('border colour', const Edit(frame: Frame.color), const Edit(frame: Frame.color, frameColor: 0xFF2A6FB5)),
           ('date', none, const Edit(stamp: true)),
-          ('words', none, const Edit(captions: [Caption('Hiện')])),
+          ('words', none, const Edit(captions: [Caption('RetroReel')])),
           for (var i = 1; i < tintColors.length; i++) ('tint $i', const Edit(values: {Tool.shadowTint: 1}), Edit(values: const {Tool.shadowTint: 1}, shadowHue: (none.shadowHue + i) % tintColors.length)),
         ], .15));
     await check(t, 'each colour dial moves its own colour most', () async {
@@ -397,7 +397,7 @@ void main() {
     });
     await check(t, 'editor: words are scaled and turned with two fingers', () async {
       await enter();
-      ed(t).m.commit('Thêm chữ', ed(t).m.edit.copy(captions: const [Caption('Hiện')]));
+      ed(t).m.commit('Thêm chữ', ed(t).m.edit.copy(captions: const [Caption('RetroReel')]));
       await tap(t, 'Chữ');
       await t.tapAt(t.getCenter(stage));
       await wait(t);
@@ -433,7 +433,7 @@ void main() {
         'film': const Edit(film: 'xoai', values: {Tool.contrast: .3}),
         'cut and turned': Edit(film: 'lua', crop: const Rect.fromLTWH(.1, .1, .6, .7), turns: 1, flip: true),
         'brush': const Edit(strokes: [Stroke([Offset(.4, .4), Offset(.6, .6)], .11, true)]),
-        'border and words': const Edit(film: 'phuong', frame: Frame.instant, captions: [Caption('Hiện', size: .15)]),
+        'border and words': const Edit(film: 'phuong', frame: Frame.instant, captions: [Caption('RetroReel', size: .15)]),
         'leak': const Edit(leak: Leak.corner, burnEdge: .5),
       }, wrong = <String>[];
       for (final MapEntry(key: n, value: e) in looks.entries) {
@@ -586,7 +586,7 @@ void main() {
       im.dispose();
     });
     await check(t, 'table: pulling it down raises the camera', () async {
-      await Scrollable.ensureVisible(t.element(find.text('Hiện', skipOffstage: false).first));
+      await Scrollable.ensureVisible(t.element(find.text('Retro\nReel', skipOffstage: false).first));
       Scrollable.of(t.element(find.byType(FilmStrip, skipOffstage: false).first)).position.jumpTo(0);
       await wait(t);
       await pull(t, const Offset(300, 120), const Offset(0, 420));

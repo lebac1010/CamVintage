@@ -1,9 +1,9 @@
-"NSCameraUsageDescription" = "Hiện uses the camera so you can take photos and videos.";
-"NSMicrophoneUsageDescription" = "Hiện records sound while you shoot video.";
-"NSPhotoLibraryUsageDescription" = "Hiện reads the photos you pick to place them on the light table.";
-"NSPhotoLibraryAddUsageDescription" = "Hiện saves developed photos to your library.";
-"NSLocationWhenInUseUsageDescription" = "Hiện writes the place into photos when you turn this on.";
-"NSMotionUsageDescription" = "Hiện uses the tilt of the phone so light on the cassettes follows your hand.";
+"NSCameraUsageDescription" = "RetroReel uses the camera so you can take photos and videos.";
+"NSMicrophoneUsageDescription" = "RetroReel records sound while you shoot video.";
+"NSPhotoLibraryUsageDescription" = "RetroReel reads the photos you pick to place them on the light table.";
+"NSPhotoLibraryAddUsageDescription" = "RetroReel saves developed photos to your library.";
+"NSLocationWhenInUseUsageDescription" = "RetroReel writes the place into photos when you turn this on.";
+"NSMotionUsageDescription" = "RetroReel uses the tilt of the phone so light on the cassettes follows your hand.";
 "GO_CAMERA" = "Camera";
 "GO_IMPORT" = "Import photos";
 "GO_POST" = "Post photos";

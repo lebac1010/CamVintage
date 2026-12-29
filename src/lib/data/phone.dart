@@ -104,9 +104,19 @@ abstract final class Phone {
     }
   }
 
-  static Future<bool> store() async {
+  /// The small card of the system, or with [page] the place in the store where opinions are written.
+  static Future<bool> store({bool page = false}) async {
     try {
-      return await _ch.invokeMethod<bool>('store') ?? false;
+      return await _ch.invokeMethod<bool>('store', {'page': page}) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens a letter to [to] in the mail app. False where there is none.
+  static Future<bool> mail(String to, String subject, String body) async {
+    try {
+      return await _ch.invokeMethod<bool>('mail', {'to': to, 'subject': subject, 'body': body}) ?? false;
     } catch (_) {
       return false;
     }

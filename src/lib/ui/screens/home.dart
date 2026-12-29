@@ -338,7 +338,7 @@ class _Hero extends SliverPersistentHeaderDelegate {
                                   bottom: 26,
                                   width: room.maxWidth * .46,
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text('Hiện', style: T.display.copyWith(fontSize: 64, height: 1, shadows: const [Shadow(color: Color(0xCC140506), blurRadius: 22)])),
+                                    ConstrainedBox(constraints: BoxConstraints(maxWidth: room.maxWidth * .34), child: FittedBox(fit: BoxFit.scaleDown, child: Text('Retro\nReel', semanticsLabel: 'RetroReel', style: T.display.copyWith(fontSize: 64, height: 1, shadows: const [Shadow(color: Color(0xCC140506), blurRadius: 22)])))),
                                     const SizedBox(height: 10),
                                     Text(
                                         latent > 0 ? '$latent kiểu đang nằm trong cuộn, chưa ai thấy.' : (last == null ? 'Kéo xuống để mở máy ảnh.' : 'Máy đang lắp ${film.name}.'),
@@ -367,7 +367,7 @@ class FilmStrip extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 14),
             child: RepaintBoundary(
                 child: CustomPaint(
-                    painter: _Rebate(bar, row, across, photos.isEmpty ? '' : (photos.first.edit.stock?.name ?? 'Hiện')),
+                    painter: _Rebate(bar, row, across, photos.isEmpty ? '' : (photos.first.edit.stock?.name ?? 'RetroReel')),
                     child: SizedBox(
                         height: cell + bar * 2,
                         child: Padding(
@@ -572,7 +572,7 @@ class _Tools extends StatelessWidget {
                                   if (ok) done();
                                 }),
                                 _tool(Icons.delete_outline_rounded, 'Xóa', () async {
-                                  if (!await sure(context, 'Xóa ${photos.length} tấm?', 'Ảnh gốc và mọi chỉnh sửa trong Hiện sẽ mất. Bản đã lưu vào máy không bị ảnh hưởng.', 'Xóa')) return;
+                                  if (!await sure(context, 'Xóa ${photos.length} tấm?', 'Ảnh gốc và mọi chỉnh sửa trong RetroReel sẽ mất. Bản đã lưu vào máy không bị ảnh hưởng.', 'Xóa')) return;
                                   if (await batch(() => lib.remove([for (final p in photos) p.id]))) done();
                                 }),
                               ])),

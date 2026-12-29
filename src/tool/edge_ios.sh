@@ -3,7 +3,7 @@
 # Needs build/hostile (tool/hostile.py). [parts] is any of looks,cuts,hurry,files; all of them by default.
 set -u
 cd "$(dirname "$0")/.."
-S=$1; P=app.hienlab.hien; BOX=/tmp/hien_edge/edge; OUT=build/edge_ios.log
+S=$1; P=com.cheepsoft.PerfectCam; BOX=/tmp/hien_edge/edge; OUT=build/edge_ios.log
 [ -n "${NOBUILD:-}" ] || flutter build ios --simulator --debug -t integration_test/edge_test.dart --dart-define=BOX=$BOX --dart-define=PART=${2:-all} > build/edge_ios_build.log || { tail -20 build/edge_ios_build.log; exit 1; }
 rm -rf /tmp/hien_edge; mkdir -p $BOX; cp build/hostile/* $BOX/; cp test/fixtures/photo[123].jpg /tmp/hien_edge/
 xcrun simctl uninstall "$S" $P 2>/dev/null

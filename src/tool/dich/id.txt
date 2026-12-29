@@ -216,10 +216,6 @@ Tangan
 Tangan yang sedang mengerjakan sesuatu.
 Lebih dekat dari yang kamu kira
 Film hitam putih menonjolkan tekstur
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 Video sudah ditutup
 # lib/main.dart
@@ -238,7 +234,7 @@ Video ini tidak bisa diputar
 Toko aplikasi tidak bisa dibuka
 Apa yang belum pas?
 Kirim
-Masukan untuk Hiện: {}
+Masukan untuk RetroReel: {}
 # lib/ui/screens/board_room.dart
 Foto atau video
 Teks
@@ -301,7 +297,7 @@ Maksimal {} sekali tambah
 # lib/ui/screens/camera.dart
 Loop
 Video akan tanpa suara karena belum ada izin mikrofon
-Hiện belum diizinkan memakai kamera. Aktifkan di Pengaturan ponsel, lalu coba lagi.
+RetroReel belum diizinkan memakai kamera. Aktifkan di Pengaturan ponsel, lalu coba lagi.
 Kamera di ponsel ini tidak bisa dibuka.
 Eksposur
 Hangat
@@ -484,19 +480,19 @@ Maju mundur
 Bisukan
 Lini masa, dari {} sampai {} detik
 # lib/ui/screens/export.dart
-Hiện perlu izin untuk menyimpan foto ke ponsel
+RetroReel perlu izin untuk menyimpan foto ke ponsel
 {} gagal diekspor
 {} disimpan, {} gagal diekspor
 Tersimpan di galeri foto
-Disimpan ke album Hiện
+Disimpan ke album RetroReel
 {} foto tersimpan di galeri foto
-{} foto disimpan ke album Hiện
+{} foto disimpan ke album RetroReel
 Ruang ponsel sudah habis
 Tidak bisa disimpan ke ponsel
 Ekspor gagal. Coba ukuran yang lebih kecil.
 Mencetak
 Foto {} dari {}. 
-Silakan pakai aplikasi lain, Hiện tetap bekerja di latar belakang.
+Silakan pakai aplikasi lain, RetroReel tetap bekerja di latar belakang.
 Biarkan aplikasi terbuka sampai selesai.
 Batal
 Ekspor {} foto
@@ -554,7 +550,7 @@ Diracik dengan {}
 Duplikat
 Hapus
 Hapus {} foto?
-Foto asli dan semua editan di Hiện akan hilang. Salinan yang sudah disimpan ke ponsel tetap aman.
+Foto asli dan semua editan di RetroReel akan hilang. Salinan yang sudah disimpan ke ponsel tetap aman.
 Tandai foto atau video dulu
 Kolase hanya menerima foto diam
 Lanjut dengan 5 yang pertama?
@@ -579,7 +575,7 @@ Unggah ke {}
 Instagram membuka foto dari galeri, jadi satu salinan disimpan di sana lebih dulu.
 Pilih tempat mengunggah
 Aplikasi lain
-Hiện mencetak foto, lalu membuka aplikasi pilihanmu. Kamu mengunggah dengan akun yang sudah ada di sana. Lokasi tidak ikut terkirim.
+RetroReel mencetak foto, lalu membuka aplikasi pilihanmu. Kamu mengunggah dengan akun yang sudah ada di sana. Lokasi tidak ikut terkirim.
 Pilih foto atau video untuk diunggah
 Tema minggu ini, sisa {} hari
 Ayo memotret
@@ -613,14 +609,14 @@ Fokus pada wajah
 Fokus dan cahaya mengikuti orang terdekat saat memotret. Tidak ada yang dikenali, tidak ada yang disimpan.
 Foto baru terlihat setelah dicuci. {} jepretan per rol.
 Catat lokasi saat memotret
-Hiện belum diizinkan mengetahui lokasi. Aktifkan izinnya di Pengaturan ponsel, lalu coba lagi.
+RetroReel belum diizinkan mengetahui lokasi. Aktifkan izinnya di Pengaturan ponsel, lalu coba lagi.
 Hanya disimpan di ponsel.
 Sertakan lokasi saat ekspor
 Bisa diubah di setiap ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
 Ekspor semua foto
 {} foto di meja cahaya
 Bahasa
-Tentang Hiện
+Tentang RetroReel
 Panduan
 Beri nilai aplikasi
 Tulis masukan
@@ -632,18 +628,18 @@ Rol tersegel: nyalakan ikon gembok di kamera. Foto tetap di dalam rol sampai kam
 Mencuci: buka sebuah foto, lalu pilih Cuci. Usap ke samping untuk mengganti film, tarik rol ke atas agar warna lebih pekat. Tombol gelas kimia mengganti proses rol itu. Tahan foto untuk melihat aslinya. Tombol jam menampilkan semua langkah sejauh ini, dan tiap langkah bisa dihapus satu per satu.
 Menyalin warna ke foto lain: tahan sebuah foto di meja cahaya, pilih Salin warna, tandai foto lain, lalu Tempel warna. Simpan warna yang sering kamu pakai sebagai resep.
 Montase dan kolase: tandai beberapa foto, lalu pilih Montase atau Kolase. Ketuk dua kali sebuah lapisan untuk mencuci lapisan itu saja.
-Membawa foto masuk: ketuk tanda plus di meja cahaya, atau pilih Bagikan di aplikasi lain, lalu pilih Hiện. Tahan ikon Hiện di layar utama untuk langsung membuka kamera.
+Membawa foto masuk: ketuk tanda plus di meja cahaya, atau pilih Bagikan di aplikasi lain, lalu pilih RetroReel. Tahan ikon RetroReel di layar utama untuk langsung membuka kamera.
 Lihat cepat: saat menandai foto, tahan foto yang lain.
-Mengunggah: buka tab Unggah, pilih foto, tulis beberapa kata, lalu ketuk aplikasi yang kamu mau. Instagram dan Facebook tidak menerima teks bersama foto, jadi Hiện menyalinkannya untuk kamu tempel.
+Mengunggah: buka tab Unggah, pilih foto, tulis beberapa kata, lalu ketuk aplikasi yang kamu mau. Instagram dan Facebook tidak menerima teks bersama foto, jadi RetroReel menyalinkannya untuk kamu tempel.
 Ekspor video butuh waktu karena setiap bingkai harus dicuci.
 Di Android, silakan pakai aplikasi lain sambil menunggu.
-Fotomu milikmu. Hiện tidak mengambil hak apa pun atas foto itu, baik kamu memotret, mengimpor, maupun mengunggahnya.
+Fotomu milikmu. RetroReel tidak mengambil hak apa pun atas foto itu, baik kamu memotret, mengimpor, maupun mengunggahnya.
 Saat kamu membawa foto ke aplikasi lain, ketentuan aplikasi itu yang berlaku.
 Aplikasi ini disediakan apa adanya. Foto berada di folder pribadi aplikasi dan hilang saat aplikasi dihapus, jadi eksporlah foto yang penting ke ponsel.
-Hiện tidak punya akun, tidak punya server, dan tidak meminta akses jaringan. Foto, video, dan semua editan tetap di folder pribadi aplikasi di ponselmu.
+RetroReel tidak punya akun, tidak punya server, dan tidak meminta akses jaringan. Foto, video, dan semua editan tetap di folder pribadi aplikasi di ponselmu.
 Pengukuran cahaya, pencarian wajah untuk fokus, saran film, dan penghapusan objek semuanya berjalan di ponsel, dan tidak ada data wajah yang disimpan. Tidak ada pelacakan, tidak ada iklan.
 Lokasi hanya dicatat jika kamu mengaktifkannya di Pengaturan, dan hanya keluar dari ponsel jika kamu menyertakannya saat ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
-Saat kamu memilih media sosial, Hiện menyerahkan foto yang sudah dicetak ke aplikasi itu di ponselmu. Sejak saat itu, foto ditangani oleh aplikasi tersebut.
+Saat kamu memilih media sosial, RetroReel menyerahkan foto yang sudah dicetak ke aplikasi itu di ponselmu. Sejak saat itu, foto ditangani oleh aplikasi tersebut.
 # lib/ui/screens/shelf.dart
 Atur rak film
 Belum ada film favorit. Buka satu rol, lalu ketuk hatinya.
@@ -688,7 +684,7 @@ Hapus semua
 Salinan ditambahkan ke meja cahaya
 Info
 Hapus foto ini?
-Foto asli dan editannya di Hiện akan hilang.
+Foto asli dan editannya di RetroReel akan hilang.
 Diambil
 Ditambahkan
 Durasi
@@ -708,12 +704,11 @@ Kamar gelap yang muat di saku. Sentuh baki obatnya dan lihat.
 Pilih rol pertamamu
 {}. {} Usap ke samping untuk mengganti, tarik ke atas agar film keluar lebih panjang dan warna lebih pekat.
 Fotomu tetap bersamamu
-Semua foto ada di ponsel, tanpa akun, tanpa iklan. Hiện meminta izin kamera hanya saat kamu membuka kamera, dan izin galeri hanya saat kamu mengimpor atau menyimpan foto.
+Semua foto ada di ponsel, tanpa akun, tanpa iklan. RetroReel meminta izin kamera hanya saat kamu membuka kamera, dan izin galeri hanya saat kamu mengimpor atau menyimpan foto.
 Nyalakan lampu merah
 Lanjut
 # lib/ui/theme.dart
 Nanti saja
 # lib/ui/widgets/parts.dart
--
 Film {}, ISO {}. {}
 Tutup lihat cepat

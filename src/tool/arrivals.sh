@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Mở app bằng lối tắt, bằng ảnh chia sẻ từ app khác, và gửi ảnh ra app khác, rồi chụp màn hình từng cách.
-# Dùng: tool/arrivals.sh <serial> [moi]     Cần cài app sẵn (bất kỳ bản nào) và có ảnh trong album Hiện của máy.
+# Dùng: tool/arrivals.sh <serial> [moi]     Cần cài app sẵn (bất kỳ bản nào) và có ảnh trong album RetroReel của máy.
 set -u
 cd "$(dirname "$0")/.."
 export MSYS_NO_PATHCONV=1

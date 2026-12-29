@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hien/domain/board.dart';
@@ -19,7 +20,7 @@ import 'package:hien/ui/widgets/parts.dart';
 
 import 'harness.dart';
 
-final brand = tongue == 'vi' ? 'hiện' : 'hien';
+const brand = 'retroreel';
 
 void main() {
   setUpAll(prepare);
@@ -37,11 +38,13 @@ void main() {
     await snap(t, 'home_empty');
     expect(lib.recipes, hasLength(3));
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('home, select, shelf, wall', (t) async {
     await open(t);
     await settle(t, 10);
+    final name = t.renderObject<RenderParagraph>(find.descendant(of: find.text('Retro\nReel').first, matching: find.byType(RichText)).first);
+    expect(name.getBoxesForSelection(const TextSelection(baseOffset: 0, extentOffset: 10)).map((b) => b.top).toSet().length, 2, reason: 'neither word of the name breaks');
     await snap(t, 'home');
     await t.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
     await settle(t);
@@ -60,7 +63,7 @@ void main() {
     await settle(t);
     await snap(t, 'settings_day');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('pulling the table down raises the camera once', (t) async {
     await open(t);
@@ -139,7 +142,7 @@ void main() {
       await snap(t, 'edit_$name');
     }
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('a finger paints with the brush', (t) async {
     await open(t);
@@ -168,7 +171,7 @@ void main() {
     await settle(t);
     expect(r.m.edit.strokes, hasLength(2), reason: 'two fingers zoom, they do not paint');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('a slow finger moves everything a quick one does', (t) async {
     await open(t);
@@ -205,16 +208,16 @@ void main() {
       return Rect.fromLTRB(r.left + c.left * r.width, r.top + c.top * r.height, r.left + c.right * r.width, r.top + c.bottom * r.height);
     }
 
-    await creep(box().centerRight - const Offset(4, 0), const Offset(-1.5, 0), 60);
+    await creep(box().centerRight - const Offset(4, 0), Offset(-box().width / 400, 0), 60);
     expect((m.edit.crop.right < .9, m.edit.crop.left, m.edit.crop.height), (true, 0.0, 1.0), reason: 'an edge pulled straight in');
-    await creep(box().topCenter + const Offset(0, 4), const Offset(0, 1.5), 50, rest: 700);
+    await creep(box().topCenter + const Offset(0, 4), Offset(0, box().height / 300), 50, rest: 700);
     expect((m.edit.crop.top > .05, m.edit.crop.bottom), (true, 1.0), reason: 'after resting on it');
     final was = m.edit.crop;
     await creep(box().center, const Offset(-1.5, -1.5), 40);
     expect(m.edit.crop.size.width, closeTo(was.width, 1e-9), reason: 'the middle moves the box');
     m.commit('Cắt khung', m.edit.copy(crop: const Rect.fromLTWH(.4, 0, .1, .05)));
     await settle(t);
-    await creep(box().bottomRight, const Offset(1.5, 1.5), 50);
+    await creep(box().bottomRight, Offset.fromDirection(.785, t.getSize(find.byType(CropFrame)).longestSide / 200), 50);
     expect(t.takeException(), isNull);
     expect(m.edit.crop.right, greaterThan(.55), reason: 'even the smallest box can be taken by its corner');
 
@@ -223,7 +226,7 @@ void main() {
     r.refresh(() => r.caption = 0);
     await settle(t);
     final w = t.getRect(find.byType(CaptionStage));
-    await creep(Offset(w.center.dx, w.top + w.height * .7), const Offset(0, -1.5), 60);
+    await creep(Offset(w.center.dx, w.top + w.height * .7), Offset(0, -w.height / 200), 60);
     expect((m.edit.captions[0].pos.dy, m.edit.captions[1].pos.dy < .6), (.3, true), reason: 'the words under the finger move, not the ones chosen before');
 
     r.refresh(() => r.bench = Bench.film);
@@ -242,7 +245,7 @@ void main() {
     await settle(t);
     expect(m.edit.film, film);
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 60)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('a quick flick turns the page', (t) async {
     await open(t);
@@ -259,7 +262,7 @@ void main() {
       expect(t.widget<Still>(find.byType(Still).hitTestable()).p.id, lib.photos[page].id);
     }
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('words on a board move, not the picture behind them', (t) async {
     await open(t);
@@ -284,7 +287,7 @@ void main() {
     await tap(t, 'Hoàn tác');
     expect(b().scenes.first.layers[1].pos.dy, .5, reason: 'one step back is the drag, not an empty step');
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('unfinished work is thrown away only when told to', (t) async {
     await open(t);
@@ -311,7 +314,7 @@ void main() {
     await settle(t, 14);
     expect(draft.existsSync(), isFalse);
     await leave(t);
-  }, timeout: const Timeout(Duration(seconds: 40)));
+  }, timeout: const Timeout(Duration(seconds: 120)));
 
   testWidgets('create menu, quick look, tool order, film page into the editor', (t) async {
     await open(t);

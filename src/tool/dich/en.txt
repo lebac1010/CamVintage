@@ -216,10 +216,6 @@ Hands
 Hands in the middle of doing something.
 Get closer than you think
 Black and white film brings out texture
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 The video was closed
 # lib/main.dart
@@ -238,7 +234,7 @@ This video can't be played
 The app store couldn't be opened
 What isn't right yet?
 Send
-Feedback for Hiện: {}
+Feedback for RetroReel: {}
 # lib/ui/screens/board_room.dart
 Photo or video
 Text
@@ -301,7 +297,7 @@ Up to {} at a time
 # lib/ui/screens/camera.dart
 Loop
 The video will be silent: there is no microphone permission
-Hiện isn't allowed to use the camera. Turn it on in the phone's Settings and try again.
+RetroReel isn't allowed to use the camera. Turn it on in the phone's Settings and try again.
 The camera on this phone couldn't be opened.
 Exposure
 Warmth
@@ -484,19 +480,19 @@ There and back
 Mute
 Timeline, from {} to {} seconds
 # lib/ui/screens/export.dart
-Hiện needs permission to save photos to the phone
+RetroReel needs permission to save photos to the phone
 {} couldn't be exported
 {} saved, {} couldn't be exported
 Saved to your photo library
-Saved to the Hiện album
+Saved to the RetroReel album
 Saved {} [picture|pictures] to your photo library
-{} saved to the Hiện album
+{} saved to the RetroReel album
 The phone is out of space
 Couldn't save to the phone
 The export failed. Try a smaller size.
 Printing
 {} of {}. 
-Feel free to use other apps, Hiện keeps working in the background.
+Feel free to use other apps, RetroReel keeps working in the background.
 Keep the app open until it's done.
 Cancel
 Export {} [photo|photos]
@@ -554,7 +550,7 @@ Mixed after {}
 Duplicate
 Delete
 Delete {} [photo|photos]?
-The originals and all edits in Hiện will be gone. Copies saved to the phone stay.
+The originals and all edits in RetroReel will be gone. Copies saved to the phone stay.
 Mark photos or videos first
 A collage only takes still photos
 Continue with the first 5?
@@ -579,7 +575,7 @@ Post to {}
 Instagram opens pictures from your photo library, so a copy is saved there first.
 Choose where to post
 Other apps
-Hiện prints the photo and opens the app you pick. You post with the account you already have there. The location never goes along.
+RetroReel prints the photo and opens the app you pick. You post with the account you already have there. The location never goes along.
 Choose photos or videos to post
 This week's theme, {} [day|days] left
 Go shoot
@@ -613,14 +609,14 @@ Focus on faces
 Focus and light follow the nearest person in photos. Nobody is identified, nothing is stored.
 Photos only appear once developed. {} frames per roll.
 Record location when shooting
-Hiện isn't allowed to know the location. Turn it on in your phone's Settings, then try again.
+RetroReel isn't allowed to know the location. Turn it on in your phone's Settings, then try again.
 Kept on the phone only.
 Include location when exporting
 Can be changed for each export. Posts to social networks never carry the location.
 Export all photos
 {} [photo|photos] on the light table
 Language
-About Hiện
+About RetroReel
 Guide
 Rate the app
 Write feedback
@@ -632,18 +628,18 @@ Sealed roll: turn on the lock in the camera. Photos stay in the roll until you d
 Develop: open a photo and choose Develop. Swipe sideways to change film, pull the cassette up for deeper color. The beaker button changes the bath. Hold the photo to see the original. The clock button lists every step so far, and any single step can be removed.
 Copy a look to other photos: hold a photo on the light table, choose Copy look, mark the others and Paste look. Save looks you use often as recipes.
 Montages and collages: mark a few photos, then choose Montage or Collage. Tap a layer twice to develop just that layer.
-Bring photos in: tap the plus on the light table, or choose Share in another app and pick Hiện. Hold the Hiện icon on the home screen to go straight to the camera.
+Bring photos in: tap the plus on the light table, or choose Share in another app and pick RetroReel. Hold the RetroReel icon on the home screen to go straight to the camera.
 Quick look: while marking photos, hold any other photo.
-Post: open the Post tab, choose photos, write a few words and tap the app you want. Instagram and Facebook don't accept words with photos, so Hiện copies them for you to paste.
+Post: open the Post tab, choose photos, write a few words and tap the app you want. Instagram and Facebook don't accept words with photos, so RetroReel copies them for you to paste.
 Videos take a while to export because every frame is developed.
 On Android, feel free to use other apps meanwhile.
-Your photos are yours. Hiện takes no rights to them, whether you shoot, import or post.
+Your photos are yours. RetroReel takes no rights to them, whether you shoot, import or post.
 When you take a photo to another app, that app's terms apply.
 The app is provided as is. Photos live in the app's private folder and are lost when the app is removed, so export the important ones to the phone.
-Hiện has no accounts, no servers and does not ask for network access. Photos, videos and all edits stay in the app's private folder on your phone.
+RetroReel has no accounts, no servers and does not ask for network access. Photos, videos and all edits stay in the app's private folder on your phone.
 Metering, finding faces for focus, film suggestions and object removal all run on the phone, and nothing about faces is kept. There is no tracking and no advertising.
 Location is recorded only if you turn it on in Settings, and only leaves the phone if you include it when exporting. Posts to social networks never carry the location.
-When you pick a social network, Hiện hands the printed photo to that app on your phone. From then on, that app handles the photo.
+When you pick a social network, RetroReel hands the printed photo to that app on your phone. From then on, that app handles the photo.
 # lib/ui/screens/shelf.dart
 Arrange the film shelf
 No favorite films yet. Open one and tap the heart.
@@ -688,7 +684,7 @@ Remove all
 A copy was added to the light table
 Info
 Delete this photo?
-The original and the edits in Hiện will be gone.
+The original and the edits in RetroReel will be gone.
 Taken
 Added
 Length
@@ -708,12 +704,11 @@ A darkroom that fits in your pocket. Touch the tray and see.
 Choose your first film
 {}. {} Swipe sideways to change, pull up for more film and deeper color.
 Your photos stay with you
-Everything stays on the phone, no account, no ads. Hiện asks for the camera only when you open it, and for the library only when you import or save.
+Everything stays on the phone, no account, no ads. RetroReel asks for the camera only when you open it, and for the library only when you import or save.
 Turn on the red light
 Next
 # lib/ui/theme.dart
 Not now
 # lib/ui/widgets/parts.dart
--
 Film {}, ISO {}. {}
 Close quick look

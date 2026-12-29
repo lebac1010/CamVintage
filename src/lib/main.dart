@@ -61,7 +61,7 @@ class HienApp extends StatelessWidget {
             Film.big = upper;
             Finish.locale = Locale(Words.tongue);
             return MaterialApp(
-                title: 'Hiện',
+                title: 'RetroReel',
                 locale: Locale(Words.tongue),
                 supportedLocales: [for (final t in tongues.keys) Locale(t)],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,

@@ -1,9 +1,9 @@
-"NSCameraUsageDescription" = "Hiện 使用相机，让你拍摄照片和视频。";
-"NSMicrophoneUsageDescription" = "Hiện 会在你拍摄视频时录制声音。";
-"NSPhotoLibraryUsageDescription" = "Hiện 会读取你选择的照片，把它们放上看片台。";
-"NSPhotoLibraryAddUsageDescription" = "Hiện 会把冲洗好的照片保存到你的图库。";
-"NSLocationWhenInUseUsageDescription" = "开启此项后，Hiện 会将拍摄地点写入照片。";
-"NSMotionUsageDescription" = "Hiện 利用手机的倾斜角度，让胶卷上的光影随你的手而动。";
+"NSCameraUsageDescription" = "RetroReel 使用相机，让你拍摄照片和视频。";
+"NSMicrophoneUsageDescription" = "RetroReel 会在你拍摄视频时录制声音。";
+"NSPhotoLibraryUsageDescription" = "RetroReel 会读取你选择的照片，把它们放上看片台。";
+"NSPhotoLibraryAddUsageDescription" = "RetroReel 会把冲洗好的照片保存到你的图库。";
+"NSLocationWhenInUseUsageDescription" = "开启此项后，RetroReel 会将拍摄地点写入照片。";
+"NSMotionUsageDescription" = "RetroReel 利用手机的倾斜角度，让胶卷上的光影随你的手而动。";
 "GO_CAMERA" = "相机";
 "GO_IMPORT" = "导入照片";
 "GO_POST" = "发布照片";

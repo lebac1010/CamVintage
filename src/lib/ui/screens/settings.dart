@@ -109,7 +109,7 @@ class Settings extends StatelessWidget {
                         if (may) return;
                         p.geotag = false;
                         lib.touch();
-                        if (context.mounted) say(context, 'Hiện chưa được phép biết vị trí. Bật quyền trong Cài đặt của máy rồi thử lại.');
+                        if (context.mounted) say(context, 'RetroReel chưa được phép biết vị trí. Bật quyền trong Cài đặt của máy rồi thử lại.');
                       });
                     }
                   }, 'Chỉ lưu trong máy.'),
@@ -126,13 +126,13 @@ class Settings extends StatelessWidget {
                         p.tongue = t;
                         lib.touch();
                       }),
-                  head('Về Hiện'),
+                  head('Về RetroReel'),
                   Act(Icons.help_outline_rounded, 'Hướng dẫn', () => _read(context, 'Hướng dẫn', '$_help\n\n$_slow ${Platform.isIOS ? _stay : _behind}')),
                   Act(Icons.star_outline_rounded, 'Đánh giá ứng dụng', () => rateApp(context)),
                   Act(Icons.rate_review_outlined, 'Viết góp ý', () => writeOpinion(context)),
                   Act(Icons.gavel_rounded, 'Điều khoản sử dụng', () => _read(context, 'Điều khoản sử dụng', _terms)),
-                  Act(Icons.shield_outlined, 'Quyền riêng tư', () => _read(context, 'Quyền riêng tư', _privacy)),
-                  Act(Icons.article_outlined, 'Giấy phép mã nguồn mở', () => showLicensePage(context: context, applicationName: 'Hiện')),
+                  Act(Icons.shield_outlined, 'Quyền riêng tư', () => _read(context, 'Quyền riêng tư', '$_privacy\n\n$contact\n$privacyPage')),
+                  Act(Icons.article_outlined, 'Giấy phép mã nguồn mở', () => showLicensePage(context: context, applicationName: 'RetroReel')),
                   const _Version(),
                 ]))));
   }
@@ -155,23 +155,23 @@ Chép màu sang tấm khác: nhấn giữ một tấm trên bàn soi, chọn Ch�
 
 Dựng phim và ghép ảnh: khoanh vài tấm rồi chọn Dựng phim hoặc Ghép ảnh. Chạm hai lần vào một lớp để tráng màu riêng lớp đó.
 
-Mang ảnh từ nơi khác vào: bấm dấu cộng trên bàn soi, hoặc chọn Chia sẻ trong ứng dụng khác rồi chọn Hiện. Giữ biểu tượng Hiện ngoài màn hình chính để mở thẳng máy ảnh.
+Mang ảnh từ nơi khác vào: bấm dấu cộng trên bàn soi, hoặc chọn Chia sẻ trong ứng dụng khác rồi chọn RetroReel. Giữ biểu tượng RetroReel ngoài màn hình chính để mở thẳng máy ảnh.
 
 Xem nhanh: khi đang khoanh ảnh, nhấn giữ một tấm khác.
 
-Đăng: mở tab Đăng, chọn ảnh, viết vài lời rồi chạm vào ứng dụng muốn đăng. Instagram và Facebook không nhận lời kèm ảnh, nên Hiện chép sẵn lời để bạn dán vào.''';
+Đăng: mở tab Đăng, chọn ảnh, viết vài lời rồi chạm vào ứng dụng muốn đăng. Instagram và Facebook không nhận lời kèm ảnh, nên RetroReel chép sẵn lời để bạn dán vào.''';
 const _slow = 'Video xuất lâu là do máy phải tráng từng khung hình.', _behind = 'Trên Android, bạn cứ dùng ứng dụng khác trong lúc chờ.', _stay = 'Giữ ứng dụng mở cho tới khi xong.';
 
-const _terms = '''Ảnh là của bạn. Hiện không nhận quyền gì trên ảnh, dù bạn chụp, nhập hay đăng.
+const _terms = '''Ảnh là của bạn. RetroReel không nhận quyền gì trên ảnh, dù bạn chụp, nhập hay đăng.
 
 Khi bạn mang ảnh sang ứng dụng khác, điều khoản của ứng dụng đó được áp dụng.
 
 Ứng dụng được cung cấp như hiện có. Ảnh nằm trong thư mục riêng của ứng dụng và mất khi gỡ ứng dụng, nên hãy xuất những tấm quan trọng vào máy.''';
 
-const _privacy = '''Hiện không có tài khoản, không có máy chủ và không xin quyền dùng mạng. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn.
+const _privacy = '''RetroReel không có tài khoản, không có máy chủ và không xin quyền dùng mạng. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn.
 
 Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy trên máy và không lưu lại gì về khuôn mặt. Không có mã theo dõi, không có quảng cáo.
 
 Vị trí chỉ được ghi khi bạn bật trong Cài đặt, và chỉ rời khỏi máy khi bạn chọn kèm vị trí lúc xuất ảnh. Khi đăng lên mạng xã hội, vị trí luôn được bỏ đi.
 
-Khi bạn chọn một mạng xã hội, Hiện giao ảnh đã in cho ứng dụng đó trên máy. Từ lúc ấy, ảnh do ứng dụng đó xử lý.''';
+Khi bạn chọn một mạng xã hội, RetroReel giao ảnh đã in cho ứng dụng đó trên máy. Từ lúc ấy, ảnh do ứng dụng đó xử lý.''';

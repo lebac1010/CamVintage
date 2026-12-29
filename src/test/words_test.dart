@@ -56,7 +56,7 @@ void main() {
       expect(w.keys.toSet(), en.keys.toSet(), reason: l);
       for (final e in w.entries) {
         expect(e.value.trim(), isNotEmpty, reason: '$l: ${e.key}');
-        expect(odd.hasMatch(e.value.replaceAll('Hiện', '')), isFalse, reason: '$l kept Vietnamese: ${e.value}');
+        expect(odd.hasMatch(e.value.replaceAll('RetroReel', '')), isFalse, reason: '$l kept Vietnamese: ${e.value}');
       }
       Words.use(l, const []);
       expect({for (final x in films) x.name}, hasLength(films.length), reason: '$l: no two films may share a name');

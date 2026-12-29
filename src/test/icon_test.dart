@@ -9,7 +9,7 @@ import 'kit.dart';
 /// Draws the app icon from the same shader the app uses. Output: build/shots/icon_*.png
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const film = Film('icon', 'Hiện', 400, Family.sun, '', Color(0xFFF4EFE7), Color(0xFFFF3A20));
+  const film = Film('icon', 'RetroReel', 400, Family.sun, '', Color(0xFFF4EFE7), Color(0xFFFF3A20));
   test('icon', () async {
     await loadFonts();
     await Lab.load();

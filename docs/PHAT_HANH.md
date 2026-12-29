@@ -1,4 +1,4 @@
-# Phát hành Hiện 1.0.0
+# Phát hành RetroReel 2.0.0
 
 Dành cho người giữ tài khoản cửa hàng. Làm lần lượt từ trên xuống.
 
@@ -33,15 +33,17 @@ Dựng lại khi cần (đứng trong `src`): `flutter build appbundle --release
 
 ## 3. App Store
 
-Phần iOS đã biên dịch được bằng Xcode 27.2 và đã chạy qua các bài thử trên máy ảo iPhone Duo, cả lúc gập lẫn lúc mở. iPhone thường luôn đứng thẳng; màn trong của Duo và iPad phủ kín và xoay theo máy (`Screen` trong `AppDelegate.swift`). Camera **chưa được thử trên iPhone thật**: làm bảng kiểm ở mục 4 trước khi nộp. Việc phải làm:
+Phần iOS đã biên dịch được bằng Xcode 27.2 và đã chạy qua các bài thử trên máy ảo iPhone Duo, cả lúc gập lẫn lúc mở. iPhone thường luôn đứng thẳng; màn trong của Duo và iPad phủ kín và xoay theo máy (`Screen` trong `AppDelegate.swift`). Camera đã thử trên iPhone 13 Pro Max bằng `tool/camera_ios.sh`; bảng kiểm ở mục 4 vẫn cần làm tay trước khi nộp. Việc phải làm:
 
-1. Có tài khoản Apple Developer. Tạo hai mã `app.hienlab.hien` và `app.hienlab.hien.ShareIn`, bật App Group `group.app.hienlab.hien` cho cả hai.
-2. Trên Mac, trong `src`: `flutter pub get`, mở `Runner.xcworkspace`, chọn Team cho hai target, chạy trên iPhone thật.
+Bản iOS là **bản cập nhật** của app đang có trên App Store: Camera Perfect 360 Plus, ID 1152796168, mã `com.cheepsoft.PerfectCam`, team Duong Bac (`23S5TA2YQC`), bản đang phát hành là 1.1. Vì vậy số phiên bản phải lớn hơn 1.1, và không được bỏ iPad vì bản cũ có iPad. Android vẫn dùng mã `app.hienlab.hien`.
+
+1. Hai mã `com.cheepsoft.PerfectCam` và `com.cheepsoft.PerfectCam.ShareIn` đều phải bật App Group `group.com.cheepsoft.PerfectCam` (Xcode, Signing & Capabilities).
+2. Trên Mac, trong `src`: `flutter pub get`, mở `Runner.xcworkspace`, chạy trên iPhone thật (Team đã đặt sẵn). Thử camera tự động: `tool/camera_ios.sh <mã máy> 23S5TA2YQC`.
 3. `flutter build ipa --release`, tải lên bằng Transporter.
 4. App Privacy: chọn **Data Not Collected**. Khai báo quyền riêng tư (`PrivacyInfo.xcprivacy`) đã có sẵn ở cả hai target.
-5. App Store Connect còn đòi: **Privacy Policy URL** (trang `docs/phat_hanh/privacy.html`, điền ngày và email còn để trống trước khi đăng lên mạng), **Support URL**, mục Age Rating, và ảnh chụp màn hình iPhone. Bộ ảnh đang có cỡ 1080×1920 là của Play, không dùng được cho iPhone.
-6. Ứng dụng đang nhận cả iPad (`TARGETED_DEVICE_FAMILY = "1,2"`), nên phải nộp thêm ảnh chụp iPad và thử cửa sổ nhỏ trên iPad. Nếu chưa muốn, đổi thành `1` ở cả ba cấu hình trước lần nộp đầu: thêm iPad về sau thì được, bỏ iPad sau khi đã phát hành thì không.
-7. Khi App Store đã cấp số ID, đổi nút "Đánh giá ứng dụng" trên iPhone sang mở `https://apps.apple.com/app/id<ID>?action=write-review`. Hiện nút này gọi hộp đánh giá của iOS, và iOS có thể không hiện gì.
+5. App Store Connect còn đòi: **Privacy Policy URL** `https://cheepapps-software.web.app/retroreel/privacy.html`, **Support URL** `https://cheepapps-software.web.app/retroreel/support.html` (chép `docs/phat_hanh/privacy.html` và `support.html` vào `public/retroreel/` của kho cheepapps-software rồi `firebase deploy --only hosting`), mục Age Rating, và ảnh chụp màn hình iPhone. Bộ ảnh đang có cỡ 1080×1920 là của Play, không dùng được cho iPhone.
+6. Giữ `TARGETED_DEVICE_FAMILY = "1,2"`: bản đang phát hành có iPad nên Apple không nhận bản cập nhật bỏ iPad. Phải nộp ảnh chụp iPad và thử trên iPad thật, cả cửa sổ nhỏ.
+7. Nút "Đánh giá ứng dụng" mở trang viết đánh giá của ID 1152796168. Tên, mô tả, ảnh và từ khóa trên App Store Connect còn của app cũ: thay hết cho khớp bản mới.
 
 ## 4. Bảng kiểm trên máy thật
 
@@ -49,7 +51,7 @@ Máy ảo không thử được các mục này:
 
 - [ ] Chụp dọc, ngang trái, ngang phải bằng camera trước và sau: ảnh đúng chiều
 - [ ] iPhone: chụp selfie dọc và ngang hai phía, trên iPhone 17 và một máy cũ hơn; chạm lấy nét đúng chỗ chạm, cả khi cầm ngang
-- [ ] iPhone: chia sẻ ảnh từ ứng dụng Ảnh sang Hiện
+- [ ] iPhone: chia sẻ ảnh từ ứng dụng Ảnh sang RetroReel
 - [ ] iPhone Duo: chụp và sửa ảnh khi gập, khi mở, và gập mở lúc đang ở trong camera
 - [ ] iPhone Duo mở: chụp bằng camera trước và sau, dọc và ngang, có và không khóa xoay màn hình; ảnh và phim lưu ra phải đúng chiều
 - [ ] Quay video dọc và ngang: đúng chiều, có tiếng, chạy khớp hình

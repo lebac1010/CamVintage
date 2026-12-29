@@ -1,10 +1,10 @@
-Hiện utilise l'appareil photo pour que tu puisses prendre des photos et des vidéos.
-Hiện enregistre le son pendant que tu filmes.
-Hiện lit les photos que tu choisis pour les poser sur la table lumineuse.
-Hiện enregistre les photos développées dans ta photothèque.
-Hiện inscrit le lieu dans les photos quand tu actives cette option.
-Hiện utilise l'inclinaison du téléphone pour que la lumière sur les cartouches suive ta main.
+RetroReel utilise l'appareil photo pour que tu puisses prendre des photos et des vidéos.
+RetroReel enregistre le son pendant que tu filmes.
+RetroReel lit les photos que tu choisis pour les poser sur la table lumineuse.
+RetroReel enregistre les photos développées dans ta photothèque.
+RetroReel inscrit le lieu dans les photos quand tu actives cette option.
+RetroReel utilise l'inclinaison du téléphone pour que la lumière sur les cartouches suive ta main.
 Appareil photo
 Importer photos
 Publier des photos
-Développer avec Hiện
+Développer avec RetroReel

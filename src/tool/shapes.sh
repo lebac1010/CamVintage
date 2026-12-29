@@ -14,5 +14,10 @@ promax 440 956 0
 duo_folded 466 678 84
 duo_open 669 951 0
 duo_open_wide 951 669 84
+ipad_mini 744 1133 0
+ipad_mini_wide 1133 744 0
+ipad_13 1032 1376 0
+ipad_13_wide 1376 1032 0
+ipad_slim 375 1133 0
 L
 flutter test -j 3 -r expanded build/shapes 2>&1

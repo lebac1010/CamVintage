@@ -45,7 +45,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
   int _which = 0;
   Shot _mode = Shot.photo;
   FlashMode _flash = FlashMode.off;
-  bool _leaving = false;
+  bool _leaving = false, _more = false;
   int _timer = 0, _count = 0, _grid = 1, _dial = 0;
   double _zoom = 1, _minZoom = 1, _maxZoom = 1, _zoomFrom = 1, _ev = 0, _minEv = 0, _maxEv = 0, _wb = 0;
   Offset? _focus, _meter;
@@ -160,7 +160,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       if (!mounted || turn != _opening) return;
       setState(() {
         _denied = e.code.contains('Denied') || e.code.contains('Restricted') || e.code.contains('permission');
-        _trouble = _denied ? 'Hiện chưa được phép dùng máy ảnh. Bật quyền trong Cài đặt của máy rồi thử lại.' : 'Không mở được máy ảnh trên máy này.';
+        _trouble = _denied ? 'RetroReel chưa được phép dùng máy ảnh. Bật quyền trong Cài đặt của máy rồi thử lại.' : 'Không mở được máy ảnh trên máy này.';
       });
     } catch (e) {
       debugPrint('camera: $e');
@@ -391,7 +391,11 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
 
   Future<void> _shoot() async {
     if (_count > 0) return setState(() => _count = 0); // A second press calls the timer off.
-    if (_c == null || _busy) return;
+    if (_c == null) return;
+    if (_busy) {
+      _more = _mode == Shot.photo && _timer == 0; // Pressed while the last shot is put away: taken right after it.
+      return;
+    }
     if (_mode == Shot.video && _rolling) return _cut();
     if (_mode == Shot.loop) return;
     if (_timer > 0) {
@@ -408,6 +412,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
     if (_mode == Shot.video) return _roll();
     final c = _c, lib = context.library;
     if (c == null) return;
+    _more = false;
     setState(() => _busy = true);
     try {
       final sealed = _prefs.sealed, place = _place();
@@ -429,11 +434,13 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       }
     } catch (e) {
       debugPrint('shoot: $e');
+      _more = false;
       if (e is TimeoutException && mounted) _stop().then((_) => mounted && !_away ? _start() : null).ignore();
       if (mounted) say(context, 'Chưa chụp được. Thử lại nhé.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+    if (_more && mounted && !_away && !_leaving && (_wish ?? _mode) == Shot.photo) return _shoot();
   }
 
   Future<void> _roll() async {

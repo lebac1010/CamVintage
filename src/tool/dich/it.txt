@@ -216,10 +216,6 @@ Mani
 Mani intente a fare qualcosa.
 Avvicinati più di quanto pensi
 La pellicola in bianco e nero fa risaltare le superfici
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 Il video è stato chiuso
 # lib/main.dart
@@ -238,7 +234,7 @@ Impossibile riprodurre questo video
 Impossibile aprire lo store delle app
 Che cosa non va ancora?
 Invia
-Commenti su Hiện: {}
+Commenti su RetroReel: {}
 # lib/ui/screens/board_room.dart
 Foto o video
 Testo
@@ -301,7 +297,7 @@ Fino a {} alla volta
 # lib/ui/screens/camera.dart
 Loop
 Il video sarà muto: manca il permesso per il microfono
-Hiện non può usare la fotocamera. Attiva il permesso nelle Impostazioni del telefono e riprova.
+RetroReel non può usare la fotocamera. Attiva il permesso nelle Impostazioni del telefono e riprova.
 Impossibile aprire la fotocamera di questo telefono.
 Esposizione
 Calore
@@ -484,19 +480,19 @@ Avanti e indietro
 Muto
 Linea temporale, da {} a {} s
 # lib/ui/screens/export.dart
-Hiện ha bisogno del permesso per salvare le foto sul telefono
+RetroReel ha bisogno del permesso per salvare le foto sul telefono
 Non esportate: {}
 Salvate: {}, non esportate: {}
 Salvata nella libreria foto
-Salvato nell'album Hiện
+Salvato nell'album RetroReel
 {} [foto salvata|foto salvate] nella libreria foto
-{} nell'album Hiện
+{} nell'album RetroReel
 Lo spazio sul telefono è finito
 Impossibile salvare sul telefono
 Esportazione non riuscita. Prova una misura più piccola.
 Stampa in corso
 Foto {} di {}. 
-Usa pure altre app, Hiện continua a lavorare in background.
+Usa pure altre app, RetroReel continua a lavorare in background.
 Tieni aperta l'app finché non ha finito.
 Annulla
 Esporta {} foto
@@ -554,7 +550,7 @@ Miscelato secondo {}
 Duplica
 Elimina
 Eliminare {} foto?
-Gli originali e tutte le modifiche in Hiện andranno persi. Le copie salvate sul telefono restano.
+Gli originali e tutte le modifiche in RetroReel andranno persi. Le copie salvate sul telefono restano.
 Segna prima delle foto o dei video
 Un collage accetta solo foto
 Continuare con le prime 5?
@@ -579,7 +575,7 @@ Pubblica su {}
 Instagram apre le foto dalla libreria, quindi prima ne viene salvata lì una copia.
 Scegli dove pubblicare
 Altre app
-Hiện stampa la foto e apre l'app che scegli. Pubblichi con l'account che hai già lì. La posizione non viene mai trasmessa.
+RetroReel stampa la foto e apre l'app che scegli. Pubblichi con l'account che hai già lì. La posizione non viene mai trasmessa.
 Scegli foto o video da pubblicare
 Tema della settimana, [resta|restano] {} [giorno|giorni]
 Vai a scattare
@@ -613,14 +609,14 @@ Metti a fuoco i volti
 Nelle foto, fuoco e luce seguono la persona più vicina. Nessuno viene identificato, niente viene conservato.
 Le foto appaiono solo dopo lo sviluppo. {} pose per rullino.
 Registra la posizione quando scatti
-Hiện non è autorizzata a conoscere la posizione. Attiva il permesso nelle Impostazioni del telefono e riprova.
+RetroReel non è autorizzata a conoscere la posizione. Attiva il permesso nelle Impostazioni del telefono e riprova.
 Resta solo sul telefono.
 Includi la posizione quando esporti
 Si può cambiare a ogni esportazione. I post sui social network non contengono mai la posizione.
 Esporta tutte le foto
 {} foto sul tavolo luminoso
 Lingua
-Informazioni su Hiện
+Informazioni su RetroReel
 Guida
 Valuta l'app
 Scrivi un commento
@@ -632,18 +628,18 @@ Rullino sigillato: attiva il lucchetto nella fotocamera. Le foto restano nel rul
 Sviluppare: apri una foto e scegli Sviluppa. Scorri di lato per cambiare pellicola, tira su il rullino per colori più intensi. Il pulsante con la beuta cambia il bagno. Tieni premuta la foto per vedere l'originale. Il pulsante con l'orologio elenca tutti i passaggi fatti, e puoi togliere ognuno singolarmente.
 Copiare un look su altre foto: tieni premuta una foto sul tavolo luminoso, scegli Copia look, segna le altre e poi Incolla look. Salva come ricette i look che usi spesso.
 Montaggi e collage: segna qualche foto, poi scegli Montaggio o Collage. Tocca due volte un livello per sviluppare solo quello.
-Portare dentro le foto: tocca il più sul tavolo luminoso, oppure scegli Condividi in un'altra app e poi Hiện. Tieni premuta l'icona di Hiện nella schermata Home per andare dritto alla fotocamera.
+Portare dentro le foto: tocca il più sul tavolo luminoso, oppure scegli Condividi in un'altra app e poi RetroReel. Tieni premuta l'icona di RetroReel nella schermata Home per andare dritto alla fotocamera.
 Occhiata veloce: mentre segni le foto, tieni premuta una qualsiasi altra foto.
-Pubblicare: apri la scheda Pubblica, scegli le foto, scrivi due parole e tocca l'app che vuoi. Instagram e Facebook non accettano testo insieme alle foto, così Hiện lo copia per te, pronto da incollare.
+Pubblicare: apri la scheda Pubblica, scegli le foto, scrivi due parole e tocca l'app che vuoi. Instagram e Facebook non accettano testo insieme alle foto, così RetroReel lo copia per te, pronto da incollare.
 Esportare un video richiede un po' di tempo, perché ogni fotogramma viene sviluppato.
 Su Android, intanto, usa pure altre app.
-Le tue foto sono tue. Hiện non acquisisce alcun diritto su di esse, che tu scatti, importi o pubblichi.
+Le tue foto sono tue. RetroReel non acquisisce alcun diritto su di esse, che tu scatti, importi o pubblichi.
 Quando porti una foto in un'altra app, valgono i termini di quell'app.
 L'app è fornita così com'è. Le foto si trovano nella cartella privata dell'app e si perdono quando l'app viene rimossa, quindi esporta sul telefono quelle importanti.
-Hiện non ha account né server e non chiede l'accesso alla rete. Foto, video e tutte le modifiche restano nella cartella privata dell'app sul tuo telefono.
+RetroReel non ha account né server e non chiede l'accesso alla rete. Foto, video e tutte le modifiche restano nella cartella privata dell'app sul tuo telefono.
 La misurazione della luce, la ricerca dei volti per la messa a fuoco, i suggerimenti di pellicole e la rimozione di oggetti avvengono tutti sul telefono, e dei volti non si conserva nulla. Non ci sono tracciamento né pubblicità.
 La posizione viene registrata solo se la attivi nelle Impostazioni, e lascia il telefono solo se la includi quando esporti. I post sui social network non contengono mai la posizione.
-Quando scegli un social network, Hiện consegna la foto stampata a quell'app sul tuo telefono. Da lì in poi se ne occupa quell'app.
+Quando scegli un social network, RetroReel consegna la foto stampata a quell'app sul tuo telefono. Da lì in poi se ne occupa quell'app.
 # lib/ui/screens/shelf.dart
 Ordina lo scaffale
 Ancora nessuna pellicola preferita. Aprine una e tocca il cuore.
@@ -688,7 +684,7 @@ Togli tutte
 Una copia è stata aggiunta al tavolo luminoso
 Info
 Eliminare questa foto?
-L'originale e le modifiche in Hiện andranno persi.
+L'originale e le modifiche in RetroReel andranno persi.
 Scattata
 Aggiunta
 Durata
@@ -708,12 +704,11 @@ Una camera oscura che sta in tasca. Tocca la bacinella e guarda.
 Scegli la tua prima pellicola
 {}. {} Scorri di lato per cambiare, tira su per avere più pellicola e colori più intensi.
 Le tue foto restano con te
-Tutto resta sul telefono, senza account, senza pubblicità. Hiện chiede la fotocamera solo quando la apri, e la libreria solo quando importi o salvi.
+Tutto resta sul telefono, senza account, senza pubblicità. RetroReel chiede la fotocamera solo quando la apri, e la libreria solo quando importi o salvi.
 Accendi la luce rossa
 Avanti
 # lib/ui/theme.dart
 Non ora
 # lib/ui/widgets/parts.dart
--
 Pellicola {}, ISO {}. {}
 Chiudi occhiata veloce

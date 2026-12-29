@@ -19,7 +19,7 @@ b = Image.new('RGB', (1024, 500), INK); b.paste(w, (1024 - w.width, 0))
 fade = Image.linear_gradient('L').rotate(90).resize((230, 500))
 b.paste(Image.new('RGB', (230, 500), INK), (1024 - w.width, 0), fade.transpose(Image.FLIP_LEFT_RIGHT) if fade.getpixel((0, 250)) < 128 else fade)
 d = ImageDraw.Draw(b)
-d.text((64, 142), 'Hiện', font=font('SemiBold', 120), fill=PAPER)
+d.text((64, 142), 'RetroReel', font=font('SemiBold', 120), fill=PAPER)
 d.multiline_text((70, 300), 'A darkroom that fits\nin your pocket', font=font('Medium', 34), fill=PAPER, spacing=8)
 b.save(os.path.join(out, 'feature_1024x500.png'))
 

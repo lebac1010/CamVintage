@@ -2,7 +2,7 @@
 # Leaves the app twice during an export, then hands it a picture the way the share extension does: tool/leave_ios.sh <simulator id> <clip.mp4>
 set -u
 cd "$(dirname "$0")/.."
-S=$1; P=app.hienlab.hien; BOX=/tmp/hien_leave; OUT=build/leave_ios.log
+S=$1; P=com.cheepsoft.PerfectCam; BOX=/tmp/hien_leave; OUT=build/leave_ios.log
 [ -n "${NOBUILD:-}" ] || flutter build ios --simulator --debug -t integration_test/leave_test.dart > build/leave_ios_build.log || { tail -20 build/leave_ios_build.log; exit 1; }
 rm -rf $BOX $OUT; mkdir -p $BOX; cp "$2" $BOX/clip.mp4
 xcrun simctl uninstall "$S" $P 2>/dev/null
@@ -17,7 +17,7 @@ while [ $SECONDS -lt $END ]; do
   [ -z "$a" ] && grep -aq 'LEAVE-ME 1' $OUT && { a=1; away; }
   [ -z "$b" ] && grep -aq 'LEAVE-ME 2' $OUT && { b=1; away; }
   [ -z "$d" ] && grep -aq 'SHARE-ME' $OUT && { d=1
-    G=$(xcrun simctl get_app_container "$S" $P groups | awk '/group.app.hienlab.hien/{print $2}'); mkdir -p "$G/arrivals"; cp test/fixtures/photo2.jpg "$G/arrivals/"; away; }
+    G=$(xcrun simctl get_app_container "$S" $P groups | awk '/group.com.cheepsoft.PerfectCam/{print $2}'); mkdir -p "$G/arrivals"; cp test/fixtures/photo2.jpg "$G/arrivals/"; away; }
   sleep .2
 done
 sleep 3 # What fails while the test is put away is told after LEAVE-DONE.

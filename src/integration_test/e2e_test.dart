@@ -250,7 +250,7 @@ void main() {
     await tap(t, 'Xuất hoặc chia sẻ');
     await shot(t, '11c_export');
     await tap(t, find.text(tr('Lưu vào máy')));
-    await until(t, () => find.text(tr(Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album Hiện')).evaluate().isNotEmpty, 'the saved copy', 40);
+    await until(t, () => find.text(tr(Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album RetroReel')).evaluate().isNotEmpty, 'the saved copy', 40);
     await shot(t, '11d_saved');
     await home(t);
 
@@ -322,7 +322,7 @@ void main() {
     await go(t, PublishRoom([lib.byId(photo.id)!, ?shotVideo], week: week));
     await t.enterText(find.byType(TextField).first, 'Tấm đầu tiên từ máy thật');
     await shot(t, '16b_typing');
-    await tap(t, 'Thêm thẻ #hien');
+    await tap(t, 'Thêm thẻ #retroreel');
     FocusManager.instance.primaryFocus?.unfocus();
     await wait(t, 900);
     await shot(t, '17_publish');

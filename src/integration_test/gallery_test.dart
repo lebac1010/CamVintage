@@ -219,13 +219,22 @@ void main() {
     });
     await home(t);
     await part(t, 'Khoanh ảnh', () async {
+      // A folded phone shows only the first strip at once; the rest has to be within reach.
+      Future<void> bring(String id) async {
+        await Scrollable.ensureVisible(t.element(find.byKey(ValueKey(id))), alignment: .3);
+        await wait(t, 300);
+      }
+
+      await bring(p1.id);
       await t.longPress(find.byKey(ValueKey(p1.id)));
       await wait(t);
       expect(find.text('Đã khoanh 1 tấm'), findsOneWidget);
       for (final p in lib.photos) {
+        await bring(p.id);
         expect(find.byKey(ValueKey(p.id)).hitTestable(), findsOneWidget, reason: 'thanh công cụ không được che ảnh');
       }
       await proof(t, '09_khoanh', 'Khoanh ảnh', 'Thanh công cụ hiện lên mà không che tấm nào trong 4 tấm');
+      await bring(p3.id);
       await t.longPress(find.byKey(ValueKey(p3.id)));
       await wait(t, 1200);
       expect(find.byType(Still), findsOneWidget);
@@ -553,9 +562,9 @@ void main() {
       await wait(t, 500);
       FocusManager.instance.primaryFocus?.unfocus();
       await wait(t, 900);
-      await tap(t, 'Thêm thẻ #hiện');
-      expect(t.widget<TextField>(find.byType(TextField)).controller!.text.trim(), 'Tấm đầu tiên #hiện');
-      await proof(t, '57_soan_bai', 'Soạn bài đăng', 'Chạm thẻ thì #hiện được nối vào lời viết');
+      await tap(t, 'Thêm thẻ #retroreel');
+      expect(t.widget<TextField>(find.byType(TextField)).controller!.text.trim(), 'Tấm đầu tiên #retroreel');
+      await proof(t, '57_soan_bai', 'Soạn bài đăng', 'Chạm thẻ thì #retroreel được nối vào lời viết');
       await home(t);
       lib.sent([p1.id], week: week);
       await wait(t);
@@ -612,10 +621,10 @@ void main() {
       await tap(t, find.text('Phòng tối'));
       Future<void> down(Finder f) async {
         for (var i = 0; i < 14 && f.hitTestable().evaluate().isEmpty; i++) {
-          await t.dragFrom(const Offset(400, 450), const Offset(0, -240));
+          await t.dragFrom(t.getCenter(find.byType(Scaffold).first), const Offset(0, -240));
           await wait(t, 500);
         }
-        await t.dragFrom(const Offset(400, 450), const Offset(0, -130)); // Out from behind the rail.
+        await t.dragFrom(t.getCenter(find.byType(Scaffold).first), const Offset(0, -130)); // Out from behind the rail.
         await wait(t, 500);
       }
 

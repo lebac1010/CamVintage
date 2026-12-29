@@ -73,7 +73,7 @@ class _ViewerState extends State<Viewer> {
             })),
         Act(Icons.info_outline_rounded, 'Thông tin', () => run(() => _info(p))),
         Act(Icons.delete_outline_rounded, 'Xóa', () => run(() async {
-              if (!await sure(context, 'Xóa tấm này?', 'Ảnh gốc và chỉnh sửa trong Hiện sẽ mất.', 'Xóa')) return;
+              if (!await sure(context, 'Xóa tấm này?', 'Ảnh gốc và chỉnh sửa trong RetroReel sẽ mất.', 'Xóa')) return;
               if (!mounted || !await attempt(context, () => lib.remove([p.id]))) return;
               if (mounted) closeRoom(context);
             }), danger: true),

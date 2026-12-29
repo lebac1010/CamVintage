@@ -5,7 +5,7 @@
 # NOBUILD=1 uses the app built last time; TONGUE=vi walks it in another language. TEST=gallery photographs every screen.
 set -u
 cd "$(dirname "$0")/.."
-S=$1; CLIP=$2; D=${3:-}; P=app.hienlab.hien; BOX=/tmp/hien_e2e; OUT=build/${TEST:-e2e}_ios/${D:-one}
+S=$1; CLIP=$2; D=${3:-}; P=com.cheepsoft.PerfectCam; BOX=/tmp/hien_e2e; OUT=build/${TEST:-e2e}_ios/${D:-one}
 [ -n "${NOBUILD:-}" ] || flutter build ios --simulator --debug -t integration_test/${TEST:-e2e}_test.dart --dart-define=BOX=$BOX --dart-define=ONLY="${ONLY:-}" --dart-define=TONGUE=${TONGUE:-en} || exit 1
 rm -rf $BOX "$OUT"; mkdir -p $BOX "$OUT/shots"
 cp test/fixtures/photo[123].jpg $BOX/; cp "$CLIP" $BOX/clip.mp4

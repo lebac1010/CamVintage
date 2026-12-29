@@ -190,7 +190,7 @@ class Lab {
         final at = '${taken.year}:${p(taken.month)}:${p(taken.day)} ${p(taken.hour)}:${p(taken.minute)}:${p(taken.second)}';
         im.exif.imageIfd['DateTime'] = at;
         im.exif.exifIfd[0x9003] = img.IfdValueAscii(at); // DateTimeOriginal, what galleries sort by
-        im.exif.imageIfd['Software'] = 'Hien';
+        im.exif.imageIfd['Software'] = 'RetroReel';
       }
       if (place != null) {
         img.IfdValueRational dms(double v) {
@@ -277,10 +277,10 @@ abstract final class Finish {
             _hole(c, Offset(x, y), Size(s * .1, s * .072));
           }
         }
-        _edge(c, 'HIỆN 16   ${e.stock?.iso ?? 400}', s * .045, Offset(out.width - r.left * .46, r.center.dy), turn: true);
+        _edge(c, 'RETROREEL 16   ${e.stock?.iso ?? 400}', s * .045, Offset(out.width - r.left * .46, r.center.dy), turn: true);
       case Frame.roll120:
         final h = r.top;
-        _edge(c, '${Film.big(e.stock?.name ?? 'Hiện')} ${e.stock?.iso ?? 400}', h * .4, Offset(r.left + s * .2, out.height - h * .5));
+        _edge(c, '${Film.big(e.stock?.name ?? 'RetroReel')} ${e.stock?.iso ?? 400}', h * .4, Offset(r.left + s * .2, out.height - h * .5));
         _edge(c, '7', h * .52, Offset(r.right - s * .1, out.height - h * .5));
         _edge(c, '6A', h * .4, Offset(r.right - s * .12, h * .5));
       default:
@@ -328,8 +328,8 @@ abstract final class Finish {
         c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(x, yy, w, h * .42), Radius.circular(h * .07)), hole);
       }
     }
-    final name = Film.big(e.stock?.name ?? 'Hiện');
-    final tp = text('$name ${e.stock?.iso ?? 400}      12A      HIỆN      13', h * .25, const Color(0xFFF2953A));
+    final name = Film.big(e.stock?.name ?? 'RetroReel');
+    final tp = text('$name ${e.stock?.iso ?? 400}      12A      RETROREEL      13', h * .25, const Color(0xFFF2953A));
     tp.paint(c, Offset(r.left + h * .3, h * .66));
   }
 

@@ -216,10 +216,6 @@ Manos
 Unas manos haciendo algo.
 Acércate más de lo que crees
 La película en blanco y negro resalta la textura
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 El video se cerró
 # lib/main.dart
@@ -238,7 +234,7 @@ No se puede reproducir este video
 No se pudo abrir la tienda de apps
 ¿Qué falta por mejorar?
 Enviar
-Comentarios sobre Hiện: {}
+Comentarios sobre RetroReel: {}
 # lib/ui/screens/board_room.dart
 Foto o video
 Texto
@@ -301,7 +297,7 @@ Hasta {} a la vez
 # lib/ui/screens/camera.dart
 Bucle
 El video no tendrá sonido: falta el permiso del micrófono
-Hiện no tiene permiso para usar la cámara. Actívalo en los Ajustes del teléfono e inténtalo de nuevo.
+RetroReel no tiene permiso para usar la cámara. Actívalo en los Ajustes del teléfono e inténtalo de nuevo.
 No se pudo abrir la cámara de este teléfono.
 Exposición
 Calidez
@@ -484,19 +480,19 @@ Ida y vuelta
 Silenciar
 Línea de tiempo, de {} a {} segundos
 # lib/ui/screens/export.dart
-Hiện necesita permiso para guardar fotos en el teléfono
+RetroReel necesita permiso para guardar fotos en el teléfono
 Sin exportar: {}
 Guardadas: {}, sin exportar: {}
 Guardada en tu fototeca
-Guardado en el álbum Hiện
+Guardado en el álbum RetroReel
 {} [foto guardada|fotos guardadas] en tu fototeca
-{} [foto guardada|fotos guardadas] en el álbum Hiện
+{} [foto guardada|fotos guardadas] en el álbum RetroReel
 No queda espacio en el teléfono
 No se pudo guardar en el teléfono
 La exportación falló. Prueba un tamaño menor.
 Imprimiendo
 {} de {}. 
-Puedes usar otras apps, Hiện sigue trabajando en segundo plano.
+Puedes usar otras apps, RetroReel sigue trabajando en segundo plano.
 Deja la app abierta hasta que termine.
 Cancelar
 Exportar {} [foto|fotos]
@@ -554,7 +550,7 @@ Preparado según {}
 Duplicar
 Eliminar
 ¿Eliminar {} [foto|fotos]?
-Se perderán los originales y todas las ediciones en Hiện. Las copias guardadas en el teléfono no se tocan.
+Se perderán los originales y todas las ediciones en RetroReel. Las copias guardadas en el teléfono no se tocan.
 Marca antes fotos o videos
 El collage solo admite fotos fijas
 ¿Continuar con las 5 primeras?
@@ -579,7 +575,7 @@ Publicar en {}
 Instagram abre las fotos desde tu fototeca, por eso primero se guarda una copia allí.
 Elige dónde publicar
 Otras apps
-Hiện imprime la foto y abre la app que elijas. Publicas con la cuenta que ya tienes ahí. La ubicación nunca se incluye.
+RetroReel imprime la foto y abre la app que elijas. Publicas con la cuenta que ya tienes ahí. La ubicación nunca se incluye.
 Elige fotos o videos para publicar
 Tema de la semana, días restantes: {}
 Ir a disparar
@@ -613,14 +609,14 @@ Enfocar caras
 En las fotos, el enfoque y la luz siguen a la persona más cercana. No se identifica a nadie ni se guarda nada.
 Las fotos solo aparecen una vez reveladas. {} tomas por rollo.
 Registrar la ubicación al disparar
-Hiện no tiene permiso para conocer la ubicación. Actívalo en los Ajustes del teléfono e inténtalo de nuevo.
+RetroReel no tiene permiso para conocer la ubicación. Actívalo en los Ajustes del teléfono e inténtalo de nuevo.
 Solo se guarda en el teléfono.
 Incluir la ubicación al exportar
 Puedes cambiarlo en cada exportación. Al publicar en redes sociales, la ubicación siempre se quita.
 Exportar todas las fotos
 {} [foto|fotos] en la mesa de luz
 Idioma
-Acerca de Hiện
+Acerca de RetroReel
 Guía
 Valorar la app
 Escribir un comentario
@@ -632,18 +628,18 @@ Rollo sellado: activa el candado en la cámara. Las fotos se quedan en el rollo 
 Revelar: abre una foto y elige Revelar. Desliza hacia los lados para cambiar de película y tira del cartucho hacia arriba para un color más intenso. El botón del matraz cambia el baño. Mantén pulsada la foto para ver el original. El botón del reloj muestra todos los pasos hechos, y puedes quitar cualquiera por separado.
 Copiar un estilo a otras fotos: mantén pulsada una foto en la mesa de luz, elige Copiar estilo, marca las demás y elige Pegar estilo. Guarda como recetas los estilos que más uses.
 Montajes y collages: marca varias fotos y elige Montaje o Collage. Toca dos veces una capa para revelar solo esa capa.
-Traer fotos: toca el signo más en la mesa de luz, o elige Compartir en otra app y luego Hiện. Mantén pulsado el icono de Hiện en la pantalla de inicio para ir directo a la cámara.
+Traer fotos: toca el signo más en la mesa de luz, o elige Compartir en otra app y luego RetroReel. Mantén pulsado el icono de RetroReel en la pantalla de inicio para ir directo a la cámara.
 Vista rápida: mientras marcas fotos, mantén pulsada cualquier otra.
-Publicar: abre la pestaña Publicar, elige fotos, escribe unas palabras y toca la app que quieras. Instagram y Facebook no aceptan texto junto con las fotos, así que Hiện lo copia para que lo pegues.
+Publicar: abre la pestaña Publicar, elige fotos, escribe unas palabras y toca la app que quieras. Instagram y Facebook no aceptan texto junto con las fotos, así que RetroReel lo copia para que lo pegues.
 Los videos tardan en exportarse porque se revela cada fotograma.
 En Android puedes usar otras apps mientras tanto.
-Tus fotos son tuyas. Hiện no adquiere ningún derecho sobre ellas, ya sea que las tomes, importes o publiques.
+Tus fotos son tuyas. RetroReel no adquiere ningún derecho sobre ellas, ya sea que las tomes, importes o publiques.
 Cuando llevas una foto a otra app, se aplican los términos de esa app.
 La app se ofrece tal cual. Las fotos están en la carpeta privada de la app y se pierden al desinstalarla, así que exporta las importantes al teléfono.
-Hiện no tiene cuentas ni servidores, y no pide acceso a la red. Las fotos, los videos y todas las ediciones se quedan en la carpeta privada de la app en tu teléfono.
+RetroReel no tiene cuentas ni servidores, y no pide acceso a la red. Las fotos, los videos y todas las ediciones se quedan en la carpeta privada de la app en tu teléfono.
 La medición de luz, la detección de caras para enfocar, las sugerencias de película y la eliminación de objetos funcionan en el teléfono, y no se guarda nada sobre las caras. No hay rastreo ni publicidad.
 La ubicación solo se registra si la activas en Ajustes, y solo sale del teléfono si decides incluirla al exportar. Al publicar en redes sociales, la ubicación siempre se quita.
-Cuando eliges una red social, Hiện entrega la foto impresa a esa app en tu teléfono. A partir de ahí, esa app se encarga de la foto.
+Cuando eliges una red social, RetroReel entrega la foto impresa a esa app en tu teléfono. A partir de ahí, esa app se encarga de la foto.
 # lib/ui/screens/shelf.dart
 Ordenar el estante de películas
 Aún no hay películas favoritas. Abre una y toca el corazón.
@@ -688,7 +684,7 @@ Quitar todo
 Se añadió una copia a la mesa de luz
 Info
 ¿Eliminar esta foto?
-Se perderán el original y las ediciones en Hiện.
+Se perderán el original y las ediciones en RetroReel.
 Tomada
 Añadida
 Duración
@@ -708,12 +704,11 @@ Un cuarto oscuro que cabe en el bolsillo. Toca la cubeta y mira.
 Elige tu primer rollo
 {}. {} Desliza hacia los lados para cambiar, tira hacia arriba para sacar más película e intensificar el color.
 Tus fotos se quedan contigo
-Todo se queda en el teléfono, sin cuenta y sin anuncios. Hiện solo pide acceso a la cámara cuando la abres, y a la galería cuando importas o guardas fotos.
+Todo se queda en el teléfono, sin cuenta y sin anuncios. RetroReel solo pide acceso a la cámara cuando la abres, y a la galería cuando importas o guardas fotos.
 Encender la luz roja
 Siguiente
 # lib/ui/theme.dart
 Ahora no
 # lib/ui/widgets/parts.dart
--
 Película {}, ISO {}. {}
 Cerrar vista rápida

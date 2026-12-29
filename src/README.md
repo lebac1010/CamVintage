@@ -1,4 +1,4 @@
-# Hiện
+# RetroReel
 
 A pocket darkroom for Android and iOS. Shoot, develop with film looks, cut video, make collages, then hand the result straight to Instagram, Facebook, Threads, TikTok and others. Needs Android 10 (API 29) or newer.
 
@@ -18,7 +18,7 @@ The Android release is signed with the upload key named in `android/key.properti
 
 The steps to both stores are in `../docs/PHAT_HANH.md` (Vietnamese). The version is in `pubspec.yaml`; the number after `+` must grow with every upload.
 
-On iOS the app and its share extension exchange files through the app group `group.app.hienlab.hien`. Turn that group on for both targets in your developer account.
+On iOS the app and its share extension exchange files through the app group `group.com.cheepsoft.PerfectCam`. Turn that group on for both targets in your developer account.
 
 ## Languages
 
@@ -54,7 +54,7 @@ The app cannot know whether the other app finished posting. "Sent" means the pic
 | From | What happens |
 |---|---|
 | Holding the app icon | Shortcuts to the camera, import and post |
-| Share in another app | Photos and videos are copied to the light table. On iOS they arrive the next time Hiện is opened |
+| Share in another app | Photos and videos are copied to the light table. On iOS they arrive the next time RetroReel is opened |
 | `hien://go/camera`, `import`, `post` | Opens that place |
 
 ## Tests
@@ -101,6 +101,6 @@ On Windows, set `FLUTTER_ROOT` so that test screenshots include icons.
 | `android/.../Reel.kt`, `ios/Runner/AppDelegate.swift` | Video decoding and encoding |
 | `android/.../Lens.kt`, `ios/Runner/Lens.swift` | ISO, shutter speed, faces |
 | `android/.../Darkroom.kt` | Keeps a video export going in the background |
-| `ios/ShareIn` | "Share to Hiện" on iOS |
+| `ios/ShareIn` | "Share to RetroReel" on iOS |
 
 Fonts, all OFL, in `assets/fonts`: Manrope for the interface, cut down to Latin, Vietnamese and Cyrillic; the phone supplies other scripts. Saira Extra Condensed and Be Vietnam Pro are what cassettes and captions on photos are printed in, so leave those alone.

@@ -216,10 +216,6 @@ Hände
 Hände, die gerade etwas tun.
 Geh näher ran, als du denkst
 Schwarzweißfilm bringt Strukturen zur Geltung
-# lib/engine/lab.dart
--
--
--
 # lib/engine/reel.dart
 Das Video wurde geschlossen
 # lib/main.dart
@@ -238,7 +234,7 @@ Dieses Video kann nicht abgespielt werden
 Der App-Store ließ sich nicht öffnen
 Was stimmt noch nicht?
 Senden
-Feedback zu Hiện: {}
+Feedback zu RetroReel: {}
 # lib/ui/screens/board_room.dart
 Foto oder Video
 Text
@@ -301,7 +297,7 @@ Höchstens {} auf einmal
 # lib/ui/screens/camera.dart
 Loop
 Das Video wird stumm: Der Zugriff aufs Mikrofon fehlt
-Hiện darf die Kamera nicht verwenden. Erlaube es in den Einstellungen deines Handys und versuch es noch einmal.
+RetroReel darf die Kamera nicht verwenden. Erlaube es in den Einstellungen deines Handys und versuch es noch einmal.
 Die Kamera dieses Handys ließ sich nicht öffnen.
 Belichtung
 Wärme
@@ -484,19 +480,19 @@ Hin und zurück
 Stumm
 Zeitachse, von {} bis {} s
 # lib/ui/screens/export.dart
-Hiện braucht die Erlaubnis, Fotos auf dem Handy zu speichern
+RetroReel braucht die Erlaubnis, Fotos auf dem Handy zu speichern
 {} nicht exportiert
 {} gespeichert, {} nicht exportiert
 In der Fotomediathek gesichert
-Im Album Hiện gespeichert
+Im Album RetroReel gespeichert
 {} [Bild|Bilder] in der Fotomediathek gesichert
-{} im Album Hiện gespeichert
+{} im Album RetroReel gespeichert
 Auf dem Handy ist kein Platz mehr
 Konnte nicht auf dem Handy gespeichert werden
 Der Export ist fehlgeschlagen. Versuch es mit einer kleineren Größe.
 Wird gedruckt
 Bild {} von {}. 
-Du kannst ruhig andere Apps nutzen, Hiện arbeitet im Hintergrund weiter.
+Du kannst ruhig andere Apps nutzen, RetroReel arbeitet im Hintergrund weiter.
 Lass die App offen, bis alles fertig ist.
 Abbrechen
 {} [Foto|Fotos] exportieren
@@ -554,7 +550,7 @@ Gemischt nach {}
 Duplizieren
 Löschen
 {} [Foto|Fotos] löschen?
-Die Originale und alle Änderungen in Hiện gehen verloren. Auf dem Handy gespeicherte Kopien bleiben.
+Die Originale und alle Änderungen in RetroReel gehen verloren. Auf dem Handy gespeicherte Kopien bleiben.
 Markiere zuerst Fotos oder Videos
 Eine Collage nimmt nur Fotos auf
 Mit den ersten 5 weitermachen?
@@ -579,7 +575,7 @@ Auf {} posten
 Instagram öffnet Bilder aus der Fotomediathek, daher wird dort zuerst eine Kopie gesichert.
 Wähle, wo du postest
 Andere Apps
-Hiện druckt das Foto und öffnet die App deiner Wahl. Du postest mit dem Konto, das du dort schon hast. Der Standort geht nie mit.
+RetroReel druckt das Foto und öffnet die App deiner Wahl. Du postest mit dem Konto, das du dort schon hast. Der Standort geht nie mit.
 Fotos oder Videos zum Posten wählen
 Thema der Woche, noch {} [Tag|Tage]
 Losziehen
@@ -613,14 +609,14 @@ Auf Gesichter scharf stellen
 Beim Fotografieren folgen Fokus und Licht der nächsten Person. Niemand wird erkannt, nichts wird gespeichert.
 Fotos erscheinen erst nach dem Entwickeln. {} Aufnahmen pro Rolle.
 Standort beim Fotografieren speichern
-Hiện darf den Standort nicht abrufen. Erlaube es in den Einstellungen des Telefons und versuche es erneut.
+RetroReel darf den Standort nicht abrufen. Erlaube es in den Einstellungen des Telefons und versuche es erneut.
 Bleibt nur auf dem Handy.
 Standort beim Export mitgeben
 Lässt sich bei jedem Export ändern. Beiträge in sozialen Netzwerken enthalten nie den Standort.
 Alle Fotos exportieren
 {} [Foto|Fotos] auf dem Leuchttisch
 Sprache
-Über Hiện
+Über RetroReel
 Anleitung
 App bewerten
 Feedback schreiben
@@ -632,18 +628,18 @@ Versiegelte Rolle: Schalte in der Kamera das Schloss ein. Die Fotos bleiben in d
 Entwickeln: Öffne ein Foto und wähle Entwickeln. Wische seitwärts, um den Film zu wechseln, und zieh die Patrone hoch für kräftigere Farben. Der Knopf mit dem Laborkolben wechselt das Bad. Halte das Foto gedrückt, um das Original zu sehen. Der Knopf mit der Uhr zeigt alle bisherigen Schritte, und jeder lässt sich einzeln entfernen.
 Look auf andere Fotos übertragen: Halte ein Foto auf dem Leuchttisch gedrückt, wähle Look kopieren, markiere die anderen und wähle Look einfügen. Looks, die du oft nutzt, speicherst du als Rezept.
 Montagen und Collagen: Markiere ein paar Fotos und wähle dann Montage oder Collage. Tippe doppelt auf eine Ebene, um nur diese Ebene zu entwickeln.
-Fotos hereinholen: Tippe auf das Plus auf dem Leuchttisch oder wähle in einer anderen App Teilen und dann Hiện. Halte das Hiện-Symbol auf dem Startbildschirm gedrückt, um direkt zur Kamera zu kommen.
+Fotos hereinholen: Tippe auf das Plus auf dem Leuchttisch oder wähle in einer anderen App Teilen und dann RetroReel. Halte das RetroReel-Symbol auf dem Startbildschirm gedrückt, um direkt zur Kamera zu kommen.
 Schnellansicht: Halte beim Markieren ein beliebiges anderes Foto gedrückt.
-Posten: Öffne den Tab Posten, wähle Fotos, schreib ein paar Worte und tippe auf die gewünschte App. Instagram und Facebook nehmen keinen Text zu Fotos an, deshalb kopiert Hiện ihn für dich zum Einfügen.
+Posten: Öffne den Tab Posten, wähle Fotos, schreib ein paar Worte und tippe auf die gewünschte App. Instagram und Facebook nehmen keinen Text zu Fotos an, deshalb kopiert RetroReel ihn für dich zum Einfügen.
 Der Export von Videos dauert eine Weile, weil jedes einzelne Bild entwickelt wird.
 Unter Android kannst du währenddessen ruhig andere Apps nutzen.
-Deine Fotos gehören dir. Hiện beansprucht keine Rechte daran, egal ob du fotografierst, importierst oder postest.
+Deine Fotos gehören dir. RetroReel beansprucht keine Rechte daran, egal ob du fotografierst, importierst oder postest.
 Wenn du ein Foto in eine andere App mitnimmst, gelten die Bedingungen dieser App.
 Die App wird so bereitgestellt, wie sie ist. Fotos liegen im privaten Ordner der App und gehen verloren, wenn die App entfernt wird. Exportiere die wichtigen deshalb auf das Handy.
-Hiện hat keine Konten, keine Server und fragt nicht nach Netzwerkzugriff. Fotos, Videos und alle Änderungen bleiben im privaten Ordner der App auf deinem Handy.
+RetroReel hat keine Konten, keine Server und fragt nicht nach Netzwerkzugriff. Fotos, Videos und alle Änderungen bleiben im privaten Ordner der App auf deinem Handy.
 Belichtungsmessung, Gesichtersuche für den Fokus, Filmvorschläge und das Entfernen von Objekten laufen auf dem Handy, und nichts über Gesichter wird gespeichert. Es gibt kein Tracking und keine Werbung.
 Der Standort wird nur gespeichert, wenn du es in den Einstellungen einschaltest, und verlässt das Handy nur, wenn du ihn beim Export mitgibst. Beiträge in sozialen Netzwerken enthalten nie den Standort.
-Wenn du ein soziales Netzwerk wählst, übergibt Hiện das gedruckte Foto an diese App auf deinem Handy. Ab dann ist diese App für das Foto zuständig.
+Wenn du ein soziales Netzwerk wählst, übergibt RetroReel das gedruckte Foto an diese App auf deinem Handy. Ab dann ist diese App für das Foto zuständig.
 # lib/ui/screens/shelf.dart
 Filmregal ordnen
 Noch keine Lieblingsfilme. Öffne einen Film und tippe auf das Herz.
@@ -688,7 +684,7 @@ Alle entfernen
 Eine Kopie liegt jetzt auf dem Leuchttisch
 Info
 Dieses Foto löschen?
-Das Original und die Änderungen in Hiện gehen verloren.
+Das Original und die Änderungen in RetroReel gehen verloren.
 Aufgenommen
 Hinzugefügt
 Länge
@@ -708,12 +704,11 @@ Eine Dunkelkammer für die Hosentasche. Berühr die Schale und schau, was passie
 Wähle deinen ersten Film
 {}. {} Wische seitwärts zum Wechseln, zieh hoch für mehr Film und kräftigere Farben.
 Deine Fotos bleiben bei dir
-Alles bleibt auf dem Handy, ohne Konto, ohne Werbung. Hiện fragt erst nach der Kamera, wenn du sie öffnest, und erst nach der Mediathek, wenn du Fotos importierst oder speicherst.
+Alles bleibt auf dem Handy, ohne Konto, ohne Werbung. RetroReel fragt erst nach der Kamera, wenn du sie öffnest, und erst nach der Mediathek, wenn du Fotos importierst oder speicherst.
 Rotlicht einschalten
 Weiter
 # lib/ui/theme.dart
 Nicht jetzt
 # lib/ui/widgets/parts.dart
--
 Film {}, ISO {}. {}
 Schnellansicht schließen

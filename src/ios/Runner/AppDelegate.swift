@@ -529,7 +529,22 @@ final class Phone: NSObject, CLLocationManagerDelegate {
         let d = Phone.taken(URL(fileURLWithPath: path))
         DispatchQueue.main.async { result(d.map { Int($0.timeIntervalSince1970 * 1000) }) }
       }
+    case "mail":
+      let a = call.arguments as? [String: Any]
+      var u = URLComponents()
+      u.scheme = "mailto"
+      u.path = a?["to"] as? String ?? ""
+      u.queryItems = ["subject", "body"].map { URLQueryItem(name: $0, value: a?[$0] as? String) }
+      // A plus sign would otherwise arrive as a space in some mail apps.
+      u.percentEncodedQuery = u.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+      guard let url = u.url else { return result(false) }
+      UIApplication.shared.open(url) { result($0) }
     case "store":
+      // A button has to do something each time: iOS shows its own card only now and then.
+      if (call.arguments as? [String: Any])?["page"] as? Bool == true, let u = URL(string: "https://apps.apple.com/app/id1152796168?action=write-review") {
+        UIApplication.shared.open(u) { result($0) }
+        return
+      }
       guard let s = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else {
         result(false)
         return
@@ -640,7 +655,7 @@ final class Arrivals {
   /// Files the share extension left for us. They stay in its box until Dart has taken them in and deletes them,
   /// so an app that is closed halfway finds them again next time.
   func collect() {
-    guard let box = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.app.hienlab.hien")?.appendingPathComponent("arrivals"),
+    guard let box = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.cheepsoft.PerfectCam")?.appendingPathComponent("arrivals"),
       let all = try? FileManager.default.contentsOfDirectory(at: box, includingPropertiesForKeys: [.creationDateKey])
     else { return }
     // Half copies of a share that was cut off would stay for ever.

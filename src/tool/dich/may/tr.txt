@@ -1,10 +1,10 @@
-Hiện, fotoğraf ve video çekebilmeniz için kamerayı kullanır.
-Hiện, siz video çekerken sesi kaydeder.
-Hiện, seçtiğiniz fotoğrafları ışık masasına koymak için okur.
-Hiện, banyo edilen fotoğrafları galerinize kaydeder.
-Hiện, bu seçeneği açtığınızda çekim yerini fotoğraflara yazar.
-Hiện, kasetlerdeki ışık elinizi izlesin diye telefonun eğimini kullanır.
+RetroReel, fotoğraf ve video çekebilmeniz için kamerayı kullanır.
+RetroReel, siz video çekerken sesi kaydeder.
+RetroReel, seçtiğiniz fotoğrafları ışık masasına koymak için okur.
+RetroReel, banyo edilen fotoğrafları galerinize kaydeder.
+RetroReel, bu seçeneği açtığınızda çekim yerini fotoğraflara yazar.
+RetroReel, kasetlerdeki ışık elinizi izlesin diye telefonun eğimini kullanır.
 Kamera
 Fotoğraf içe aktar
 Fotoğraf yayınla
-Hiện ile banyo et
+RetroReel ile banyo et
