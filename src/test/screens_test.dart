@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hien/domain/prompts.dart';
+import 'package:hien/ui/screens/editor.dart';
 import 'package:hien/ui/screens/publish.dart';
 import 'package:hien/ui/screens/camera.dart';
 import 'package:hien/ui/screens/export.dart';
@@ -133,6 +134,35 @@ void main() {
       await tap(t, label);
       await snap(t, 'edit_$name');
     }
+    await leave(t);
+  }, timeout: const Timeout(Duration(seconds: 40)));
+
+  testWidgets('a finger paints with the brush', (t) async {
+    await open(t);
+    await t.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
+    await settle(t);
+    await t.tap(find.byKey(ValueKey(lib.photos[1].id)));
+    await settle(t, 10);
+    await t.tap(find.text(tr('Tráng màu')));
+    await settle(t, 14);
+    await tap(t, 'Cọ');
+    final r = t.state<EditorState>(find.byType(EditorRoom)), at = t.getCenter(find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_StagePainter'));
+    for (var i = 1; i <= 2; i++) {
+      final g = await t.startGesture(at);
+      for (var k = 0; k < 6; k++) {
+        await g.moveBy(const Offset(8, 0));
+      }
+      await g.up();
+      await settle(t);
+      expect(r.m.edit.strokes, hasLength(i));
+    }
+    final a = await t.startGesture(at, pointer: 21), b = await t.startGesture(at + const Offset(30, 0), pointer: 22);
+    await a.moveBy(const Offset(9, 0));
+    await b.moveBy(const Offset(9, 0));
+    await a.up();
+    await b.up();
+    await settle(t);
+    expect(r.m.edit.strokes, hasLength(2), reason: 'two fingers zoom, they do not paint');
     await leave(t);
   }, timeout: const Timeout(Duration(seconds: 40)));
 

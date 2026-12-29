@@ -511,7 +511,7 @@ class _BoardRoomState extends State<BoardRoom> with SingleTickerProviderStateMix
                   OutlinedButton.icon(style: OutlinedButton.styleFrom(minimumSize: const Size(48, 44)), onPressed: _add, icon: const Icon(Icons.add_rounded, size: 20), label: const Text('Thêm')),
                 ])),
             SizedBox(
-                height: b.movie || _layer != null ? 184 : 60,
+                height: b.movie || _layer != null ? 198 : 60,
                 child: _layer != null
                     ? _layerTools(_layer!)
                     : b.movie

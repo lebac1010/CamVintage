@@ -309,7 +309,16 @@ class _FilmRackState extends State<FilmRack> {
   }
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) {
+    if (acrossOf(context) == 3) return _rack();
+    // On a wide screen the neighbours stand far apart: they fade out instead of leaving a sliver at the edge.
+    return ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (r) => const LinearGradient(colors: [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)], stops: [.01, .09, .91, .99]).createShader(r),
+        child: _rack());
+  }
+
+  Widget _rack() => GestureDetector(
       onVerticalDragUpdate: widget.onPull == null ? null : (d) => widget.onPull!((widget.pull - d.delta.dy / 160).clamp(0, 1)),
       onVerticalDragEnd: widget.onPull == null ? null : (_) => widget.onPullEnd?.call(),
       child: PageView.builder(

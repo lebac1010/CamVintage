@@ -133,7 +133,23 @@ class HomeState extends State<Home> {
     say(context, trouble == null ? 'Đã đặt $ok tấm lên bàn soi' : (ok == 0 ? trouble : 'Đã nhập $ok tấm. $trouble'));
   }
 
-  void _toggle(String id) => setState(() => _picked.contains(id) ? _picked.remove(id) : _picked.add(id));
+  void _toggle(String id) {
+    final first = _picked.isEmpty;
+    setState(() => _picked.contains(id) ? _picked.remove(id) : _picked.add(id));
+    if (first) WidgetsBinding.instance.addPostFrameCallback((_) => _clear(id));
+  }
+
+  /// The tools come up over the table: on a low screen they would hide the very pictures to choose from.
+  void _clear(String id) {
+    if (!mounted) return;
+    Element? at;
+    void look(Element e) => e.widget.key == ValueKey(id) ? at = e : (at == null ? e.visitChildren(look) : null);
+    context.visitChildElements(look);
+    final box = at?.renderObject;
+    if (box is! RenderBox) return;
+    final low = box.localToGlobal(Offset(0, box.size.height)).dy, free = MediaQuery.sizeOf(context).height - 240;
+    if (low > free) Scrollable.ensureVisible(at!, alignment: .2, duration: const Duration(milliseconds: 260), curve: Curves.easeOut);
+  }
 
   Future<void> _filter() async {
     final prefs = context.library.prefs;
@@ -235,7 +251,7 @@ class HomeState extends State<Home> {
                         DecoratedSliver(
                             decoration: const BoxDecoration(color: C.paper),
                             sliver: SliverPadding(
-                                padding: const EdgeInsets.only(bottom: 150, top: 4),
+                                padding: EdgeInsets.only(bottom: picking ? 290 : 150, top: 4),
                                 sliver: SliverList.builder(
                                     itemCount: (shown.length / across).ceil(),
                                     itemBuilder: (_, i) => FilmStrip(

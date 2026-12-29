@@ -136,16 +136,19 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                 Flexible(
                     child: ListView.builder(
                         shrinkWrap: true,
-                        reverse: true,
                         itemCount: m.steps.length,
-                        itemBuilder: (_, i) => ListTile(
+                        // The newest step on top, in sight however long the list is.
+                        itemBuilder: (_, row) {
+                          final i = m.steps.length - 1 - row;
+                          return ListTile(
                         selected: i == m.at,
                         selectedColor: c.room.primary,
                         enabled: true,
                         leading: Text('$i', style: T.dial.copyWith(fontSize: 18)),
                         title: Text(m.steps[i].label.replaceFirst('~', ''), style: T.strong.copyWith(color: i > m.at ? c.soft : null)),
                         onTap: () => m.jump(i),
-                        trailing: i > 0 && i <= m.at && m.droppable(i) ? RoundIcon(Icons.close_rounded, 'Bỏ riêng bước này', () => m.drop(i)) : null))),
+                        trailing: i > 0 && i <= m.at && m.droppable(i) ? RoundIcon(Icons.close_rounded, 'Bỏ riêng bước này', () => m.drop(i)) : null);
+                        })),
                 Padding(
                     padding: const EdgeInsets.all(12),
                     child: Row(children: [
@@ -212,6 +215,7 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
                   Positioned.fromRect(
                       rect: inner,
                       child: Listener(
+                          behavior: HitTestBehavior.opaque, // Between strokes there is nothing painted here that could be touched.
                           onPointerDown: (d) {
                             setState(() => _stroke = _down == 0 ? [e.toSource(_unit(d.localPosition, inner.size), pl.size)] : null);
                           },
