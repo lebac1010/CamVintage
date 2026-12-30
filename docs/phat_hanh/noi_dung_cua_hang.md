@@ -84,3 +84,21 @@ RIÊNG TƯ
 - Không đưa Dazz, Huji, Polaroid, Kodak, Fuji vào tên, phụ đề, từ khóa hay icon: Guideline 2.3.7 và 4.1(c) cấm.
 - Icon (`python3 tool/icon.py out.png`): nền đen, cuộn phim tròn 5 màu. Theo lối của Dazz Cam, app đứng cao nhất nhóm ở 7 trong 12 nước đã tra (bảng miễn phí Ảnh và Video), nhưng hình là cuộn phim riêng, khớp tên Reel. Không dùng ống kính với dải màu: khoảng 6 app Timestamp Camera trong bảng xếp hạng đang dùng, người xem sẽ tưởng là app đóng dấu ngày.
 - Sau khi phát hành, thử thêm icon khác bằng Product Page Optimization của App Store Connect trước khi đổi.
+
+## Ảnh cho App Store (`docs/phat_hanh/cua_hang/ios`, dựng lại bằng `src/tool/store/make.sh`)
+
+| Chỗ nộp trong App Store Connect | Tệp | Cỡ (Apple, 12/2026) |
+|---|---|---|
+| Product page header | `header_3840x1646.png` | 21:9, bắt buộc PNG, vùng an toàn 1646x661 |
+| Search results | `search_results_3840x2560.jpg` | 3:2, vùng an toàn 2168x1030 |
+| iPhone Dynamic Island, large display | `iphone_6.9/1..8.jpg` | 1320x2868 |
+| iPad 13" | `ipad_13/1..8.jpg` | 2064x2752 |
+| iPhone Duo, outer display | `duo_outer/1..8.jpg` | 1398x2034 |
+| iPhone Duo, inner display | `duo_inner/1..8.jpg` | 2007x2853 |
+
+- Ảnh Duo thành bắt buộc từ 4/2027; nộp sớm thì trang app có huy hiệu dành cho iPhone Duo.
+- Thứ tự là thứ tự nộp: 1 máy ảnh, 2 màu phim 35mm, 3 cuộn niêm phong, 4 lọt sáng và ngày in, 5 kệ phim, 6 VHS và 8mm, 7 khung lấy liền và ghép ảnh, 8 riêng tư.
+- Chữ trên ảnh dùng cụm người ta tìm (vintage film camera, 35mm film, light leaks, date stamp, VHS, 8mm). Mọi điều ghi trên ảnh đều có trong app: 40 cuộn phim, hiệu ứng Băng VHS và Máy quay 8 mm.
+- Màn trong ảnh do chính mã của app vẽ ra. Riêng hình trong khung ngắm, khung video và thanh trạng thái 9:41 được đặt vào.
+- Ảnh mẫu từ Unsplash (tên tác giả trong `src/tool/store/photos.py`), không tấm nào rõ mặt người. Header không có chữ nên dùng chung cho mọi ngôn ngữ.
+- Không dùng nền đỏ với vàng cho ảnh thương hiệu: dễ bị xem là nhái Kodak.

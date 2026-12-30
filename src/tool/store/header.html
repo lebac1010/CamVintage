@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:S;src:url(../../assets/fonts/SairaExtraCondensed-Bold.ttf)}*{margin:0}html,body{overflow:hidden;background:#140506}canvas{display:block}</style><canvas id=c width=3840 height=1646></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=3840,H=1646,load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
+(async()=>{
+ await document.fonts.load('40px S');
+ const ids=[428,859,1011,65,639,797,645,408],ph=await Promise.all(ids.map(n=>load(`../../build/store_art/shots/props/photo_${n}.png`))),can=await load('../../build/store_art/shots/props/can_house_0.png');
+ // the safelight
+ g.fillStyle='#140506';g.fillRect(0,0,W,H);
+ const glow=(x,y,r,s)=>{const q=g.createRadialGradient(x,y,0,x,y,r);s.forEach(([o,k])=>q.addColorStop(o,k));g.fillStyle=q;g.fillRect(0,0,W,H)};
+ glow(1750,420,2500,[[0,'#e8281a'],[.28,'#a8150d'],[.62,'#4d0a08'],[1,'rgba(20,5,6,0)']]);
+ // one strip of film, flat first
+ const h=520,L=5200,s=document.createElement('canvas');s.width=L;s.height=h;const f=s.getContext('2d');
+ f.fillStyle='#120b09';f.fillRect(0,0,L,h);
+ const edge=64,fh=h-2*edge,fw=fh*.75*1.0,gap=26;
+ f.fillStyle='#ffffff';f.font='24px S';
+ for(let x=20,i=0;x<L;x+=fw+gap,i++){const im=ph[(i+IDX)%ph.length],k=Math.max(fw/im.width,fh/im.height),sw=fw/k,sh=fh/k;f.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,edge,fw,fh)}
+ f.globalCompositeOperation='destination-out';for(let x=24;x<L;x+=51)for(const y of[16,h-16-32]){f.beginPath();f.roundRect(x,y,28,32,6);f.fill()}
+ f.globalCompositeOperation='source-over';
+ // then bent like a ribbon, slice by slice, the light falling on its slope
+ const X0=1566,amp=x=>-46*Math.sin((x-X0)/560)-(x-X0)*.012,ribbon=(x0,x1,src,shade)=>{for(let x=x0;x<x1;x+=2){const y=563+amp(x),d=(amp(x+4)-amp(x))/4;g.drawImage(s,src+(x-x0),0,2.5,h,x,y,2.5,h);const t=d*2.4+shade(x);if(t>0){g.fillStyle=`rgba(0,0,0,${Math.min(.75,t)})`}else g.fillStyle=`rgba(255,190,150,${Math.min(.25,-t)})`;g.fillRect(x,y,2.5,h)}};
+ g.save();g.shadowColor='transparent';
+ // its shadow on the wall
+ g.filter='blur(46px)';g.fillStyle='rgba(0,0,0,.55)';g.beginPath();for(let x=1300;x<=W+80;x+=20)g.lineTo(x,630+amp(x));for(let x=W+80;x>=1300;x-=20)g.lineTo(x,1150+amp(x));g.fill();g.filter='none';
+ ribbon(X0-60,W,0,x=>.55*Math.max(0,1-(x-X0+60)/190));g.restore();
+ // the canister it comes out of
+ const q=655/910,cx=X0-60-575*q+14;
+ g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=90;g.shadowOffsetY=46;g.drawImage(can,410,215,585,930,cx,489,585*q,930*q);g.restore();
+ // others wait their turn in the dark
+ for(const [n,x,y,w,a] of [['cot-den',700,600,300,1],['via-he',370,620,272,1],['neon',70,640,246,1],['xoai',-200,660,222,1]]){const o=await load(`../../build/store_art/shots/props/can_${n}_0.png`),k=w/585;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=70;g.shadowOffsetY=36;g.drawImage(o,410,215,585,930,x,y,w,930*k);g.restore()}
+ document.title='ok';
+})();const IDX=0;
+</script>
