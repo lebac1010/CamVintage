@@ -559,7 +559,6 @@ Continua
 # lib/ui/screens/publish.dart
 Pubblicare le prime 10?
 I social network accettano al massimo 10 foto per post.
--
 pellicola {}
 Impossibile preparare le foto
 Il tuo testo è copiato. Incollalo in {} se la casella di testo è vuota.
@@ -621,6 +620,7 @@ Guida
 Valuta l'app
 Scrivi un commento
 Termini d'uso
+Privacy degli annunci
 Privacy
 Licenze open source
 Scattare: tocca il pulsante rosso al centro, o tira giù con decisione il tavolo luminoso. Tocca la scena per mettere a fuoco, trascina l'anello del sole per misurare la luce altrove. Tocca il rullino accanto al pulsante di scatto per cambiare pellicola e bagno. Il pulsante dell'esposizione apre anche ISO e tempo, se il telefono permette le regolazioni manuali.
@@ -636,8 +636,9 @@ Su Android, intanto, usa pure altre app.
 Le tue foto sono tue. RetroReel non acquisisce alcun diritto su di esse, che tu scatti, importi o pubblichi.
 Quando porti una foto in un'altra app, valgono i termini di quell'app.
 L'app è fornita così com'è. Le foto si trovano nella cartella privata dell'app e si perdono quando l'app viene rimossa, quindi esporta sul telefono quelle importanti.
-RetroReel non ha account né server e non chiede l'accesso alla rete. Foto, video e tutte le modifiche restano nella cartella privata dell'app sul tuo telefono.
-La misurazione della luce, la ricerca dei volti per la messa a fuoco, i suggerimenti di pellicole e la rimozione di oggetti avvengono tutti sul telefono, e dei volti non si conserva nulla. Non ci sono tracciamento né pubblicità.
+RetroReel non richiede alcun account. Foto, video e modifiche restano nella cartella privata dell'app sul tuo dispositivo e non vengono mai caricati su un server.
+Misurazione della luce, rilevamento dei volti per la messa a fuoco, suggerimenti pellicola e rimozione di oggetti funzionano interamente sul dispositivo e non conservano nulla sui volti.
+RetroReel usa Google AdMob per mostrare annunci e Firebase Analytics per misurare l'uso dell'app (schermate, scatti, modifiche ed esportazioni) per migliorarla. I servizi Google possono raccogliere diagnostica e identificatori del dispositivo secondo le Norme sulla privacy di Google. Puoi aggiornare le preferenze sulla privacy degli annunci nelle Impostazioni ove applicabile.
 La posizione viene registrata solo se la attivi nelle Impostazioni, e lascia il telefono solo se la includi quando esporti. I post sui social network non contengono mai la posizione.
 Quando scegli un social network, RetroReel consegna la foto stampata a quell'app sul tuo telefono. Da lì in poi se ne occupa quell'app.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Accendi la luce rossa
 Avanti
 # lib/ui/theme.dart
 Non ora
+# lib/ui/widgets/ad_slot.dart
+Pubblicità
 # lib/ui/widgets/parts.dart
 Pellicola {}, ISO {}. {}
 Chiudi occhiata veloce

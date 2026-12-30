@@ -559,7 +559,6 @@ Continue
 # lib/ui/screens/publish.dart
 Post the first 10?
 Social networks take up to 10 per post.
--
 {} film
 The photos couldn't be prepared
 Your words are copied. Paste them in {} if the text box is empty.
@@ -621,6 +620,7 @@ Guide
 Rate the app
 Write feedback
 Terms of use
+Ad privacy choices
 Privacy
 Open source licenses
 Shoot: tap the red button in the middle, or pull the light table down hard. Tap the scene to focus, drag the sun ring to meter somewhere else. Tap the cassette next to the shutter to change film and bath. The exposure button also opens ISO and shutter speed if the phone allows manual control.
@@ -636,8 +636,9 @@ On Android, feel free to use other apps meanwhile.
 Your photos are yours. RetroReel takes no rights to them, whether you shoot, import or post.
 When you take a photo to another app, that app's terms apply.
 The app is provided as is. Photos live in the app's private folder and are lost when the app is removed, so export the important ones to the phone.
-RetroReel has no accounts, no servers and does not ask for network access. Photos, videos and all edits stay in the app's private folder on your phone.
-Metering, finding faces for focus, film suggestions and object removal all run on the phone, and nothing about faces is kept. There is no tracking and no advertising.
+RetroReel has no account. Your photos, videos and edits stay in the app's private folder on your device and are never uploaded to a server.
+Metering, finding faces for focus, film suggestions and object removal all run completely on your device, and nothing about faces is kept.
+RetroReel uses Google AdMob to show ads and Firebase Analytics to measure app usage (such as screen views, captures, edits and exports) to improve the app. Google's services may collect diagnostics and device identifiers under Google's Privacy Policy. You can update your ad privacy choices in Settings where applicable.
 Location is recorded only if you turn it on in Settings, and only leaves the phone if you include it when exporting. Posts to social networks never carry the location.
 When you pick a social network, RetroReel hands the printed photo to that app on your phone. From then on, that app handles the photo.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Turn on the red light
 Next
 # lib/ui/theme.dart
 Not now
+# lib/ui/widgets/ad_slot.dart
+Advertisement
 # lib/ui/widgets/parts.dart
 Film {}, ISO {}. {}
 Close quick look

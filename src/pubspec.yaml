@@ -1,7 +1,7 @@
 name: hien
 description: Phòng tối bỏ túi. Ứng dụng ảnh phim cho Android và iOS.
 publish_to: 'none'
-version: 2.0.0+1
+version: 2.0.0+2
 environment:
   sdk: ^3.13.0
 dependencies:

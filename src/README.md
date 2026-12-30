@@ -2,7 +2,7 @@
 
 A pocket darkroom for Android and iOS. Shoot, develop with film looks, cut video, make collages, then hand the result straight to Instagram, Facebook, Threads, TikTok and others. Needs Android 10 (API 29) or newer.
 
-No account, no server, no network permission. Everything stays on the phone. Screenshots are in `../docs/phat_hanh/cua_hang`.
+RetroReel works without an account. Photos, videos and edits are processed and stored on the phone. The iOS app uses Firebase Analytics and AdMob. Screenshots are in `../docs/phat_hanh/cua_hang`.
 
 ## Run it
 

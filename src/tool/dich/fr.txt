@@ -559,7 +559,6 @@ Continuer
 # lib/ui/screens/publish.dart
 Publier les 10 premières ?
 Les réseaux sociaux acceptent 10 photos au maximum par publication.
--
 film {}
 Les photos n'ont pas pu être préparées
 Ton texte est copié. Colle-le dans {} si la zone de texte est vide.
@@ -621,6 +620,7 @@ Guide
 Noter l'application
 Donner son avis
 Conditions d'utilisation
+Confidentialité des annonces
 Confidentialité
 Licences open source
 Photographier : touche le bouton rouge au milieu, ou tire fort la table lumineuse vers le bas. Touche la scène pour faire la mise au point, fais glisser l'anneau soleil pour mesurer la lumière ailleurs. Touche la cartouche à côté du déclencheur pour changer de film et de bain. Le bouton d'exposition ouvre aussi l'ISO et la vitesse si le téléphone permet les réglages manuels.
@@ -636,8 +636,9 @@ Sur Android, tu peux utiliser d'autres applis en attendant.
 Tes photos sont à toi. RetroReel ne prend aucun droit dessus, que tu photographies, importes ou publies.
 Quand tu emportes une photo dans une autre appli, les conditions de cette appli s'appliquent.
 L'appli est fournie telle quelle. Les photos se trouvent dans le dossier privé de l'appli et sont perdues si elle est désinstallée, alors exporte les plus importantes sur le téléphone.
-RetroReel n'a ni comptes ni serveurs et ne demande pas l'accès au réseau. Les photos, les vidéos et toutes les retouches restent dans le dossier privé de l'appli sur ton téléphone.
-La mesure de la lumière, la recherche de visages pour la mise au point, les suggestions de films et l'effacement d'objets se font sur le téléphone, et rien n'est conservé sur les visages. Il n'y a ni pistage ni publicité.
+RetroReel ne nécessite aucun compte. Vos photos, vidéos et retouches restent dans le dossier privé de l'application sur votre appareil et ne sont jamais envoyées sur un serveur.
+La mesure de lumière, la détection de visages pour la mise au point, les suggestions de pellicules et la suppression d'objets s'exécutent entièrement sur votre appareil, et rien sur les visages n'est conservé.
+RetroReel utilise Google AdMob pour afficher des annonces et Firebase Analytics pour mesurer l'utilisation de l'app (vues d'écran, prises de vue, retouches, exports) afin de l'améliorer. Les services de Google peuvent collecter des diagnostics et des identifiants d'appareil selon la politique de confidentialité de Google. Vous pouvez modifier vos choix de confidentialité publicitaire dans les Réglages si applicable.
 Le lieu n'est noté que si tu l'actives dans les Réglages, et ne quitte le téléphone que si tu l'inclus à l'export. Les publications sur les réseaux sociaux ne contiennent jamais le lieu.
 Quand tu choisis un réseau social, RetroReel remet la photo tirée à cette appli sur ton téléphone. À partir de là, c'est elle qui s'en occupe.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Allumer la lumière rouge
 Suivant
 # lib/ui/theme.dart
 Plus tard
+# lib/ui/widgets/ad_slot.dart
+Publicité
 # lib/ui/widgets/parts.dart
 Film {}, ISO {}. {}
 Fermer l'aperçu rapide

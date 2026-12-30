@@ -1,10 +1,35 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hien/data/library.dart';
 import 'package:hien/services/analytics.dart';
 import 'package:hien/services/growth.dart';
+
+class _FakeConsent extends Fake implements ConsentInformation {
+  final update = Completer<void>();
+  var updates = 0;
+  var allowed = false;
+
+  @override
+  void requestConsentInfoUpdate(
+    ConsentRequestParameters params,
+    OnConsentInfoUpdateSuccessListener success,
+    OnConsentInfoUpdateFailureListener failure,
+  ) {
+    updates++;
+    unawaited(update.future.then((_) => success()));
+  }
+
+  @override
+  Future<bool> canRequestAds() async => allowed;
+
+  @override
+  Future<PrivacyOptionsRequirementStatus> getPrivacyOptionsRequirementStatus() async => PrivacyOptionsRequirementStatus.required;
+}
 
 class _SpyAnalytics extends AnalyticsService {
   final events = <String>[];
@@ -147,5 +172,77 @@ void main() {
     expect(p2.reviewMilestoneCount, 1);
     expect(p2.hasSuccessfulLocalExport, isFalse);
     expect(p2.reviewRequestedAt, isNull);
+  });
+
+  group('iOS consent', () {
+    const umpChannel = MethodChannel('plugins.flutter.io/google_mobile_ads/ump');
+    const adsChannel = MethodChannel('plugins.flutter.io/google_mobile_ads');
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    late _FakeConsent consent;
+    late GrowthCoordinator growth;
+
+    setUp(() async {
+      final realConsent = ConsentInformation.instance;
+      ConsentInformation.instance = consent = _FakeConsent();
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      final dir = await Directory.systemTemp.createTemp('hien_consent_');
+      final library = Library(dir);
+      library.prefs.reviewRequestedAt = DateTime.now().subtract(const Duration(days: 1)).millisecondsSinceEpoch;
+      growth = GrowthCoordinator(library: library, analytics: _SpyAnalytics());
+      addTearDown(() async {
+        growth.dispose();
+        ConsentInformation.instance = realConsent;
+        debugDefaultTargetPlatformOverride = null;
+        messenger.setMockMethodCallHandler(umpChannel, null);
+        messenger.setMockMethodCallHandler(adsChannel, null);
+        await dir.delete(recursive: true);
+      });
+    });
+
+    test('a safe Hub waits for the startup refresh and initializes only after ATT', () async {
+      final steps = <String>[];
+      final attStarted = Completer<void>();
+      final attResult = Completer<String>();
+      messenger.setMockMethodCallHandler(umpChannel, (call) async {
+        expect(call.method, 'UserMessagingPlatform#loadAndShowConsentFormIfRequired');
+        steps.add('consent form');
+        return null;
+      });
+      messenger.setMockMethodCallHandler(phoneChannel, (call) async {
+        expect(call.method, 'requestATT');
+        steps.add('ATT');
+        attStarted.complete();
+        return attResult.future;
+      });
+      messenger.setMockMethodCallHandler(adsChannel, (call) async {
+        if (call.method == '_init') return null;
+        expect(call.method, 'MobileAds#initialize');
+        steps.add('initialize');
+        throw PlatformException(code: 'test_init_failure');
+      });
+      consent.allowed = true;
+      growth.start();
+      final safeHub = growth.onSafeHub(welcomed: true);
+      expect(steps, isEmpty);
+      consent.update.complete();
+      await attStarted.future.timeout(const Duration(seconds: 2));
+      await growth.onSafeHub(welcomed: true);
+      expect(steps, ['consent form', 'ATT']);
+      attResult.complete('denied');
+      await safeHub;
+      expect(consent.updates, 1);
+      expect(steps, ['consent form', 'ATT', 'initialize']);
+    });
+
+    test('a native privacy form failure releases the presentation lock', () async {
+      growth.start();
+      consent.update.complete();
+      // The UMP form channel has no native handler here, so its Future throws.
+      await growth.onSafeHub(welcomed: true).timeout(const Duration(seconds: 2));
+      expect(growth.presentationBusy, isFalse);
+      await growth.showPrivacyOptionsForm().timeout(const Duration(seconds: 2));
+      expect(growth.presentationBusy, isFalse);
+      expect(growth.adsEligible, isFalse);
+    });
   });
 }

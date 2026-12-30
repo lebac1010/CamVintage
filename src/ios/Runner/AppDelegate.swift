@@ -575,6 +575,10 @@ final class Phone: NSObject, CLLocationManagerDelegate {
         return
       }
       DispatchQueue.main.async {
+        guard UIApplication.shared.applicationState == .active else {
+          result("notDetermined")
+          return
+        }
         ATTrackingManager.requestTrackingAuthorization { status in
           DispatchQueue.main.async { result(label(status)) }
         }

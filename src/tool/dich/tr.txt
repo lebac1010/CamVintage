@@ -559,7 +559,6 @@ Devam et
 # lib/ui/screens/publish.dart
 İlk 10 tanesi yayınlansın mı?
 Sosyal ağlar gönderi başına en fazla 10 tane kabul eder.
--
 {} filmi
 Fotoğraflar hazırlanamadı
 Yazınız kopyalandı. Metin kutusu boşsa {} uygulamasına yapıştırın.
@@ -621,6 +620,7 @@ Kılavuz
 Uygulamayı puanla
 Görüş yaz
 Kullanım koşulları
+Reklam gizliliği tercihleri
 Gizlilik
 Açık kaynak lisansları
 Çekim: ortadaki kırmızı düğmeye dokunun ya da ışık masasını sertçe aşağı çekin. Odaklamak için sahneye dokunun, ışığı başka yerden ölçmek için güneş halkasını sürükleyin. Filmi ve banyoyu değiştirmek için deklanşörün yanındaki kasete dokunun. Telefon elle ayara izin veriyorsa pozlama düğmesi ISO ve enstantane ayarlarını da açar.
@@ -636,8 +636,9 @@ Android telefonlarda bu sırada başka uygulamaları kullanabilirsiniz.
 Fotoğraflarınız sizindir. İster çekin, ister içe aktarın, ister yayınlayın, RetroReel onlar üzerinde hiçbir hak almaz.
 Bir fotoğrafı başka bir uygulamaya götürdüğünüzde o uygulamanın koşulları geçerli olur.
 Uygulama olduğu gibi sunulur. Fotoğraflar uygulamanın özel klasöründe durur ve uygulama kaldırılınca silinir, bu yüzden önemli olanları telefona aktarın.
-RetroReel uygulamasında hesap yoktur, sunucu yoktur ve ağ erişimi istenmez. Fotoğraflar, videolar ve tüm düzenlemeler telefonunuzda, uygulamanın özel klasöründe kalır.
-Işık ölçümü, odak için yüz bulma, film önerileri ve nesne kaldırma telefonda çalışır, yüzlerle ilgili hiçbir şey saklanmaz. İzleme yoktur, reklam yoktur.
+RetroReel hesap gerektirmez. Fotoğraflarınız, videolarınız ve düzenlemeleriniz cihazınızdaki özel uygulama klasöründe kalır ve hiçbir zaman bir sunucuya yüklenmez.
+Pozlama ölçümü, odaklama için yüz bulma, film önerileri ve nesne silme tamamen cihazınızda çalışır ve yüzlerle ilgili hiçbir veri saklanmaz.
+RetroReel, reklam göstermek için Google AdMob ve uygulamayı geliştirmek amacıyla kullanım ölçümü (ekran görüntülemeleri, çekimler, düzenlemeler ve dışa aktarımlar gibi) için Firebase Analytics kullanır. Google hizmetleri, Google Gizlilik Politikası kapsamında tanılama verileri ve cihaz tanımlayıcıları toplayabilir. Geçerli olduğunda Ayarlar üzerinden reklam gizliliği tercihlerinizi değiştirebilirsiniz.
 Konum yalnızca Ayarlar bölümünde açarsanız kaydedilir ve yalnızca dışa aktarırken eklemeyi seçerseniz telefondan çıkar. Sosyal ağlarda yayınlarken konum her zaman çıkarılır.
 Bir sosyal ağ seçtiğinizde RetroReel basılmış fotoğrafı telefonunuzdaki o uygulamaya verir. O andan sonra fotoğraftan o uygulama sorumludur.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Kırmızı ışığı yak
 İleri
 # lib/ui/theme.dart
 Vazgeç
+# lib/ui/widgets/ad_slot.dart
+Reklam
 # lib/ui/widgets/parts.dart
 Film {}, ISO {}. {}
 Hızlı bakışı kapat

@@ -125,14 +125,14 @@ abstract final class Phone {
   }
 
   /// Requests iOS App Tracking Transparency authorization.
-  /// Returns `authorized`, `denied`, `restricted`, `notDetermined`, or `unsupported`.
+  /// Returns `authorized`, `denied`, `restricted`, `notDetermined`, `unsupported`, or `error`.
   static Future<String> requestATT() async {
     try {
       return await _ch.invokeMethod<String>('requestATT') ?? 'unsupported';
     } on MissingPluginException {
       return 'unsupported';
     } catch (_) {
-      return 'denied';
+      return 'error';
     }
   }
 

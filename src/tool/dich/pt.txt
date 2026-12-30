@@ -559,7 +559,6 @@ Continuar
 # lib/ui/screens/publish.dart
 Postar as 10 primeiras?
 As redes sociais aceitam até 10 por post.
--
 filme {}
 Não foi possível preparar as fotos
 Seu texto foi copiado. Cole em {} se a caixa de texto estiver vazia.
@@ -621,6 +620,7 @@ Guia
 Avaliar o app
 Escrever um comentário
 Termos de uso
+Privacidade de anúncios
 Privacidade
 Licenças de código aberto
 Fotografar: toque no botão vermelho do meio ou puxe a mesa de luz para baixo com força. Toque na cena para focar e arraste o anel do sol para medir a luz em outro ponto. Toque no cartucho ao lado do disparador para trocar o filme e o banho. O botão de exposição também abre ISO e obturador, se o celular permitir controle manual.
@@ -636,8 +636,9 @@ No Android, pode usar outros apps enquanto isso.
 Suas fotos são suas. O RetroReel não assume nenhum direito sobre elas, quer você fotografe, importe ou poste.
 Quando você leva uma foto para outro app, valem os termos daquele app.
 O app é oferecido como está. As fotos ficam na pasta privada do app e se perdem quando ele é desinstalado, então exporte as importantes para o celular.
-O RetroReel não tem contas nem servidores e não pede acesso à rede. Fotos, vídeos e todas as edições ficam na pasta privada do app no seu celular.
-A medição de luz, a busca de rostos para o foco, as sugestões de filme e a remoção de objetos rodam no celular, e nada sobre os rostos é guardado. Não há rastreamento nem publicidade.
+O RetroReel não tem conta. Suas fotos, vídeos e edições ficam na pasta privada do app no seu dispositivo e nunca são enviados para um servidor.
+Medição de luz, detecção de rostos para foco, sugestões de filme e remoção de objetos funcionam totalmente no dispositivo e não guardam nada sobre rostos.
+O RetroReel usa o Google AdMob para exibir anúncios e o Firebase Analytics para medir o uso do app (como telas visitadas, capturas, edições e exportações) para melhorá-lo. Os serviços do Google podem coletar diagnósticos e identificadores do dispositivo conforme a Política de Privacidade do Google. Você pode ajustar suas escolhas de privacidade de anúncios nas Configurações quando aplicável.
 A localização só é registrada se você ativar em Configurações, e só sai do celular se você escolher incluí-la ao exportar. Ao postar em redes sociais, a localização é sempre removida.
 Quando você escolhe uma rede social, o RetroReel entrega a foto impressa a esse app no seu celular. A partir daí, esse app cuida da foto.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Acender a luz vermelha
 Avançar
 # lib/ui/theme.dart
 Agora não
+# lib/ui/widgets/ad_slot.dart
+Anúncio
 # lib/ui/widgets/parts.dart
 Filme {}, ISO {}. {}
 Fechar visão rápida

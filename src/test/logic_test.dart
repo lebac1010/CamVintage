@@ -379,6 +379,9 @@ void main() {
       final b = await open();
       expect(b.photos.length, 1);
       expect(dir.listSync().where((f) => f.path.endsWith('.broken')).length, 1);
+      await b.save();
+      final backup = File('${dir.path}/library.json.bak');
+      expect(jsonDecode(backup.readAsStringSync())['photos'], hasLength(1));
     });
     test('one senseless entry leaves the others alone, and lost pictures come back', () async {
       final a = Library(dir);
@@ -549,6 +552,30 @@ void main() {
       await open();
       await Future.delayed(const Duration(milliseconds: 400));
       expect([for (final n in ['heal_used.jpg', 'heal_draft.jpg', 'heal_old.jpg', 'photo_stray.jpg']) File(a.pathOf(n)).existsSync()], [true, true, false, true]);
+    });
+    test('keeps a retouched photo that only the backup index still references', () async {
+      final library = await open();
+      final photo = await library.add('test/fixtures/photo1.jpg');
+      const name = 'heal_previous.jpg';
+      await File(library.pathOf(photo.file)).copy(library.pathOf(name));
+      await File(library.pathOf('heal_unused.jpg')).create();
+      await library.commit(photo.id, const Edit(healed: name));
+      await library.commit(photo.id, Edit.empty);
+
+      await open();
+      final unused = File(library.pathOf('heal_unused.jpg'));
+      for (var i = 0; i < 20 && await unused.exists(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+      expect(await unused.exists(), isFalse);
+
+      await File(library.pathOf('library.json')).writeAsString('{');
+      final restored = await open();
+      final recovered = restored.byId(photo.id)!;
+      expect(recovered.edit.healed, name);
+      expect(await File(restored.sourceOf(recovered)).exists(), isTrue);
+      final exported = await restored.export(recovered, side: 320);
+      expect(await exported!.length(), greaterThan(0));
     });
     test('deleting keeps originals a board still uses', () async {
       final a = await open();

@@ -559,7 +559,6 @@ Lanjut
 # lib/ui/screens/publish.dart
 Unggah 10 yang pertama?
 Media sosial menerima maksimal 10 foto per kiriman.
--
 film {}
 Foto tidak bisa disiapkan
 Kata-katamu disalin. Tempel di {} kalau kolom teksnya masih kosong.
@@ -621,6 +620,7 @@ Panduan
 Beri nilai aplikasi
 Tulis masukan
 Ketentuan pakai
+Privasi iklan
 Privasi
 Lisensi sumber terbuka
 Memotret: ketuk tombol merah di tengah, atau tarik meja cahaya ke bawah dengan kuat. Ketuk pemandangan untuk fokus, seret cincin matahari untuk mengukur cahaya di tempat lain. Ketuk rol film di sebelah tombol rana untuk mengganti film dan proses. Tombol eksposur juga membuka ISO dan kecepatan rana, jika ponsel mendukung pengaturan manual.
@@ -636,8 +636,9 @@ Di Android, silakan pakai aplikasi lain sambil menunggu.
 Fotomu milikmu. RetroReel tidak mengambil hak apa pun atas foto itu, baik kamu memotret, mengimpor, maupun mengunggahnya.
 Saat kamu membawa foto ke aplikasi lain, ketentuan aplikasi itu yang berlaku.
 Aplikasi ini disediakan apa adanya. Foto berada di folder pribadi aplikasi dan hilang saat aplikasi dihapus, jadi eksporlah foto yang penting ke ponsel.
-RetroReel tidak punya akun, tidak punya server, dan tidak meminta akses jaringan. Foto, video, dan semua editan tetap di folder pribadi aplikasi di ponselmu.
-Pengukuran cahaya, pencarian wajah untuk fokus, saran film, dan penghapusan objek semuanya berjalan di ponsel, dan tidak ada data wajah yang disimpan. Tidak ada pelacakan, tidak ada iklan.
+RetroReel tidak memiliki akun. Foto, video, dan semua suntingan tersimpan di folder pribadi aplikasi di perangkat Anda dan tidak pernah diunggah ke server.
+Pengukuran cahaya, deteksi wajah untuk fokus, saran film, dan penghapusan objek semuanya berjalan sepenuhnya di perangkat Anda dan tidak menyimpan data wajah apa pun.
+RetroReel menggunakan Google AdMob untuk menampilkan iklan dan Firebase Analytics untuk mengukur penggunaan aplikasi (seperti tampilan layar, pemotretan, penyuntingan, dan ekspor) guna meningkatkan aplikasi. Layanan Google dapat mengumpulkan data diagnostik dan pengenal perangkat sesuai Kebijakan Privasi Google. Anda dapat mengubah pilihan privasi iklan di Pengaturan jika berlaku.
 Lokasi hanya dicatat jika kamu mengaktifkannya di Pengaturan, dan hanya keluar dari ponsel jika kamu menyertakannya saat ekspor. Unggahan ke media sosial tidak pernah membawa lokasi.
 Saat kamu memilih media sosial, RetroReel menyerahkan foto yang sudah dicetak ke aplikasi itu di ponselmu. Sejak saat itu, foto ditangani oleh aplikasi tersebut.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Nyalakan lampu merah
 Lanjut
 # lib/ui/theme.dart
 Nanti saja
+# lib/ui/widgets/ad_slot.dart
+Iklan
 # lib/ui/widgets/parts.dart
 Film {}, ISO {}. {}
 Tutup lihat cepat

@@ -187,6 +187,7 @@ class Library extends ChangeNotifier {
   /// Files of pictures thrown away while a board still showed them. Without this list [_strays] would bring them back.
   Set<String> _gone = {};
   Future<void> _tail = Future.value();
+  bool _canBackUpIndex = false;
 
   List<Photo> get photos => [for (final p in _photos) if (!p.latent) p];
   List<Photo> get latent => [for (final p in _photos) if (p.latent) p];
@@ -198,12 +199,14 @@ class Library extends ChangeNotifier {
   }
 
   File get _index => File('${root.path}/library.json');
+  File get _backup => File('${_index.path}.bak');
   String pathOf(String name) => '${root.path}/$name';
   String sourceOf(Photo p) => pathOf(p.edit.healed ?? p.file);
   File thumb(Photo p) => File(pathOf('thumb_${p.id}_${p.rev}.png'));
 
   Future<void> load() async {
     await root.create(recursive: true);
+    _canBackUpIndex = false;
     var lost = false, torn = false;
     // One entry that makes no sense must not take the others with it.
     List<X> each<X>(Object? l, X Function(Map) read) => [
@@ -218,7 +221,7 @@ class Library extends ChangeNotifier {
               }
             }(),
         ];
-    for (final f in [_index, File('${_index.path}.bak')]) {
+    for (final f in [_index, _backup]) {
       if (!await f.exists()) continue;
       try {
         final text = await f.readAsString(), j = jsonDecode(text) as Map;
@@ -228,7 +231,10 @@ class Library extends ChangeNotifier {
         _gone = {...((j['gone'] as List?) ?? const []).whereType<String>()};
         // The next save would drop what could not be read: a copy is kept.
         if (torn) await _setAside(f);
-        if (f.path == _index.path && !lost) unawaited(_sweep(text));
+        if (f.path == _index.path && !lost) {
+          _canBackUpIndex = true;
+          unawaited(_sweep(text));
+        }
         break;
       } catch (e) {
         debugPrint('library index unreadable: $e');
@@ -300,13 +306,15 @@ class Library extends ChangeNotifier {
     }
   }
 
-  /// Removes retouched copies that no picture, board or draft mentions any more. Originals are never touched.
+  /// Removes retouched copies once the current index, its backup, and drafts no longer reference them.
   Future<void> _sweep(String index) async {
     try {
       final files = await root.list().where((f) => f is File).cast<File>().toList();
       final said = StringBuffer(index);
       for (final f in files) {
-        if (f.uri.pathSegments.last.startsWith('draft_')) said.write(await f.readAsString());
+        if (f.path == _backup.path || f.uri.pathSegments.last.startsWith('draft_')) {
+          said.write(await f.readAsString());
+        }
       }
       final all = said.toString();
       for (final f in files) {
@@ -340,8 +348,12 @@ class Library extends ChangeNotifier {
     return _tail = _tail.catchError((_) {}).then((_) async {
       final tmp = File('${_index.path}.tmp');
       await tmp.writeAsString(data, flush: true);
-      if (await _index.exists()) await _index.copy('${_index.path}.bak');
+      if (_canBackUpIndex && await _index.exists()) {
+        final backup = await _index.copy('${_backup.path}.tmp');
+        await backup.rename(_backup.path);
+      }
       await tmp.rename(_index.path);
+      _canBackUpIndex = true;
     });
   }
 

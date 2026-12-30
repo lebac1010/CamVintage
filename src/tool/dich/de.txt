@@ -559,7 +559,6 @@ Weiter
 # lib/ui/screens/publish.dart
 Die ersten 10 posten?
 Soziale Netzwerke nehmen höchstens 10 pro Beitrag.
--
 Film {}
 Die Fotos konnten nicht vorbereitet werden
 Dein Text ist kopiert. Füge ihn in {} ein, falls das Textfeld leer ist.
@@ -621,6 +620,7 @@ Anleitung
 App bewerten
 Feedback schreiben
 Nutzungsbedingungen
+Datenschutzeinstellungen für Werbung
 Datenschutz
 Open-Source-Lizenzen
 Fotografieren: Tippe auf den roten Knopf in der Mitte oder zieh den Leuchttisch kräftig nach unten. Tippe ins Motiv, um scharf zu stellen, und zieh den Sonnenring, um die Belichtung woanders zu messen. Tippe auf die Patrone neben dem Auslöser, um Film und Bad zu wechseln. Der Belichtungsknopf öffnet auch ISO und Verschluss, wenn das Handy manuelle Einstellungen erlaubt.
@@ -636,8 +636,9 @@ Unter Android kannst du währenddessen ruhig andere Apps nutzen.
 Deine Fotos gehören dir. RetroReel beansprucht keine Rechte daran, egal ob du fotografierst, importierst oder postest.
 Wenn du ein Foto in eine andere App mitnimmst, gelten die Bedingungen dieser App.
 Die App wird so bereitgestellt, wie sie ist. Fotos liegen im privaten Ordner der App und gehen verloren, wenn die App entfernt wird. Exportiere die wichtigen deshalb auf das Handy.
-RetroReel hat keine Konten, keine Server und fragt nicht nach Netzwerkzugriff. Fotos, Videos und alle Änderungen bleiben im privaten Ordner der App auf deinem Handy.
-Belichtungsmessung, Gesichtersuche für den Fokus, Filmvorschläge und das Entfernen von Objekten laufen auf dem Handy, und nichts über Gesichter wird gespeichert. Es gibt kein Tracking und keine Werbung.
+RetroReel hat kein Konto. Deine Fotos, Videos und Bearbeitungen bleiben im privaten Ordner der App auf deinem Gerät und werden niemals auf einen Server hochgeladen.
+Belichtungsmessung, Gesichtserkennung für den Fokus, Filmvorschläge und das Entfernen von Objekten laufen vollständig auf dem Gerät; über Gesichter wird nichts gespeichert.
+RetroReel nutzt Google AdMob für Werbung und Firebase Analytics zur Messung der App-Nutzung (z. B. Bildschirmaufrufe, Aufnahmen, Bearbeitungen und Exporte), um die App zu verbessern. Google-Dienste können Diagnosedaten und Gerätekennungen gemäß der Datenschutzerklärung von Google erfassen. Du kannst deine Werbe-Datenschutzeinstellungen bei Bedarf in den Einstellungen anpassen.
 Der Standort wird nur gespeichert, wenn du es in den Einstellungen einschaltest, und verlässt das Handy nur, wenn du ihn beim Export mitgibst. Beiträge in sozialen Netzwerken enthalten nie den Standort.
 Wenn du ein soziales Netzwerk wählst, übergibt RetroReel das gedruckte Foto an diese App auf deinem Handy. Ab dann ist diese App für das Foto zuständig.
 # lib/ui/screens/shelf.dart
@@ -709,6 +710,8 @@ Rotlicht einschalten
 Weiter
 # lib/ui/theme.dart
 Nicht jetzt
+# lib/ui/widgets/ad_slot.dart
+Werbung
 # lib/ui/widgets/parts.dart
 Film {}, ISO {}. {}
 Schnellansicht schließen

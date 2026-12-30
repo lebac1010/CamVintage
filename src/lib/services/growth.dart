@@ -85,7 +85,8 @@ class GrowthCoordinator extends ChangeNotifier {
   bool _loggedAdGateOpenedThisLaunch = false;
   bool _interstitialShownThisLaunch = false;
   bool _consentFlowDoneThisLaunch = false;
-  bool _consentInFlight = false;
+  Future<bool>? _consentUpdate;
+  bool _checkingAds = false;
   bool _attCheckedThisLaunch = false;
   int _generation = 0;
 
@@ -102,7 +103,8 @@ class GrowthCoordinator extends ChangeNotifier {
   bool get privacyOptionsRequired => _enabled && _privacyOptionsRequired;
   bool get presentationBusy => _presentationBusy;
 
-  bool get _hasSupportedAdPlatform => Platform.isIOS;
+  bool get _hasSupportedAdPlatform => defaultTargetPlatform == TargetPlatform.iOS;
+  bool get _canPresent => _isHubTop && _isResumed && !_presentationBusy;
 
   bool get _isReviewRequested => _library.prefs.reviewRequestedAt != null;
 
@@ -154,7 +156,7 @@ class GrowthCoordinator extends ChangeNotifier {
   /// Refreshes UMP consent status silently in the background on startup without showing any UI.
   void start() {
     if (!_enabled || !_hasSupportedAdPlatform) return;
-    _refreshConsentInfo(allowPresentForm: false);
+    _consentUpdate ??= _refreshConsentInfo();
   }
 
   /// Call when an edit is committed/saved.
@@ -187,7 +189,7 @@ class GrowthCoordinator extends ChangeNotifier {
 
   /// Call when the user is on a safe foreground Hub screen (not Welcome, Camera, Editor, Export, Share).
   Future<void> onSafeHub({required bool welcomed}) async {
-    if (!_enabled || !welcomed || !_isHubTop || !_isResumed || _presentationBusy) return;
+    if (!_enabled || !welcomed || !_canPresent) return;
 
     // Priority 1: In-App Review strictly before any UMP form, ATT prompt, or Ad.
     if (!_isReviewRequested) {
@@ -205,11 +207,22 @@ class GrowthCoordinator extends ChangeNotifier {
       _analytics.logReviewAdGateOpened();
     }
 
-    // Priority 3: UMP consent form (if required) -> iOS ATT -> MobileAds init -> Ads eligible.
-    if (!_consentFlowDoneThisLaunch && !_consentInFlight) {
-      _refreshConsentInfo(allowPresentForm: true);
-    } else if (_consentFlowDoneThisLaunch && !_adsEligible) {
+    if (_checkingAds || _adsEligible) return;
+    _checkingAds = true;
+    try {
+      if (!_consentFlowDoneThisLaunch) {
+        final updated = await (_consentUpdate ??= _refreshConsentInfo());
+        if (!_canPresent) return;
+        if (updated) {
+          await _presentConsentFormIfRequired();
+        } else {
+          // UMP can still use a valid choice from a previous session.
+          _consentUpdate = null;
+        }
+      }
       await _evaluateAdEligibility();
+    } finally {
+      _checkingAds = false;
     }
   }
 
@@ -244,53 +257,44 @@ class GrowthCoordinator extends ChangeNotifier {
     }
   }
 
-  void _refreshConsentInfo({required bool allowPresentForm}) {
-    if (_consentInFlight || !_hasSupportedAdPlatform) return;
-    _consentInFlight = true;
-    final gen = _generation;
-    final params = ConsentRequestParameters();
-    ConsentInformation.instance.requestConsentInfoUpdate(
-      params,
-      () async {
-        _consentInFlight = false;
-        if (gen != _generation) return;
-        await _syncPrivacyOptionsStatus();
-        if (allowPresentForm && _isAdGateOpen && _isHubTop && _isResumed && !_presentationBusy) {
-          await _presentConsentFormIfRequired();
-        }
-      },
-      (FormError error) async {
-        _consentInFlight = false;
-        if (gen != _generation) return;
-        debugPrint('UMP update error: ${error.errorCode} ${error.message}');
-        await _syncPrivacyOptionsStatus();
-        if (allowPresentForm && _isAdGateOpen && _isHubTop && _isResumed) {
-          await _evaluateAdEligibility();
-        }
-      },
-    );
+  Future<bool> _refreshConsentInfo() async {
+    try {
+      final updated = Completer<bool>();
+      ConsentInformation.instance.requestConsentInfoUpdate(
+        ConsentRequestParameters(),
+        () => updated.complete(true),
+        (error) {
+          debugPrint('UMP update error: ${error.errorCode} ${error.message}');
+          updated.complete(false);
+        },
+      );
+      final success = await updated.future.timeout(const Duration(seconds: 30));
+      await _syncPrivacyOptionsStatus();
+      return success;
+    } catch (e) {
+      debugPrint('UMP update: $e');
+      return false;
+    }
   }
 
   Future<void> _presentConsentFormIfRequired() async {
-    if (_presentationBusy || _consentFlowDoneThisLaunch || !_isHubTop || !_isResumed) return;
     _presentationBusy = true;
     notifyListeners();
     try {
-      final done = Completer<void>();
-      ConsentForm.loadAndShowConsentFormIfRequired((FormError? error) {
-        if (error != null) {
+      await ConsentForm.loadAndShowConsentFormIfRequired((error) {
+        if (error == null) {
+          _consentFlowDoneThisLaunch = true;
+        } else {
           debugPrint('UMP form error: ${error.errorCode} ${error.message}');
         }
-        if (!done.isCompleted) done.complete();
       });
-      await done.future;
-      _consentFlowDoneThisLaunch = true;
+    } catch (e) {
+      debugPrint('UMP form: $e');
     } finally {
       _presentationBusy = false;
       notifyListeners();
     }
     await _syncPrivacyOptionsStatus();
-    await _evaluateAdEligibility();
   }
 
   Future<void> _syncPrivacyOptionsStatus() async {
@@ -304,16 +308,13 @@ class GrowthCoordinator extends ChangeNotifier {
     } catch (_) {}
   }
 
-  Future<void> _requestAttIfNeeded() async {
-    if (!Platform.isIOS || _attCheckedThisLaunch || !_isHubTop || !_isResumed || _presentationBusy) return;
-    _attCheckedThisLaunch = true;
+  Future<void> _requestAtt() async {
     _presentationBusy = true;
     notifyListeners();
     try {
       final status = await Phone.requestATT();
+      _attCheckedThisLaunch = const {'authorized', 'denied', 'restricted'}.contains(status);
       _analytics.logAttStatus(status);
-    } catch (e) {
-      debugPrint('requestATT: $e');
     } finally {
       _presentationBusy = false;
       notifyListeners();
@@ -321,7 +322,6 @@ class GrowthCoordinator extends ChangeNotifier {
   }
 
   Future<void> _evaluateAdEligibility() async {
-    final gen = _generation;
     if (!_isAdGateOpen) {
       if (_adsEligible) {
         _adsEligible = false;
@@ -332,7 +332,6 @@ class GrowthCoordinator extends ChangeNotifier {
     }
     try {
       final canRequest = await ConsentInformation.instance.canRequestAds();
-      if (gen != _generation) return;
       _analytics.logAdConsentChecked(canRequest ? 'allowed' : 'blocked');
       if (!canRequest) {
         if (_adsEligible) {
@@ -343,16 +342,14 @@ class GrowthCoordinator extends ChangeNotifier {
         return;
       }
 
-      // Request iOS ATT after UMP settles and strictly before initializing MobileAds.
-      if (Platform.isIOS && !_attCheckedThisLaunch) {
-        if (!_isHubTop || !_isResumed) return;
-        await _requestAttIfNeeded();
-        if (gen != _generation) return;
+      if (!_canPresent) return;
+      if (!_attCheckedThisLaunch) {
+        await _requestAtt();
+        if (!_attCheckedThisLaunch || !_canPresent) return;
       }
 
       if (!_adsInitialized) {
         await MobileAds.instance.initialize();
-        if (gen != _generation) return;
         _adsInitialized = true;
       }
       if (!_adsEligible) {
@@ -368,27 +365,31 @@ class GrowthCoordinator extends ChangeNotifier {
 
   /// User-initiated privacy options entry point from Settings.
   Future<void> showPrivacyOptionsForm() async {
-    if (!_enabled || !_hasSupportedAdPlatform || _presentationBusy) return;
+    if (!_enabled || !_hasSupportedAdPlatform || !_canPresent || _checkingAds) return;
+    _checkingAds = true;
     _generation++;
     _adsEligible = false;
     _disposeInterstitial();
     _presentationBusy = true;
     notifyListeners();
     try {
-      final done = Completer<void>();
-      ConsentForm.showPrivacyOptionsForm((FormError? error) {
-        if (error != null) {
-          debugPrint('UMP privacy options error: ${error.errorCode} ${error.message}');
-        }
-        if (!done.isCompleted) done.complete();
-      });
-      await done.future;
+      try {
+        await ConsentForm.showPrivacyOptionsForm((error) {
+          if (error != null) {
+            debugPrint('UMP privacy options error: ${error.errorCode} ${error.message}');
+          }
+        });
+      } catch (e) {
+        debugPrint('UMP privacy options: $e');
+      } finally {
+        _presentationBusy = false;
+        notifyListeners();
+      }
+      await _syncPrivacyOptionsStatus();
+      await _evaluateAdEligibility();
     } finally {
-      _presentationBusy = false;
-      notifyListeners();
+      _checkingAds = false;
     }
-    await _syncPrivacyOptionsStatus();
-    await _evaluateAdEligibility();
   }
 
   void _preloadInterstitial() {
