@@ -713,4 +713,11 @@ const ko = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': '필름 {}, ISO {}. {}',
   'Đóng xem nhanh': '빠른 보기 닫기',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': '광고',
+  'Quyền riêng tư quảng cáo': '광고 개인정보 설정',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': '모든 사진은 기기에 보관되며 계정이 필요하지 않습니다. 카메라는 열 때만, 사진 보관함은 가져오거나 저장할 때만 권한을 요청합니다.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel에는 계정이 없습니다. 사진, 동영상 및 모든 편집 내용은 기기의 앱 전용 폴더에 저장되며 서버로 업로드되지 않습니다.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': '측광, 초점용 얼굴 감지, 필름 추천 및 개체 제거는 모두 기기에서 완전히 처리되며 얼굴에 관한 어떤 정보도 저장되지 않습니다.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel은 광고 표시를 위해 Google AdMob을, 앱 개선을 위한 사용량 측정(화면 조회, 촬영, 편집, 내보내기 등)을 위해 Firebase Analytics를 사용합니다. Google 서비스는 Google 개인정보처리방침에 따라 진단 데이터 및 기기 식별자를 수집할 수 있습니다. 해당 지역의 경우 설정에서 광고 개인정보 설정을 변경할 수 있습니다.',
 };

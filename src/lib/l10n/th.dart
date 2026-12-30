@@ -713,4 +713,11 @@ const th = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'ฟิล์ม {} ISO {} {}',
   'Đóng xem nhanh': 'ปิดดูด่วน',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'โฆษณา',
+  'Quyền riêng tư quảng cáo': 'ตัวเลือกความเป็นส่วนตัวของโฆษณา',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'ทุกอย่างอยู่บนเครื่องของคุณ ไม่ต้องมีบัญชี RetroReel จะขอสิทธิ์กล้องเมื่อคุณเปิดกล้อง และขอสิทธิ์คลังรูปภาพเมื่อนำเข้าหรือบันทึกเท่านั้น',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel ไม่มีบัญชีผู้ใช้ รูปภาพ วิดีโอ และการแก้ไขทั้งหมดจะอยู่ในโฟลเดอร์ส่วนตัวของแอปบนเครื่องของคุณและไม่เคยอัปโหลดไปยังเซิร์ฟเวอร์',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'การวัดแสง การตรวจจับใบหน้าเพื่อโฟกัส การแนะนำฟิล์ม และการลบวัตถุทำงานบนเครื่องทั้งหมด และไม่มีการบันทึกข้อมูลใบหน้าใดๆ',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel ใช้ Google AdMob เพื่อแสดงโฆษณา และใช้ Firebase Analytics เพื่อวัดการใช้งานแอป (เช่น การเปิดหน้าจอ การถ่ายภาพ การแก้ไข และการส่งออก) เพื่อปรับปรุงแอป บริการของ Google อาจเก็บข้อมูลการวินิจฉัยและรหัสอุปกรณ์ตามนโยบายความเป็นส่วนตัวของ Google คุณสามารถปรับตัวเลือกความเป็นส่วนตัวของโฆษณาได้ในการตั้งค่าหากมีผลบังคับใช้',
 };

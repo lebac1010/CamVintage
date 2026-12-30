@@ -426,6 +426,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
         Future.delayed(const Duration(milliseconds: 90), () => mounted ? setState(() => _blink = false) : null);
       }
       final p = _locate(await lib.add(f.path, own: true, edit: _edit, sealed: sealed), lib, place);
+      if (mounted) context.analytics.logCaptureCompleted('photo');
       File(f.path).delete().ignore();
       if (!mounted) return;
       setState(() => _last = sealed ? null : p);
@@ -498,6 +499,7 @@ class _CameraRoomState extends State<CameraRoom> with WidgetsBindingObserver, Si
       Feel.clunk();
       if (mounted) setState(() => _since = null);
       final p = await lib.add(f.path, own: true, edit: _edit, clip: loop ? Cut(end: 60, bounce: true, volume: 0) : null).then((p) => _locate(p, lib, place));
+      if (mounted) context.analytics.logCaptureCompleted('video');
       File(f.path).delete().ignore();
       if (mounted) setState(() => _last = p);
     } catch (e) {

@@ -134,7 +134,10 @@ class _PublishRoomState extends State<PublishRoom> with WidgetsBindingObserver {
       final r = await SharePlus.instance.share(ShareParams(files: [for (final f in files) XFile(f, mimeType: f.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg')], text: text.isEmpty ? null : text, sharePositionOrigin: shareSpot(context)));
       ok = r.status == ShareResultStatus.success;
     }
-    if (ok) lib.sent([for (final p in widget.photos) p.id], week: widget.week);
+    if (ok) {
+      lib.sent([for (final p in widget.photos) p.id], week: widget.week);
+      if (mounted) context.analytics.logShareHandoff(mediaKind: widget.photos.any((p) => p.moves) ? 'video' : 'photo');
+    }
   }
 
   void _tag(String t) {

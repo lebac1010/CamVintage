@@ -713,4 +713,11 @@ const id = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Film {}, ISO {}. {}',
   'Đóng xem nhanh': 'Tutup lihat cepat',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Iklan',
+  'Quyền riêng tư quảng cáo': 'Privasi iklan',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Semuanya tersimpan di ponsel Anda, tanpa perlu akun. RetroReel hanya meminta izin kamera saat Anda membukanya, dan galeri saat mengimpor atau menyimpan.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel tidak memiliki akun. Foto, video, dan semua suntingan tersimpan di folder pribadi aplikasi di perangkat Anda dan tidak pernah diunggah ke server.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'Pengukuran cahaya, deteksi wajah untuk fokus, saran film, dan penghapusan objek semuanya berjalan sepenuhnya di perangkat Anda dan tidak menyimpan data wajah apa pun.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel menggunakan Google AdMob untuk menampilkan iklan dan Firebase Analytics untuk mengukur penggunaan aplikasi (seperti tampilan layar, pemotretan, penyuntingan, dan ekspor) guna meningkatkan aplikasi. Layanan Google dapat mengumpulkan data diagnostik dan pengenal perangkat sesuai Kebijakan Privasi Google. Anda dapat mengubah pilihan privasi iklan di Pengaturan jika berlaku.',
 };

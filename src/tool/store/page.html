@@ -11,7 +11,7 @@
 .pr{box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.4)}.pr img{display:block;width:100%}
 </style><div id=a></div><script>
 const q=new URLSearchParams(location.search),D=q.get('d'),N=+q.get('n');
-const dev={phone:[1320,2868,1320,2868],pad:[2064,2752,2064,2752],duo_out:[1398,2034,1398,2034],duo_in:[2007,2853,2007,2853]}[D],[W,H,SW,SH]=dev;
+const dev={phone:[1320,2868,1320,2868],phone63:[1206,2622,1206,2622],pad:[2064,2752,2064,2752],duo_out:[1398,2034,1398,2034],duo_in:[2007,2853,2007,2853]}[D],[W,H,SW,SH]=dev;
 const a=document.getElementById('a');a.style.cssText=`width:${W}px;height:${H}px;--w:${W}px`;
 const P={red:'#D3241C',yel:'#FFC83A',man:'#FFB01F',grn:'#3B6B2A',navy:'#153B4A',ora:'#FF8A4C',cream:'#F8F3EA',ink:'#17110F',moss:'#1F4D3A',sand:'#F2D9A0',pink:'#FF2D6B',cy:'#19E0D2',salt:'#E9F3F2',sea:'#1287A5',flame:'#EF3B2D',sky:'#7FD3DE',dark:'#140506'};
 // caption, screen, field, lettering, ground shape, extras
@@ -23,11 +23,11 @@ const slides=[
  {t:'40 film\nstocks',s:'shelf',bg:P.moss,c:P.cream,g:['band',P.sand],rack:1},
  {t:'VHS & 8mm\nvideo',s:'video_vhs',bg:P.pink,c:P.cream,g:['lines',P.cy],can:[['neon',1,.842]]},
  {t:'Instant frames\n& collages',s:'collage',bg:P.salt,c:P.ink,g:['sun',P.sea],pr:[['instant_639',-1,.665,-9]]},
- {t:'No account.\nNo ads.',s:'home',bg:P.sky,c:P.ink,g:['sun',P.flame],can:[['phuong',1,.842]]},
+ {t:'No account.\nStays on device.',s:'home',bg:P.sky,c:P.ink,g:['sun',P.flame],can:[['phuong',1,.842]]},
 ];
 const S=slides[N],el=(c,st,h='')=>{const e=document.createElement('div');e.className=c;e.style.cssText=st;e.innerHTML=h;a.append(e);return e};
 a.style.background=S.bg;a.style.color=S.c;
-const tall=D=='phone',m=W*.07,land=!tall;
+const tall=D=='phone'||D=='phone63',m=W*.07,land=!tall;
 // lettering: as wide as the page allows, never taller than its share
 const h=el('','');h.remove();const T=document.createElement('h1');T.textContent=slides[0].t;a.append(T);
 document.fonts.ready.then(()=>document.fonts.load('100px S')).then(()=>{
@@ -50,7 +50,7 @@ document.fonts.ready.then(()=>document.fonts.load('100px S')).then(()=>{
  if(tall)bar=`<div class=isl style="top:${11*k}px;width:${122*k}px;height:${36*k}px"></div><div class=st style="top:${17*k}px;height:${24*k}px;padding:0 ${36*k}px 0 ${52*k}px;font-size:${17*k}px"><span>9:41</span>${icons(k)}</div>`;
  if(D=='pad'||D=='duo_in')bar=`<div class=st style="top:${7*k}px;height:${20*k}px;padding:0 ${22*k}px;font-size:${13.5*k}px"><span>9:41</span>${icons(k*.85)}</div>`+(D=='duo_in'?'':'');
  if(D=='duo_out')bar=`<div class=isl style="top:${16*k}px;left:auto;right:${20*k}px;transform:none;width:${40*k}px;height:${40*k}px"></div><div class=st style="top:${78*k}px;left:auto;right:${20*k}px;width:${40*k}px;justify-content:center;font-size:${14*k}px">9:41</div>`;
- p.innerHTML=`<div class=s style="left:${b}px;top:${b}px;width:${sw}px;height:${sh}px;border-radius:${r-b}px"><img src="../../build/store_art/shots/${D}/${S.s}.png">${bar}</div>`;
+ p.innerHTML=`<div class=s style="left:${b}px;top:${b}px;width:${sw}px;height:${sh}px;border-radius:${r-b}px"><img src="../../build/store_art/shots/${D=='phone63'?'phone':D}/${S.s}.png">${bar}</div>`;
  // canisters: trimmed out of their 1400 square (x 410..985, y 225..1135)
  const can=(id,cx,cy,w,rot=0)=>{const q=w/575;el('can',`left:${cx-w/2}px;top:${cy}px;width:${w}px;height:${910*q}px;transform:rotate(${rot}deg);filter:drop-shadow(0 ${w*.05}px ${w*.07}px rgba(0,0,0,.45))`,`<img src="../../build/store_art/shots/props/can_${id}_0.png" style="width:${1400*q}px;left:${-410*q}px;top:${-225*q}px">`)};
  const cw=W*(tall?.27:.21);

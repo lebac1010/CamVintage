@@ -713,4 +713,11 @@ const my = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': '{} ဖလင်၊ ISO {}။ {}',
   'Đóng xem nhanh': 'အမြန်ကြည့်တာ ပိတ်',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'ကြော်ငြာ',
+  'Quyền riêng tư quảng cáo': 'ကြော်ငြာ ကိုယ်ရေးလုံခြုံမှု ရွေးချယ်မှုများ',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'ဓာတ်ပုံများအားလုံး သင့်ဖုန်းထဲတွင်သာ ရှိနေပြီး အကောင့်မလိုပါ။ ကင်မရာဖွင့်ချိန်မှ ကင်မရာခွင့်ပြုချက်တောင်းပြီး ထည့်သွင်းခြင်း သို့မဟုတ် သိမ်းဆည်းခြင်းပြုလုပ်မှသာ ဓာတ်ပုံပြခန်းခွင့်ပြုချက်တောင်းပါသည်။',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel တွင် အကောင့်မရှိပါ။ သင့်ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ပြင်ဆင်ချက်အားလုံးသည် သင့်စက်ပေါ်ရှိ အက်ပ်ဖိုင်တွဲထဲတွင်သာ ရှိနေပြီး ဆာဗာသို့ ဘယ်တော့မှ မတင်ပါ။',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'အလင်းတိုင်းတာခြင်း၊ မျက်နှာရှာဖွေ၍ Focus ချိန်ခြင်း၊ ဖလင်အကြံပြုခြင်းနှင့် အရာဝတ္ထုဖယ်ရှားခြင်းတို့သည် စက်ပေါ်တွင်သာ လုပ်ဆောင်ပြီး မျက်နှာအချက်အလက် မည်သည်ကိုမျှ မသိမ်းဆည်းပါ။',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel သည် ကြော်ငြာပြသရန် Google AdMob နှင့် အက်ပ်တိုးတက်ကောင်းမွန်စေရန် အသုံးပြုမှုတိုင်းတာရန် Firebase Analytics ကို အသုံးပြုပါသည်။ Google ဝန်ဆောင်မှုများသည် Google ကိုယ်ရေးလုံခြုံမှုမူဝါဒအရ စက်အမှတ်အသားနှင့် စစ်ဆေးရေးဒေတာများ စုဆောင်းနိုင်ပါသည်။ သက်ဆိုင်သည့်နေရာများတွင် ဆက်တင်၌ ကြော်ငြာကိုယ်ရေးလုံခြုံမှုကို ပြောင်းလဲနိုင်ပါသည်။',
 };

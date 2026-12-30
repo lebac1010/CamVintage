@@ -1,4 +1,5 @@
 import AVFoundation
+import AppTrackingTransparency
 import CoreLocation
 import Flutter
 import ImageIO
@@ -551,6 +552,33 @@ final class Phone: NSObject, CLLocationManagerDelegate {
       }
       SKStoreReviewController.requestReview(in: s)
       result(true)
+    case "requestReview":
+      guard let s = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else {
+        result("unavailable")
+        return
+      }
+      SKStoreReviewController.requestReview(in: s)
+      result("submitted")
+    case "requestATT":
+      func label(_ st: ATTrackingManager.AuthorizationStatus) -> String {
+        switch st {
+        case .authorized: return "authorized"
+        case .denied: return "denied"
+        case .restricted: return "restricted"
+        case .notDetermined: return "notDetermined"
+        @unknown default: return "denied"
+        }
+      }
+      let current = ATTrackingManager.trackingAuthorizationStatus
+      if current != .notDetermined {
+        result(label(current))
+        return
+      }
+      DispatchQueue.main.async {
+        ATTrackingManager.requestTrackingAuthorization { status in
+          DispatchQueue.main.async { result(label(status)) }
+        }
+      }
     default: result(FlutterMethodNotImplemented)
     }
   }

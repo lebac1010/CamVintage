@@ -131,6 +131,11 @@ class Settings extends StatelessWidget {
                   Act(Icons.star_outline_rounded, 'Đánh giá ứng dụng', () => rateApp(context)),
                   Act(Icons.rate_review_outlined, 'Viết góp ý', () => writeOpinion(context)),
                   Act(Icons.gavel_rounded, 'Điều khoản sử dụng', () => _read(context, 'Điều khoản sử dụng', _terms)),
+                  ListenableBuilder(
+                      listenable: context.growth,
+                      builder: (context, _) => context.growth.privacyOptionsRequired
+                          ? Act(Icons.tune_rounded, 'Quyền riêng tư quảng cáo', () => context.growth.showPrivacyOptionsForm())
+                          : const SizedBox.shrink()),
                   Act(Icons.shield_outlined, 'Quyền riêng tư', () => _read(context, 'Quyền riêng tư', '$_privacy\n\n$contact\n$privacyPage')),
                   Act(Icons.article_outlined, 'Giấy phép mã nguồn mở', () => showLicensePage(context: context, applicationName: 'RetroReel')),
                   const _Version(),
@@ -168,9 +173,11 @@ Khi bạn mang ảnh sang ứng dụng khác, điều khoản của ứng dụng
 
 Ứng dụng được cung cấp như hiện có. Ảnh nằm trong thư mục riêng của ứng dụng và mất khi gỡ ứng dụng, nên hãy xuất những tấm quan trọng vào máy.''';
 
-const _privacy = '''RetroReel không có tài khoản, không có máy chủ và không xin quyền dùng mạng. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn.
+const _privacy = '''RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.
 
-Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy trên máy và không lưu lại gì về khuôn mặt. Không có mã theo dõi, không có quảng cáo.
+Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.
+
+RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.
 
 Vị trí chỉ được ghi khi bạn bật trong Cài đặt, và chỉ rời khỏi máy khi bạn chọn kèm vị trí lúc xuất ảnh. Khi đăng lên mạng xã hội, vị trí luôn được bỏ đi.
 

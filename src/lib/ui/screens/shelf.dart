@@ -8,6 +8,7 @@ import '../../domain/film.dart';
 import '../../engine/lab.dart';
 import '../scope.dart';
 import '../theme.dart';
+import '../widgets/ad_slot.dart';
 import '../widgets/parts.dart';
 import 'board_room.dart';
 import 'camera.dart';
@@ -29,7 +30,8 @@ List<Film> orderedFilms(Prefs p) {
 
 /// The film shelf: load the camera, read about a stock, keep recipes.
 class Shelf extends StatefulWidget {
-  const Shelf({super.key});
+  const Shelf({super.key, this.visible = true});
+  final bool visible;
   @override
   State<Shelf> createState() => _ShelfState();
 }
@@ -82,7 +84,10 @@ class _ShelfState extends State<Shelf> {
                             lib.prefs.film = f!.id;
                             lib.touch();
                           },
-                          onTapSelected: () => Navigator.push(context, Lift(FilmPage(now))))),
+                          onTapSelected: () async {
+                            await Navigator.push(context, Lift(FilmPage(now)));
+                            if (context.mounted) context.growth.maybeShowBrowseInterstitial();
+                          })),
                   Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 0),
                       child: AnimatedSwitcher(
@@ -119,7 +124,12 @@ class _ShelfState extends State<Shelf> {
                 if (lib.recipes.isEmpty)
                   Padding(padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 40, 0), child: Text('Khi pha được một màu ưng ý, lưu nó thành công thức để dùng lại cho cả loạt ảnh.', style: T.body.copyWith(color: context.soft)))
                 else
-                  for (final r in lib.recipes) RecipeRow(r, onTap: () => Navigator.push(context, Lift(const RecipeBook()))),
+                  for (final r in lib.recipes)
+                    RecipeRow(r, onTap: () async {
+                      await Navigator.push(context, Lift(const RecipeBook()));
+                      if (context.mounted) context.growth.maybeShowBrowseInterstitial();
+                    }),
+                ShelfAdSlot(visible: widget.visible),
               ]));
         });
   }

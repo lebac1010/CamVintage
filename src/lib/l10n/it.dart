@@ -713,4 +713,11 @@ const it = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Pellicola {}, ISO {}. {}',
   'Đóng xem nhanh': 'Chiudi occhiata veloce',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Pubblicità',
+  'Quyền riêng tư quảng cáo': 'Privacy degli annunci',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Tutto resta sul tuo telefono, senza bisogno di un account. RetroReel chiede l\'accesso alla fotocamera solo quando la apri e alla libreria solo quando importi o salvi.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel non richiede alcun account. Foto, video e modifiche restano nella cartella privata dell\'app sul tuo dispositivo e non vengono mai caricati su un server.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'Misurazione della luce, rilevamento dei volti per la messa a fuoco, suggerimenti pellicola e rimozione di oggetti funzionano interamente sul dispositivo e non conservano nulla sui volti.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel usa Google AdMob per mostrare annunci e Firebase Analytics per misurare l\'uso dell\'app (schermate, scatti, modifiche ed esportazioni) per migliorarla. I servizi Google possono raccogliere diagnostica e identificatori del dispositivo secondo le Norme sulla privacy di Google. Puoi aggiornare le preferenze sulla privacy degli annunci nelle Impostazioni ove applicabile.',
 };

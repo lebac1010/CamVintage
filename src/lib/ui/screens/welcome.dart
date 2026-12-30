@@ -55,7 +55,7 @@ class _WelcomeState extends State<Welcome> {
               'Chọn cuộn đầu tiên',
               '${_film.name}. ${_film.note} Vuốt ngang để đổi, kéo lên để phim ra dài hơn và màu đậm hơn.',
               FilmRack(films: films.take(20).toList(), selected: _film.id, fraction: .56, pull: _pull, onPull: (v) => setState(() => _pull = v), onSelect: (f) => setState(() => _film = f!))),
-          _page('Ảnh ở lại với bạn', 'Mọi tấm nằm trong máy, không cần tài khoản, không quảng cáo. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.', Canister(_film, yaw: .2, pull: .15)),
+          _page('Ảnh ở lại với bạn', 'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.', Canister(_film, yaw: .2, pull: .15)),
         ])),
         Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 22),

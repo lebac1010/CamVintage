@@ -713,4 +713,11 @@ const tr = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Film {}, ISO {}. {}',
   'Đóng xem nhanh': 'Hızlı bakışı kapat',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Reklam',
+  'Quyền riêng tư quảng cáo': 'Reklam gizliliği tercihleri',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Her şey telefonunuzda kalır, hesap gerekmez. RetroReel yalnızca kamerayı açtığınızda kamera izni, içe aktarırken veya kaydederken galeri izni ister.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel hesap gerektirmez. Fotoğraflarınız, videolarınız ve düzenlemeleriniz cihazınızdaki özel uygulama klasöründe kalır ve hiçbir zaman bir sunucuya yüklenmez.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'Pozlama ölçümü, odaklama için yüz bulma, film önerileri ve nesne silme tamamen cihazınızda çalışır ve yüzlerle ilgili hiçbir veri saklanmaz.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel, reklam göstermek için Google AdMob ve uygulamayı geliştirmek amacıyla kullanım ölçümü (ekran görüntülemeleri, çekimler, düzenlemeler ve dışa aktarımlar gibi) için Firebase Analytics kullanır. Google hizmetleri, Google Gizlilik Politikası kapsamında tanılama verileri ve cihaz tanımlayıcıları toplayabilir. Geçerli olduğunda Ayarlar üzerinden reklam gizliliği tercihlerinizi değiştirebilirsiniz.',
 };

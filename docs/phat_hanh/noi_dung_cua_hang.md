@@ -33,8 +33,8 @@ MAKE
 • Collages with ready-made layouts
 
 PRIVATE BY DESIGN
-• No account, no ads, no tracking
-• Everything stays on your phone
+• No account required
+• Your photos and edits stay on your phone
 • Post through the social apps you already have
 
 Available in 17 languages.
@@ -70,8 +70,8 @@ DỰNG
 • Ghép ảnh theo mẫu có sẵn
 
 RIÊNG TƯ
-• Không tài khoản, không quảng cáo, không theo dõi
-• Mọi thứ nằm trong máy bạn
+• Không cần tài khoản
+• Ảnh và chỉnh sửa nằm trong máy bạn
 • Đăng bằng các ứng dụng mạng xã hội bạn đang dùng
 
 ## Vì sao đặt như vậy (App Store Mỹ, tra ngày 29/12/2026)
@@ -91,7 +91,8 @@ RIÊNG TƯ
 |---|---|---|
 | Product page header | `header_3840x1646.png` | 21:9, bắt buộc PNG, vùng an toàn 1646x661 |
 | Search results | `search_results_3840x2560.jpg` | 3:2, vùng an toàn 2168x1030 |
-| iPhone Dynamic Island, large display | `iphone_6.9/1..8.jpg` | 1320x2868 |
+| iPhone Dynamic Island, medium display (6.3", bắt buộc) | `iphone_6.3/1..8.jpg` | 1206x2622 |
+| iPhone Dynamic Island, large display (6.9") | `iphone_6.9/1..8.jpg` | 1320x2868 |
 | iPad 13" | `ipad_13/1..8.jpg` | 2064x2752 |
 | iPhone Duo, outer display | `duo_outer/1..8.jpg` | 1398x2034 |
 | iPhone Duo, inner display | `duo_inner/1..8.jpg` | 2007x2853 |

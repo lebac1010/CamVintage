@@ -713,4 +713,11 @@ const pt = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Filme {}, ISO {}. {}',
   'Đóng xem nhanh': 'Fechar visão rápida',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Anúncio',
+  'Quyền riêng tư quảng cáo': 'Privacidade de anúncios',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Tudo fica no seu telefone, sem precisar de conta. O RetroReel só pede acesso à câmera quando você a abre, e à galeria apenas ao importar ou salvar.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'O RetroReel não tem conta. Suas fotos, vídeos e edições ficam na pasta privada do app no seu dispositivo e nunca são enviados para um servidor.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'Medição de luz, detecção de rostos para foco, sugestões de filme e remoção de objetos funcionam totalmente no dispositivo e não guardam nada sobre rostos.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'O RetroReel usa o Google AdMob para exibir anúncios e o Firebase Analytics para medir o uso do app (como telas visitadas, capturas, edições e exportações) para melhorá-lo. Os serviços do Google podem coletar diagnósticos e identificadores do dispositivo conforme a Política de Privacidade do Google. Você pode ajustar suas escolhas de privacidade de anúncios nas Configurações quando aplicável.',
 };

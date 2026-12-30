@@ -713,4 +713,11 @@ const de = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Film {}, ISO {}. {}',
   'Đóng xem nhanh': 'Schnellansicht schließen',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Werbung',
+  'Quyền riêng tư quảng cáo': 'Datenschutzeinstellungen für Werbung',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Alles bleibt auf deinem Handy, ganz ohne Konto. RetroReel fragt erst nach der Kamera, wenn du sie öffnest, und nach der Mediathek erst beim Importieren oder Speichern.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel hat kein Konto. Deine Fotos, Videos und Bearbeitungen bleiben im privaten Ordner der App auf deinem Gerät und werden niemals auf einen Server hochgeladen.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'Belichtungsmessung, Gesichtserkennung für den Fokus, Filmvorschläge und das Entfernen von Objekten laufen vollständig auf dem Gerät; über Gesichter wird nichts gespeichert.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel nutzt Google AdMob für Werbung und Firebase Analytics zur Messung der App-Nutzung (z. B. Bildschirmaufrufe, Aufnahmen, Bearbeitungen und Exporte), um die App zu verbessern. Google-Dienste können Diagnosedaten und Gerätekennungen gemäß der Datenschutzerklärung von Google erfassen. Du kannst deine Werbe-Datenschutzeinstellungen bei Bedarf in den Einstellungen anpassen.',
 };

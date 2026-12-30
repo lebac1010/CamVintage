@@ -101,6 +101,9 @@ class Prefs {
   bool haptics = true, sealed = false, cameraFirst = false, calm = false, welcomed = false, geotag = false, sharePlace = false, badges = true, bigShutter = false, faces = true;
   String tongue = 'en'; // 'phone' follows the phone
   int light = 0, prompted = 0;
+  int reviewPrefsVersion = 1, reviewMilestoneCount = 0;
+  bool hasSuccessfulLocalExport = false;
+  int? reviewLastAttemptAt, reviewRequestedAt;
   int quality = 95, longSide = 4096, movieSide = 1920;
   String film = 'via-he';
   List<String> lovedFilms = [], recentFilms = [], filmOrder = [], hiddenFamilies = [], toolOrder = [];
@@ -112,6 +115,8 @@ class Prefs {
         'quality': quality, 'longSide': longSide, 'movieSide': movieSide, 'film': film, 'lovedFilms': lovedFilms,
         'recentFilms': recentFilms, 'filmOrder': filmOrder, 'hiddenFamilies': hiddenFamilies, 'toolOrder': toolOrder, 'answers': answers,
         'geotag': geotag, 'sharePlace': sharePlace, 'badges': badges, 'bigShutter': bigShutter, 'faces': faces, 'tongue': tongue, 'light': light, 'prompted': prompted,
+        'reviewPrefsVersion': reviewPrefsVersion, 'reviewMilestoneCount': reviewMilestoneCount, 'hasSuccessfulLocalExport': hasSuccessfulLocalExport,
+        'reviewLastAttemptAt': reviewLastAttemptAt, 'reviewRequestedAt': reviewRequestedAt,
       };
   void read(Map j) {
     bool b(String k, bool d) => j[k] is bool ? j[k] as bool : d;
@@ -139,6 +144,20 @@ class Prefs {
     badges = b('badges', true);
     light = ((j['light'] as int?) ?? 0).clamp(0, 2);
     prompted = (j['prompted'] as int?) ?? 0;
+    final revVer = (j['reviewPrefsVersion'] as int?) ?? 0;
+    reviewPrefsVersion = 1;
+    if (revVer >= 1) {
+      reviewMilestoneCount = ((j['reviewMilestoneCount'] as int?) ?? 0).clamp(0, 2);
+      hasSuccessfulLocalExport = b('hasSuccessfulLocalExport', false);
+      reviewLastAttemptAt = j['reviewLastAttemptAt'] as int?;
+      reviewRequestedAt = j['reviewRequestedAt'] as int?;
+    } else {
+      // Migrate legacy `prompted` counter into the Review-first state machine.
+      reviewMilestoneCount = prompted > 0 ? prompted.clamp(0, 2) : (prompted < 0 ? 1 : 0);
+      hasSuccessfulLocalExport = prompted > 0;
+      reviewLastAttemptAt = null;
+      reviewRequestedAt = null;
+    }
   }
 }
 

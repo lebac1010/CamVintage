@@ -713,4 +713,11 @@ const es = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Película {}, ISO {}. {}',
   'Đóng xem nhanh': 'Cerrar vista rápida',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Publicidad',
+  'Quyền riêng tư quảng cáo': 'Privacidad de anuncios',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Todo se queda en tu teléfono, sin necesidad de cuenta. RetroReel solo pide permiso para la cámara cuando la abres y para la galería cuando importas o guardas.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel no tiene cuentas. Tus fotos, videos y ediciones permanecen en la carpeta privada de la app en tu dispositivo y nunca se suben a un servidor.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'La medición de luz, la detección de rostros para enfocar, las sugerencias de película y la eliminación de objetos funcionan totalmente en tu dispositivo y no guardan nada sobre los rostros.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel usa Google AdMob para mostrar anuncios y Firebase Analytics para medir el uso de la app (como pantallas vistas, capturas, ediciones y exportaciones) y mejorarla. Los servicios de Google pueden recopilar diagnósticos e identificadores del dispositivo según la Política de privacidad de Google. Puedes ajustar tus opciones de privacidad de anuncios en Ajustes cuando corresponda.',
 };

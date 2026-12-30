@@ -119,6 +119,10 @@ class EditorState extends State<EditorRoom> with SingleTickerProviderStateMixin 
       if (m.edit.film != null) lib.usedFilm(m.edit.film!);
       copy ? await lib.duplicate(id, edit: m.edit, clip: m.clip) : await lib.commit(id, m.edit, clip: m.clip);
       await m.dropDraft(last: true);
+      if (mounted) {
+        context.growth.recordEditSaved();
+        context.analytics.logEditSaved(mediaKind: m.media.isVideo ? 'video' : 'photo', saveMode: copy ? 'copy' : 'overwrite');
+      }
       Feel.clunk();
       if (mounted) closeRoom(context);
     } catch (e) {

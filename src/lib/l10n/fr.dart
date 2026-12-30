@@ -713,4 +713,11 @@ const fr = <String, String>{
   // lib/ui/widgets/parts.dart
   'Phim {}, ISO {}. {}': 'Film {}, ISO {}. {}',
   'Đóng xem nhanh': 'Fermer l\'aperçu rapide',
+  // ads, analytics, updated privacy & welcome
+  'Quảng cáo': 'Publicité',
+  'Quyền riêng tư quảng cáo': 'Confidentialité des annonces',
+  'Mọi tấm nằm trong máy, không cần tài khoản. RetroReel chỉ xin quyền máy ảnh khi bạn mở máy ảnh, và quyền thư viện khi bạn nhập hoặc lưu ảnh.': 'Tout reste sur votre téléphone, sans compte requis. RetroReel ne demande l\'accès à l\'appareil photo que lorsque vous l\'ouvrez, et à la photothèque que pour importer ou enregistrer.',
+  'RetroReel không có tài khoản. Ảnh, video và mọi chỉnh sửa nằm trong thư mục riêng của ứng dụng trên máy bạn và không bao giờ được tải lên máy chủ.': 'RetroReel ne nécessite aucun compte. Vos photos, vidéos et retouches restent dans le dossier privé de l\'application sur votre appareil et ne sont jamais envoyées sur un serveur.',
+  'Đo sáng, tìm khuôn mặt để lấy nét, gợi ý phim và xóa vật thể đều chạy hoàn toàn trên máy và không lưu lại gì về khuôn mặt.': 'La mesure de lumière, la détection de visages pour la mise au point, les suggestions de pellicules et la suppression d\'objets s\'exécutent entièrement sur votre appareil, et rien sur les visages n\'est conservé.',
+  'RetroReel sử dụng Google AdMob để hiển thị quảng cáo và Firebase Analytics để đo lường mức độ sử dụng ẩn danh (như lượt mở màn hình, chụp, chỉnh sửa, xuất ảnh) nhằm cải thiện ứng dụng. Các dịch vụ của Google có thể thu thập dữ liệu chẩn đoán và mã định danh thiết bị theo chính sách quyền riêng tư của Google. Bạn có thể điều chỉnh lựa chọn quyền riêng tư quảng cáo ngay trong mục Cài đặt khi áp dụng.': 'RetroReel utilise Google AdMob pour afficher des annonces et Firebase Analytics pour mesurer l\'utilisation de l\'app (vues d\'écran, prises de vue, retouches, exports) afin de l\'améliorer. Les services de Google peuvent collecter des diagnostics et des identifiants d\'appareil selon la politique de confidentialité de Google. Vous pouvez modifier vos choix de confidentialité publicitaire dans les Réglages si applicable.',
 };

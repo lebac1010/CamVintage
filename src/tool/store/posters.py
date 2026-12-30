@@ -5,7 +5,7 @@ from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, '../../../docs/phat_hanh/cua_hang/ios')
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 # Sizes from App Store Connect Help, December 2026.
-SETS = {'phone': ('iphone_6.9', 1320, 2868), 'pad': ('ipad_13', 2064, 2752), 'duo_out': ('duo_outer', 1398, 2034), 'duo_in': ('duo_inner', 2007, 2853)}
+SETS = {'phone63': ('iphone_6.3', 1206, 2622), 'phone': ('iphone_6.9', 1320, 2868), 'pad': ('ipad_13', 2064, 2752), 'duo_out': ('duo_outer', 1398, 2034), 'duo_in': ('duo_inner', 2007, 2853)}
 jobs = [('page', d, i, w, h, f'{f}/{i + 1}.jpg') for d, (f, w, h) in SETS.items() for i in range(8)]
 jobs += [('header', '', 0, 3840, 1646, 'header_3840x1646.png'), ('search', '', 0, 3840, 2560, 'search_results_3840x2560.jpg')]
 def one(j):

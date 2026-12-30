@@ -113,6 +113,29 @@ abstract final class Phone {
     }
   }
 
+  /// Requests the native In-App Review prompt. Returns `submitted`, `unavailable`, or `error`.
+  static Future<String> requestReview() async {
+    try {
+      return await _ch.invokeMethod<String>('requestReview') ?? 'unavailable';
+    } on MissingPluginException {
+      return 'unavailable';
+    } catch (_) {
+      return 'error';
+    }
+  }
+
+  /// Requests iOS App Tracking Transparency authorization.
+  /// Returns `authorized`, `denied`, `restricted`, `notDetermined`, or `unsupported`.
+  static Future<String> requestATT() async {
+    try {
+      return await _ch.invokeMethod<String>('requestATT') ?? 'unsupported';
+    } on MissingPluginException {
+      return 'unsupported';
+    } catch (_) {
+      return 'denied';
+    }
+  }
+
   /// Opens a letter to [to] in the mail app. False where there is none.
   static Future<bool> mail(String to, String subject, String body) async {
     try {

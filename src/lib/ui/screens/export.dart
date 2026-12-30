@@ -46,14 +46,16 @@ class _ExportState extends State<_Export> {
 
   Future<void> _go({required bool share}) async {
     if (_progress != null) return;
-    final lib = widget.host.library, files = <XFile>[], host = widget.host, spot = shareSpot(context);
+    final lib = widget.host.library, analytics = widget.host.analytics, files = <XFile>[], host = widget.host, spot = shareSpot(context);
+    final mediaKind = _moves ? 'video' : 'photo', destination = share ? 'share' : 'library';
+    analytics.logExportStarted(mediaKind: mediaKind, destination: destination);
     _prefs
       ..longSide = _side
       ..movieSide = _movie
       ..quality = _quality; // The place counts for this time only; "Tôi" keeps the rule.
     lib.save().ignore();
     setState(() => _progress = 0);
-    var ok = 0, lent = false;
+    var ok = 0, lent = false, finishedLogged = false;
     Object? trouble;
     await WakelockPlus.enable().catchError((_) {});
     try {
@@ -94,26 +96,40 @@ class _ExportState extends State<_Export> {
       // Films in a row keep one notice between them: once the app is behind another, it may not raise a second.
       // It goes when the last one is done, not when the person comes back to share them.
       _moves ? await Phone.during(tr('Đang dựng phim'), all) : await all();
-      if (_stop) return;
+      if (_stop) {
+        finishedLogged = true;
+        analytics.logExportFinished(mediaKind: mediaKind, destination: destination, outcome: 'cancelled');
+        return;
+      }
       if (ok == 0 && trouble != null) throw trouble!;
+      finishedLogged = true;
+      analytics.logExportFinished(
+        mediaKind: mediaKind,
+        destination: destination,
+        outcome: ok < widget.photos.length ? 'partial' : 'success',
+      );
       if (share) await Phone.front();
       if (!mounted) return;
       Feel.clunk();
       closeRoom(context);
       if (share) {
         lent = true;
-        await SharePlus.instance.share(ShareParams(files: files, sharePositionOrigin: spot));
+        final res = await SharePlus.instance.share(ShareParams(files: files, sharePositionOrigin: spot));
+        if (res.status == ShareResultStatus.success) analytics.logShareHandoff(mediaKind: mediaKind);
         if (ok < widget.photos.length && host.mounted) say(host, '${widget.photos.length - ok} tấm không xuất được');
       } else if (host.mounted) {
         say(host, ok < widget.photos.length ? 'Đã lưu $ok tấm, ${widget.photos.length - ok} tấm không xuất được' : (ok == 1 ? (Platform.isIOS ? 'Đã lưu vào thư viện ảnh' : 'Đã lưu vào album RetroReel') : (Platform.isIOS ? 'Đã lưu $ok tấm vào thư viện ảnh' : 'Đã lưu $ok tấm vào album RetroReel')));
         countExport(host);
       }
     } on GalException catch (e) {
+      if (!finishedLogged) analytics.logExportFinished(mediaKind: mediaKind, destination: destination, outcome: 'failed');
       _fail(e.type == GalExceptionType.notEnoughSpace ? 'Máy hết chỗ trống' : 'Chưa lưu được vào máy');
     } on Unsupported catch (e) {
+      if (!finishedLogged) analytics.logExportFinished(mediaKind: mediaKind, destination: destination, outcome: 'failed');
       _fail(e.message);
     } catch (e) {
       debugPrint('export: $e');
+      if (!finishedLogged) analytics.logExportFinished(mediaKind: mediaKind, destination: destination, outcome: 'failed');
       _fail('Xuất không thành công. Thử cỡ nhỏ hơn.');
     } finally {
       if (!lent) {

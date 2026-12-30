@@ -21,12 +21,12 @@ Future<void> writeOpinion(BuildContext c) async {
   await SharePlus.instance.share(ShareParams(text: 'Góp ý cho RetroReel: $t', sharePositionOrigin: shareSpot(c)));
 }
 
-/// Asked once, after the fifth picture leaves the darkroom.
+/// Records a successful local export and lets the Review-first coordinator prompt at a safe moment.
 void countExport(BuildContext c) {
-  final lib = c.library, p = lib.prefs;
-  if (p.prompted < 0) return;
-  p.prompted = p.prompted >= 4 ? -1 : p.prompted + 1;
-  lib.save().ignore();
-  // iOS shows its own small card and decides whether to. Android would throw the person into the store, so there it stays in "Tôi".
-  if (p.prompted < 0 && Platform.isIOS) Future.delayed(const Duration(milliseconds: 1400), Phone.store);
+  c.growth.recordLocalExportSucceeded();
+  if (c.library.prefs.welcomed) {
+    Future.delayed(const Duration(milliseconds: 900), () {
+      if (c.mounted) c.growth.onSafeHub(welcomed: c.library.prefs.welcomed);
+    });
+  }
 }

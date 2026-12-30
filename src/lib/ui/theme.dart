@@ -125,8 +125,9 @@ Future<bool> attempt(BuildContext c, Future<void> Function() f) async {
 
 /// Screens arrive the way a print is lifted toward you: from slightly below and behind.
 class Lift<X> extends PageRouteBuilder<X> {
-  Lift(Widget page)
+  Lift(Widget page, {String? name})
       : super(
+            settings: RouteSettings(name: name ?? page.runtimeType.toString()),
             transitionDuration: const Duration(milliseconds: 420),
             reverseTransitionDuration: const Duration(milliseconds: 280),
             pageBuilder: (c, _, _) => page is Booth ? booth(page) : bars(Theme.of(c).brightness == Brightness.dark, page),
